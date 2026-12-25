@@ -1,0 +1,32 @@
+<dialog id="submit-view" aria-labelledby="submit-title">
+  <section>
+    <button class="dismiss" aria-label="关闭投稿">×</button>
+    <h2 id="submit-title">投稿视图</h2>
+    <p>先在本机生成投稿信息，再把视图和信息文件一起提交给社区审核。请移除密钥、项目资料和私人笔记。</p>
+    <form>
+      <label>视图文件<input name="html" type="file" accept=".html" required /></label>
+      <label
+        >唯一标识<input name="id" pattern="[a-z][a-z0-9\-]{1,47}" placeholder="例如 scene-notes" required
+      /></label>
+      <label>作者名<input name="author" maxlength="32" required /></label>
+      <label>创作场景<input name="category" maxlength="32" placeholder="影视短剧" required /></label>
+      <label>简介<input name="description" maxlength="140" required /></label>
+      <label>标签<input name="tags" placeholder="用逗号分隔" required /></label>
+      <label
+        >开源许可<select name="license">
+          <option>MIT</option>
+          <option>Apache-2.0</option>
+          <option>BSD-3-Clause</option>
+        </select></label
+      >
+      <button class="action">生成投稿信息 ↓</button>
+    </form>
+    <p role="status"></p>
+    <a
+      target="_blank"
+      rel="noopener"
+      href="https://github.com/aimerfeng/OmniBoard-Views/blob/main/CONTRIBUTING.md"
+      >阅读投稿指南 ↗</a
+    >
+  </section>
+</dialog>

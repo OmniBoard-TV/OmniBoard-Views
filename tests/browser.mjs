@@ -1,0 +1,121 @@
+import { chromium } from 'playwright'
+import { readFile, mkdir } from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { spawn } from 'node:child_process'
+const { items } = JSON.parse(await readFile('dist/catalog.json', 'utf8'))
+const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || undefined })
+const server = spawn(process.execPath, ['scripts/preview.mjs'], {
+  env: { ...process.env, PORT: '43819' },
+  stdio: ['ignore', 'pipe', 'inherit'],
+})
+try {
+  await new Promise((resolve, reject) => {
+    server.stdout.once('data', resolve)
+    server.once('exit', () => reject(new Error('preview failed')))
+  })
+  await mkdir('test-results', { recursive: true })
+  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
+  page.setDefaultTimeout(5000)
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('http://127.0.0.1:43819/')
+  await page.locator('article').first().waitFor()
+  assert.equal(await page.locator('article').count(), items.length)
+  await page.screenshot({ path: 'test-results/desktop.png' })
+  await page.locator('.publish').click()
+  await page.locator('input[type=file]').setInputFiles('community/scene-notes/index.html')
+  for (const [name, value] of Object.entries({
+    id: 'test-submit',
+    author: 'Example',
+    category: '场记',
+    description: '视图测试',
+    tags: '剧本，笔记',
+  })) {
+    await page.locator('#submit-view input[name="' + name + '"]').fill(value)
+  }
+  const submit = page.waitForEvent('download')
+  await page.locator('#submit-view form button').click()
+  const meta = JSON.parse(await readFile(await (await submit).path(), 'utf8'))
+  assert.deepEqual(meta.tags, ['剧本', '笔记'])
+  assert.equal(meta.name, '场景速记')
+  await page.locator('.dismiss').click()
+  await page.locator('#query').fill('电商')
+  assert.equal(await page.locator('article').count(), items.filter((i) => i.category === '电商广告').length)
+  await page.locator('#query').fill('')
+  await page.locator('.heart').first().click()
+  await page.reload()
+  await page.locator('#saved').click()
+  assert.equal(await page.locator('article').count(), 1)
+  await page.locator('#saved').click()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.screenshot({ path: 'test-results/mobile.png' })
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
+  await page.setViewportSize({ width: 1280, height: 820 })
+  for (const item of items.filter((x) => x.official)) {
+    await page.locator('article a[href="#' + item.id + '"]').click()
+    await page.locator('dialog[open]').waitFor()
+    if (item.id === 'code-film') {
+      await page.locator('#demo').click()
+      await page.frameLocator('#stage iframe').locator('#sample').waitFor()
+      await page.locator('#demo').click()
+      await page.locator('#source summary').click()
+      await page.locator('#code').filter({ hasText: '<title>代码成片</title>' }).waitFor()
+    }
+    const wait = page.waitForEvent('download')
+    await page.locator('#download').click()
+    const download = await wait
+    assert.equal(download.suggestedFilename(), item.name + '.html')
+    const html = await readFile(await download.path(), 'utf8')
+    assert.equal(createHash('sha256').update(html).digest('hex'), item.sha256)
+    await page.keyboard.press('Escape')
+    const v = await browser.newPage({ viewport: { width: 1280, height: 820 } })
+    v.on('pageerror', (e) => errors.push(item.id + ': ' + e.message))
+    await v.setContent(html)
+    await v.locator('.record').first().waitFor({ timeout: 3000 })
+    if (item.id === 'code-film') await v.screenshot({ path: 'test-results/code-film.png' })
+    if (item.id === 'code-film') {
+      await v.getByText('播放预演').click()
+      await v.locator('.preview input').fill('5')
+      assert.match(await v.locator('.stage').innerText(), /曲线/)
+      await v.getByLabel('画幅').selectOption('9:16')
+      assert.match(await v.locator('pre').innerText(), /9:16/)
+    }
+    if (item.id === 'blocking') {
+      const { x, y, width, height } = await v.locator('canvas').boundingBox()
+      await v.mouse.move(x + width * 0.25, y + height * 0.34)
+      await v.mouse.down()
+      await v.mouse.move(x + width * 0.6, y + height * 0.5, { steps: 5 })
+      await v.mouse.up()
+      assert.equal(await v.locator('.record').first().getByLabel('X %').inputValue(), '60')
+    }
+    if (item.id === 'subtitle') {
+      const srt = v.waitForEvent('download')
+      await v.getByText('下载 subtitles.srt').click()
+      assert.match(await readFile(await (await srt).path(), 'utf8'), /00:00:02,100 --> 00:00:05,500/)
+    }
+    if (item.id === 'title-motion') {
+      await v.getByText('播放字效').click()
+      await v.getByText('停止预演').click()
+    }
+    await v.locator('#add').click()
+    await v.locator('.record').last().locator('textarea,input').first().fill('新内容')
+    await v.locator('.record').last().getByText('上移').click()
+    assert.equal(await v.locator('#state').innerText(), '未保存')
+    await v.setViewportSize({ width: 390, height: 844 })
+    assert.equal(await v.evaluate(() => document.documentElement.scrollWidth), 390, item.id)
+    await v.close()
+    console.log('PASS', item.id)
+  }
+  await page.goto(new URL('../release/OmniBoard-Views.html', import.meta.url).href)
+  await page.locator('.feature').click()
+  await page.locator('#demo').click()
+  await page.frameLocator('#stage iframe').locator('#sample').waitFor()
+  const offline = page.waitForEvent('download')
+  await page.locator('#download').click()
+  assert.equal((await offline).suggestedFilename(), '代码成片.html')
+  assert.deepEqual(errors, [])
+} finally {
+  server.kill()
+  await browser.close()
+}

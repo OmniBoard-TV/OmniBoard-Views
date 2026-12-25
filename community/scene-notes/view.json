@@ -1,0 +1,10 @@
+{
+  "id": "scene-notes",
+  "name": "场景速记",
+  "description": "社区投稿示例。在当前画布中确认添加场记，取消时保留原稿。",
+  "category": "影视短剧",
+  "author": "开发示例",
+  "version": "1.0.0",
+  "license": "MIT",
+  "tags": ["笔记"]
+}

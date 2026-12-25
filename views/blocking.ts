@@ -1,0 +1,100 @@
+import type { Desk } from '../src/types'
+import { lines, stat, num, round } from '../src/tools.ts'
+const coord = (v: string) => Math.min(100, Math.max(0, Number.isFinite(+v) && v !== '' ? +v : 50))
+export default {
+  inputs: ['场地', '宽度（米）', '纵深（米）'],
+  defaults: ['', '10', '8'],
+  columns: ['名称', '对象', 'X %', 'Y %'],
+  choices: { 对象: ['演员', '机位', '道具'] },
+  samples: [
+    ['客人', '演员', '25', '34'],
+    ['店主', '演员', '70', '29'],
+    ['A', '机位', '44', '84'],
+    ['餐台', '道具', '48', '43'],
+  ],
+  calculate(rows, [name, width, height]) {
+    const cast = rows.filter((r) => r[1] === '演员')
+    const cams = rows.filter((r) => r[1] === '机位')
+    const x = (r: string[]) => (coord(r[2]) * num(width, 10)) / 100,
+      y = (r: string[]) => (coord(r[3]) * num(height, 8)) / 100
+    const sight = lines(
+      cams,
+      (c) =>
+        c[0] +
+        ' → ' +
+        cast.map((p) => p[0] + ' ' + round(Math.hypot(x(c) - x(p), y(c) - y(p))) + ' m').join(' · '),
+    )
+    return {
+      stats: [stat('演员', cast.length), stat('机位', cams.length)],
+      output: [
+        name,
+        '左上角为原点（米）',
+        lines(rows, (r) => r[1] + ' ' + r[0] + ' · ' + round(x(r)) + ', ' + round(y(r))),
+        sight,
+      ].join('\n'),
+    }
+  },
+  illustrate(root, rows, values, change) {
+    const board = document.createElement('canvas')
+    board.width = 760
+    board.height = Math.min(
+      880,
+      Math.max(320, Math.round((board.width * num(values[2], 8)) / num(values[1], 10))),
+    )
+    board.style.width = '100%'
+    board.style.touchAction = 'none'
+    board.setAttribute('aria-label', '机位俯视图，可拖动标记或编辑坐标')
+    const caption = document.createElement('small')
+    caption.textContent = '拖动标记调整位置，虚线表示机位到演员的视线。'
+    root.append(board, caption)
+    const ctx = board.getContext('2d')!
+    const x = (r: string[]) => (coord(r[2]) * board.width) / 100,
+      y = (r: string[]) => (coord(r[3]) * board.height) / 100
+    function paint() {
+      ctx.fillStyle = '#12161c'
+      ctx.fillRect(0, 0, board.width, board.height)
+      ctx.lineWidth = 1
+      ctx.strokeStyle = '#2d3846'
+      for (let i = 0; i < 10; i++)
+        for (let j = 0; j < 10; j++) ctx.strokeRect(i * 76, (j * board.height) / 10, 76, board.height / 10)
+      ctx.setLineDash([10, 7])
+      ctx.strokeStyle = '#a2b6bd'
+      ctx.lineWidth = 2
+      for (const c of rows.filter((r) => r[1] === '机位'))
+        for (const a of rows.filter((r) => r[1] === '演员')) {
+          ctx.beginPath()
+          ctx.moveTo(x(c), y(c))
+          ctx.lineTo(x(a), y(a))
+          ctx.stroke()
+        }
+      ctx.setLineDash([])
+      ctx.font = 'bold 24px sans-serif'
+      for (const r of rows) {
+        ctx.fillStyle = r[1] === '机位' ? '#cbfa79' : r[1] === '演员' ? '#b7aaff' : '#ffc67a'
+        ctx.beginPath()
+        ctx.arc(x(r), y(r), 16, 0, 2 * Math.PI)
+        ctx.fill()
+        ctx.fillText(r[0].slice(0, 6), Math.min(board.width - 140, x(r) + 21), Math.max(24, y(r) - 12))
+      }
+    }
+    paint()
+    let picked: string[] | undefined
+    board.onpointerdown = (e) => {
+      const factor = board.width / board.clientWidth
+      picked = rows.find((r) => Math.hypot(x(r) - e.offsetX * factor, y(r) - e.offsetY * factor) < 42)
+      if (picked) board.setPointerCapture(e.pointerId)
+    }
+    board.onpointermove = (e) => {
+      if (!picked) return
+      picked[2] = String(Math.round(coord(String((100 * e.offsetX) / board.clientWidth))))
+      picked[3] = String(Math.round(coord(String((100 * e.offsetY) / board.clientHeight))))
+      paint()
+    }
+    board.onpointerup = board.onpointercancel = () => {
+      if (picked) {
+        picked = undefined
+        change()
+      }
+    }
+  },
+} satisfies Desk
