@@ -1,10 +1,19 @@
 # OmniBoard Views · 画布视图社区
 
-[浏览并下载视图](https://aimerfeng.github.io/OmniBoard-Views/) · [离线包与官方合集](https://github.com/aimerfeng/OmniBoard-Views/releases/latest) · [提出需求或反馈问题](https://github.com/aimerfeng/OmniBoard-Views/issues)
+[浏览并下载视图](https://omniboard-tv.github.io/OmniBoard-Views/) · [离线包与官方合集](https://github.com/OmniBoard-TV/OmniBoard-Views/releases/latest) · [提出需求或反馈问题](https://github.com/OmniBoard-TV/OmniBoard-Views/issues)
 
 为 OmniBoard 桌面画布分享独立的 HTML 视图。首发的「代码成片」把镜头、运动和时间编排成脚本，在支持的客户端里可创建代码视频草稿。
 
 [官方视图和设计依据](docs/scenes.md) · [投稿指南](CONTRIBUTING.md) · [开发接口](docs/sdk.md) · [最小示例](community/scene-notes/index.html)
+
+## 1.1 版创作台
+
+打开视图后，可以在目录中选中镜头、场景或素材，直接在中央预演，在参数区修改内容。点击预览区右上角的展开图标进入专注模式，按 Esc 返回。下方「输出内容」可以核对即将写入画布的文本。
+
+- 镜头和字幕支持播放及拖动进度，点时间轴上的片段即可切换编辑对象。
+- 在多画幅适配中拖动取景框调整焦点，在机位走位图中拖动演员和机位标记。也可以直接修改坐标。
+- 支持参考图的视图可从本机选择 PNG、JPEG 或 WebP。图片只在当前预览中使用，不会上传或存入草稿。内置示意图用于预演，实际出片由画布节点完成。
+- 新视图会展示可编辑的示例，点击「清空」可从头开始。已保存的草稿会优先恢复。旧版视图是独立副本，要用新版可从社区重新导入。
 
 ## 使用视图
 

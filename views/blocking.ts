@@ -34,14 +34,14 @@ export default {
       ].join('\n'),
     }
   },
-  illustrate(root, rows, values, change) {
+  illustrate(root, rows, values, change, selected) {
     const board = document.createElement('canvas')
     board.width = 760
     board.height = Math.min(
       880,
       Math.max(320, Math.round((board.width * num(values[2], 8)) / num(values[1], 10))),
     )
-    board.style.width = '100%'
+    board.style.width = `min(100%, ${(56 * board.width) / board.height}vh)`
     board.style.touchAction = 'none'
     board.setAttribute('aria-label', '机位俯视图，可拖动标记或编辑坐标')
     const caption = document.createElement('small')
@@ -74,14 +74,21 @@ export default {
         ctx.beginPath()
         ctx.arc(x(r), y(r), 16, 0, 2 * Math.PI)
         ctx.fill()
+        if (rows[selected] === r) {
+          ctx.beginPath()
+          ctx.arc(x(r), y(r), 25, 0, Math.PI * 2)
+          ctx.strokeStyle = '#fff'
+          ctx.stroke()
+        }
         ctx.fillText(r[0].slice(0, 6), Math.min(board.width - 140, x(r) + 21), Math.max(24, y(r) - 12))
       }
     }
     paint()
     let picked: string[] | undefined
     board.onpointerdown = (e) => {
-      const factor = board.width / board.clientWidth
-      picked = rows.find((r) => Math.hypot(x(r) - e.offsetX * factor, y(r) - e.offsetY * factor) < 42)
+      const px = (e.offsetX * board.width) / board.clientWidth,
+        py = (e.offsetY * board.height) / board.clientHeight
+      picked = rows.find((r) => Math.hypot(x(r) - px, y(r) - py) < 42)
       if (picked) board.setPointerCapture(e.pointerId)
     }
     board.onpointermove = (e) => {
@@ -92,8 +99,9 @@ export default {
     }
     board.onpointerup = board.onpointercancel = () => {
       if (picked) {
+        const index = rows.indexOf(picked)
         picked = undefined
-        change()
+        change(index)
       }
     }
   },

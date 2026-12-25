@@ -1,20 +1,192 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>场景速记</title>
-<style>body{font:16px/1.6 system-ui;margin:25px;background:#17191e;color:white}textarea,button{display:block;padding:10px;margin:10px 0;font:inherit}textarea{width:90%}</style></head>
-<body><h1>场景速记</h1><label>今日记录<textarea rows="6"></textarea></label><button>添加到画布</button><p role="status"></p>
-<script>
-const message = document.querySelector('p')
-const button = document.querySelector('button')
-button.disabled = !window.omni
-if (!window.omni) message.textContent = '导入桌面画布后可保存。'
-button.onclick = async () => {
-  const text = document.querySelector('textarea').value.trim()
-  if (!text) { message.textContent = '请先写下内容。'; return }
-  button.disabled = true
-  try {
-    await window.omni.canvas.addText({ title: '场景速记', text })
-    message.textContent = '已添加。'
-  } catch { message.textContent = '未添加，内容已保留。' }
-  finally { button.disabled = false }
-}
-</script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>场景速记</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #eeeef2;
+        background: #101216;
+        font:
+          15px/1.65 'Segoe UI',
+          'Microsoft YaHei',
+          system-ui,
+          sans-serif;
+        color-scheme: dark;
+      }
+      main {
+        width: min(860px, 94vw);
+        margin: 6vh auto;
+      }
+      header,
+      footer,
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      svg {
+        width: 43px;
+        height: 43px;
+        background: #23322e;
+        color: #abe8cb;
+        border-radius: 12px;
+        padding: 9px;
+      }
+      h1 {
+        font-size: 23px;
+        line-height: 1.25;
+        margin: 0;
+      }
+      small,
+      output {
+        color: #a4adba;
+        font-size: 12px;
+      }
+      #day {
+        margin-left: auto;
+      }
+      section {
+        margin: 24px 0 14px;
+        border: 1px solid #30353e;
+        border-radius: 16px;
+        background: #191c22;
+        overflow: hidden;
+      }
+      nav {
+        border-bottom: 1px solid #30353e;
+        padding: 16px 24px;
+      }
+      button,
+      select,
+      textarea {
+        font: inherit;
+      }
+      select {
+        border-radius: 6px;
+        border: 1px solid #424951;
+        background: #262c33;
+        padding: 5px 8px;
+        font-size: 13px;
+      }
+      textarea {
+        resize: vertical;
+        width: 100%;
+        display: block;
+        color: inherit;
+        padding: 24px 28px;
+        line-height: 36px;
+        font-size: 17px;
+        min-height: 36vh;
+        border: none;
+        background: repeating-linear-gradient(transparent 0 35px, #373a45 35px 36px) 0 24px;
+        background-clip: content-box;
+      }
+      textarea:focus {
+        outline: 1px solid #abe8cb;
+        outline-offset: -2px;
+      }
+      label {
+        font-weight: 600;
+      }
+      output {
+        margin-left: auto;
+      }
+      button {
+        background: #abe8cb;
+        color: #11241d;
+        border: none;
+        font-weight: 650;
+        padding: 10px 17px;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      footer {
+        justify-content: space-between;
+      }
+      p {
+        color: #b7c0cd;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 5h12v4H3zm0 4v12h18V9h-5M5 15h6m3 2 7-12-3-2-7 12v3z" />
+        </svg>
+        <div>
+          <h1>场景速记</h1>
+          <small>剧组笔记　/　OmniBoard</small>
+        </div>
+        <small id="day"></small>
+      </header>
+      <section>
+        <nav>
+          <label for="memo">现场笔记</label
+          ><select aria-label="笔记类型">
+            <option>场景速记</option>
+            <option>镜头灵感</option>
+            <option>接戏提醒</option>
+            <option>待补拍</option></select
+          ><output>0 字</output>
+        </nav>
+        <textarea
+          id="memo"
+          placeholder="记下这一场的动作、光线，或一个转瞬即逝的想法…"
+          maxlength="19000"
+        ></textarea>
+      </section>
+      <footer>
+        <p role="status">Ctrl + Enter 写入画布，原稿留在当前页面。</p>
+        <button>添加到画布 ↗</button>
+      </footer>
+    </main>
+    <script>
+      const message = document.querySelector('p')
+      const button = document.querySelector('button')
+      const memo = document.querySelector('textarea')
+      document.querySelector('#day').textContent = new Date().toLocaleDateString('zh-CN', {
+        dateStyle: 'full',
+      })
+      memo.oninput = () => {
+        document.querySelector('output').textContent = Array.from(memo.value.trim()).length + ' 字'
+      }
+      memo.onkeydown = (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault()
+          button.click()
+        }
+      }
+      button.disabled = !window.omni
+      if (!window.omni) message.textContent = '导入桌面画布后可添加文本节点。'
+      button.onclick = async () => {
+        const text = memo.value.trim()
+        if (!text) {
+          message.textContent = '请先写下内容。'
+          return
+        }
+        button.disabled = true
+        try {
+          await window.omni.canvas.addText({ title: document.querySelector('select').value, text })
+          message.textContent = '已添加到画布，原稿仍在本页。'
+        } catch {
+          message.textContent = '未添加，内容已保留。'
+        } finally {
+          button.disabled = false
+        }
+      }
+    </script>
+  </body>
+</html>

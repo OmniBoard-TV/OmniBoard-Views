@@ -45,6 +45,12 @@ export type Desk = {
   ) => { stats: Summary[]; output: string; invalid?: boolean; segments?: { label: string; weight: number }[] }
   film?: boolean
   choices?: Record<string, string[]>
-  illustrate?: (root: HTMLElement, rows: Row[], values: string[], change: () => void) => void
+  illustrate?: (
+    root: HTMLElement,
+    rows: Row[],
+    values: string[],
+    change: (index?: number) => void,
+    selected: number,
+  ) => void
   file?: string
 }

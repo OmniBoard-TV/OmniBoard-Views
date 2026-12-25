@@ -1,16 +1,7 @@
 import type { Desk, Info, NodeInfo, Row, FilmDraft } from './types'
+import { references } from './references'
 import { previews } from './preview'
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', css = '') {
-  const item = document.createElement(tag)
-  item.className = css
-  item.textContent = text
-  return item
-}
-function button(label: string, click: () => void) {
-  const b = element('button', label)
-  b.onclick = click
-  return b
-}
+import { studio, icon, el as element, button, pad, caption, svgButtons as icons } from './studio'
 function confirmation(text: string, done: () => void) {
   const dialog = element('dialog'),
     nav = element('nav')
@@ -33,22 +24,69 @@ export function mount(info: Info, desk: Desk) {
     nodes: NodeInfo[] = [],
     busy = false
   const app = document.querySelector('main')!
-  app.innerHTML = `<header><div><div class="kicker"></div><h1></h1><p></p></div><nav><button id="sample">载入示例</button><button id="save">保存草稿</button><button class="primary" id="send">写入画布 ↗</button></nav></header>
-  <div class="layout"><div class="panel"><div class="bar"><h2>创作设置</h2><small id="project"></small></div>
-  <div class="fields"></div><details id="materials"><summary>从画布选取素材</summary>
-  <div class="guide"><input type="search" aria-label="查找节点" placeholder="搜索文字或名称"><select id="filter" aria-label="节点类型"><option value="">全部类型</option></select><button id="reload">刷新节点</button></div>
-  <small id="count"></small><div id="nodes"></div></details>
-  <div id="rows"></div><button id="add">＋ 添加一行</button></div>
-  <aside class="panel"><div class="bar"><h2>工作台预览</h2><small id="state"></small></div><div class="stats"></div>
-  <div class="timeline"></div><div class="preview"></div><div class="tabs"></div><p role="status" id="status"></p>
-  <pre tabindex="0"></pre><small id="hint"></small></aside></div>`
+  let selected = 0
+  const ui = studio(info.id)
+  app.dataset.mode = ui.mode
+  app.dataset.view = info.id
+  app.style.setProperty('--accent', ui.accent)
+  app.innerHTML = `<header><div class="logo"></div><div class="identity"><h1></h1><div class="kicker"></div></div>
+  <small id="project"></small>
+  <nav><button id="sample">载入示例</button><button id="blank">清空</button><button id="save">保存草稿</button><button class="primary" id="send">写入画布</button></nav></header>
+  <div class="layout">
+  <section class="library panel">
+    <div class="bar"><h2 id="directory"></h2><span class="number"></span><button id="add"></button></div>
+    <div id="list"></div>
+    <details id="materials"><summary>从画布选取素材</summary>
+    <div class="guide"><input type="search" aria-label="查找节点" placeholder="搜索文字或名称"><select id="filter" aria-label="节点类型"><option value="">全部类型</option></select><button id="reload">刷新节点</button></div>
+    <small id="count"></small><div id="nodes"></div></details>
+  </section>
+  <section class="monitor panel">
+    <div class="bar"><h2 id="stage-name"></h2><small id="state"></small><button id="focus" aria-label="专注预览" aria-pressed="false" title="专注预览"></button></div>
+    <div class="preview"></div>
+    <div class="metrics"><div class="stats"></div><div class="tabs"></div></div>
+    <details class="result"><summary>输出内容</summary><pre tabindex="0"></pre></details>
+  </section>
+  <aside class="panel inspector">
+    <div class="bar"><h2>参数调整</h2><span class="position"></span></div>
+    <div id="rows"></div><div class="references"></div><div class="setting">项目设置</div><div class="fields"></div>
+  </aside></div>
+  <footer><span id="hint"></span><span role="status" id="status"></span></footer>`
   const get = <T extends HTMLElement = HTMLElement>(q: string) => app.querySelector<T>(q)!
+  let messageTimer: number | undefined
   const status = (s: string) => {
+    clearTimeout(messageTimer)
+    if (s)
+      messageTimer = window.setTimeout(() => {
+        get('#status').textContent = ''
+      }, 5100)
     get('#status').textContent = s
   }
   get('h1').textContent = info.name
-  get('header p').textContent = info.description
-  get('.kicker').textContent = 'OMNIBOARD  /  ' + info.category
+  get('.kicker').textContent = info.category + '  /  OmniBoard'
+  get('.logo').append(icon(ui.path))
+  get('#directory').textContent = ui.list
+  get('#stage-name').textContent = ui.stage
+  get('.setting').prepend(icon(icons.settings))
+  get('#add').textContent = '添加' + ui.unit
+  get('#add').prepend(icon(icons.add))
+  get('#focus').append(icon(icons.expand))
+  function focusMode(active: boolean) {
+    app.classList.toggle('focus', active)
+    get('#focus').setAttribute('aria-pressed', String(active))
+    get('#focus').title = active ? '退出专注预览' : '专注预览'
+  }
+  get('#focus').onclick = () => focusMode(!app.classList.contains('focus'))
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !document.querySelector('dialog[open]')) focusMode(false)
+  })
+  const syncReferences = references(info.id, get('.references'), status, () => update(false))
+  get('#sample').prepend(icon(icons.sample))
+  get('#save').prepend(icon(icons.save))
+  get('#blank').onclick = () =>
+    confirmation('清空当前内容，从空白开始？已保存的本机草稿不会改变。', () => {
+      reset(false)
+      update()
+    })
   get('#hint').textContent = omni
     ? '草稿需手动保存，仅保存在本机当前项目。'
     : '独立预览 · 请在桌面画布中导入此视图以保存草稿和使用节点。'
@@ -61,6 +99,11 @@ export function mount(info: Info, desk: Desk) {
       ? '仅创建代码视频草稿。到画布节点确认生成和渲染。'
       : '此宿主支持脚本文本交接。可将脚本连接到画布的代码视频节点，再生成成片。'
   }
+  send.prepend(icon(icons.send))
+  if (!omni) {
+    save.hidden = send.hidden = true
+    get('#hint').textContent = info.description + '  ·  导入桌面画布后可保存草稿并写入节点。'
+  }
   function lock(state: boolean) {
     busy = state
     send.disabled = save.disabled = state || !omni
@@ -68,12 +111,18 @@ export function mount(info: Info, desk: Desk) {
   function output() {
     return desk.calculate(rows, values)
   }
+  function select(index: number) {
+    if (index < 0 || index >= rows.length) return
+    selected = index
+    render(false)
+    get('#list').querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
   function update(dirty = true) {
     if (dirty) {
       get('#state').textContent = '未保存'
       status('')
     }
-    const { stats, segments = [], output: text } = output()
+    const { stats, segments = [], output: text, invalid } = output()
     get('.stats').replaceChildren(
       ...stats.map((x) => {
         const box = element('div')
@@ -81,18 +130,44 @@ export function mount(info: Info, desk: Desk) {
         return box
       }),
     )
-    get('.timeline').replaceChildren(
-      ...segments.map((x) => {
-        const bar = element('span', x.label)
-        bar.style.flex = String(x.weight)
-        bar.title = x.label + ' · ' + x.weight.toFixed(2) + 's'
-        return bar
-      }),
-    )
+    get('.result').classList.toggle('invalid', Boolean(invalid))
+    get('.result summary').textContent = invalid ? '检查输出问题' : '输出内容'
     if (info.id === 'code-film') get('pre').setAttribute('aria-label', '成片脚本')
     get('pre').textContent = text
-    previews(info.id, get('.preview'), rows, values, segments)
-    desk.illustrate?.(get('.preview'), rows, values, () => render())
+    get('.number').textContent = String(rows.length)
+    get('.position').textContent = rows.length ? ui.unit + '  ' + pad(selected + 1) : '暂无内容'
+    const list = get('#list')
+    list.replaceChildren(
+      ...rows.map((row, i) => {
+        const title = caption(info.id, row)
+        const item = button('', () => select(i))
+        item.setAttribute('aria-current', String(i === selected))
+        item.title = title
+        const label = element('span', '', 'item-label')
+        const details =
+          info.id === 'subtitle' || info.id === 'retake'
+            ? row[0] + ' – ' + row[1] + ' s'
+            : info.id === 'comic'
+              ? '第 ' + row[0] + ' 页'
+              : row[1]
+        label.append(element('b', title), element('small', details || ui.unit + ' ' + pad(i + 1)))
+        item.append(element('span', pad(i + 1), 'index'), label)
+        if (segments[i]) item.append(element('small', Number(segments[i].weight.toFixed(2)) + 's', 'length'))
+        return item
+      }),
+    )
+    const reference = syncReferences(rows, selected)
+    const root = get('.preview')
+    if (!rows.length) {
+      root.replaceChildren(button('添加第一个' + ui.unit, () => get('#add').click(), icons.add))
+      return
+    }
+    const change = (i = selected) => {
+      selected = i
+      render()
+    }
+    previews(info.id, root, rows, values, segments, selected, select, change, reference)
+    desk.illustrate?.(root, rows, values, change, selected)
   }
   function field(text: string, data: string[], index: number, area: boolean) {
     const label = element('label', text)
@@ -111,6 +186,9 @@ export function mount(info: Info, desk: Desk) {
     }
     const el = area ? element('textarea') : element('input')
     el.value = data[index] || ''
+    if (el instanceof HTMLInputElement && ['标题颜色', '背景色'].includes(text)) el.type = 'color'
+    el.placeholder = '填写' + text.split('（')[0]
+    if (/秒|小节|宽度|高度|纵深|帧率|BPM|%|页码|语速/.test(text)) el.inputMode = 'decimal'
     el.maxLength = area ? 3500 : 350
     el.oninput = () => {
       data[index] = el.value
@@ -120,54 +198,52 @@ export function mount(info: Info, desk: Desk) {
     return label
   }
   function render(dirty = true) {
+    selected = Math.max(0, Math.min(rows.length - 1, selected))
     get('.fields').replaceChildren(...desk.inputs.map((label, i) => field(label, values, i, false)))
-    get('#rows').replaceChildren(
-      ...rows.map((row, i) => {
-        const card = element('div', '', 'record'),
-          nav = element('div', '', 'row-tools'),
-          cells = element('div', '', 'cells')
-        const move = (to: number) => {
-          rows.splice(to, 0, ...rows.splice(i, 1))
-          render()
-        }
-        const up = button('上移', () => move(i - 1)),
-          down = button('下移', () => move(i + 1))
-        up.disabled = i === 0
-        down.disabled = i === rows.length - 1
-        nav.append(
-          element('span', String(i + 1).padStart(2, '0'), 'num'),
-          up,
-          down,
-          button('复制', () => {
-            insert([...row], i + 1)
-          }),
-          button('删除', () => {
+    const i = selected,
+      row = rows[i],
+      area = get('#rows')
+    area.replaceChildren()
+    if (row) {
+      const card = element('div', '', 'record'),
+        nav = element('div', '', 'row-tools'),
+        cells = element('div', '', 'cells')
+      const move = (to: number) => {
+        rows.splice(to, 0, ...rows.splice(i, 1))
+        selected = to
+        render()
+      }
+      const up = button('上移', () => move(i - 1), icons.up),
+        down = button('下移', () => move(i + 1), icons.down)
+      up.disabled = i === 0
+      down.disabled = i === rows.length - 1
+      nav.append(
+        up,
+        down,
+        button('复制', () => insert([...row], i + 1), icons.copy),
+        button(
+          '删除',
+          () => {
             const remove = () => {
               rows.splice(i, 1)
               render()
             }
-            if (row.some(Boolean)) confirmation('删除这一行？', remove)
+            if (row.some(Boolean)) confirmation('删除' + ui.unit + ' ' + pad(i + 1) + '？', remove)
             else remove()
-          }),
-        )
-        cells.append(
-          ...desk.columns.map((label, j) =>
-            field(
-              label,
-              row,
-              j,
-              !label.includes('秒') &&
-                !label.includes('宽度') &&
-                !label.includes('高度') &&
-                !label.includes('小节') &&
-                !label.includes('页码'),
-            ),
-          ),
-        )
-        card.append(nav, cells)
-        return card
-      }),
-    )
+          },
+          icons.remove,
+        ),
+      )
+      desk.columns.forEach((label, j) => {
+        const compact =
+          /秒|宽度|高度|小节|页码|%|集悬念|景别|运镜|场景名|类型|名称|角色名|移动|版式|段落/.test(label)
+        const input = field(label, row, j, !compact)
+        if (compact) input.classList.add('compact')
+        cells.append(input)
+      })
+      card.append(cells, nav)
+      area.append(card)
+    }
     update(dirty)
   }
   function insert(row: Row, i = rows.length) {
@@ -175,10 +251,12 @@ export function mount(info: Info, desk: Desk) {
       status('单次最多编辑 120 行，请分批处理。')
       return
     }
+    selected = i
     rows.splice(i, 0, row)
     render()
   }
   function reset(sample: boolean) {
+    selected = 0
     rows = sample ? structuredClone(desk.samples) : [desk.columns.map(() => '')]
     values = desk.inputs.map((_, i) => desk.defaults?.[i] ?? '')
     render(sample)
@@ -187,16 +265,21 @@ export function mount(info: Info, desk: Desk) {
     confirmation('用示例替换当前编辑内容？保存前不会改动本机草稿。', () => reset(true))
   get('#add').onclick = () => {
     insert(desk.columns.map(() => ''))
-    get('#rows').lastElementChild?.querySelector('textarea,input')?.scrollIntoView({ block: 'nearest' })
+    get('#rows').querySelector<HTMLElement>('textarea,input')?.focus()
+    get('#list').lastElementChild?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
   const films = element('section', '', 'films')
   if (desk.film && omni) {
-    get('.fields').before(films)
+    get('#materials').before(films)
     get('#materials summary').textContent = '从画布读取文稿与参考素材'
   }
   function showFilms() {
     if (!desk.film || !omni) return
     const clips = nodes.filter((n) => n.kind === 'codeVideo')
+    if (!clips.length) {
+      films.replaceChildren()
+      return
+    }
     const bar = element('div', '', 'bar')
     bar.append(
       element('small', '画布中的代码视频 · ' + clips.length),
@@ -244,6 +327,7 @@ export function mount(info: Info, desk: Desk) {
             status('节点内容过长，请先在画布分段。')
             return
           }
+          selected = keep.length
           rows = [...keep, ...incoming]
           render()
           status('已加入 ' + incoming.length + ' 行')
@@ -382,7 +466,8 @@ export function mount(info: Info, desk: Desk) {
     }
   }
   async function init() {
-    reset(!omni)
+    reset(true)
+    get('#state').textContent = '示例数据'
     if (!omni) {
       lock(false)
       get('#materials').hidden = true
@@ -417,7 +502,6 @@ export function mount(info: Info, desk: Desk) {
       lock(false)
     }
     if (desk.film) void sync()
-    if (info.id === 'assets') get<HTMLDetailsElement>('#materials').open = true
   }
   void init()
 }

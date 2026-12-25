@@ -79,7 +79,45 @@ try {
       await v.locator('.preview input').fill('5')
       assert.match(await v.locator('.stage').innerText(), /曲线/)
       await v.getByLabel('画幅').selectOption('9:16')
+      await v.locator('.result summary').click()
       assert.match(await v.locator('pre').innerText(), /9:16/)
+    }
+    assert.equal(await v.locator('#list [aria-current=true]').count(), 1)
+    await v.locator('#focus').click()
+    assert.equal(await v.locator('.inspector').isVisible(), false)
+    await v.keyboard.press('Escape')
+    assert.equal(await v.locator('.inspector').isVisible(), true)
+    if (item.id === 'social') {
+      await v.locator('.frame').click({ position: { x: 60, y: 100 } })
+      assert.ok(Number(await v.getByLabel('焦点 X %').inputValue()) < 25)
+      await v.locator('.people button').nth(1).click()
+      assert.equal(await v.getByLabel('渠道').inputValue(), '方形封面')
+    }
+    if (item.id === 'assets') {
+      await v.getByLabel('移动素材 01').selectOption('补拍')
+      assert.equal(await v.locator('.column').last().locator('.asset').count(), 2)
+    }
+    if (item.id === 'campaign') {
+      await v.locator('.options').first().locator('button').nth(1).click()
+      assert.match(await v.locator('.copy strong').innerText(), /一只包/)
+    }
+    if (item.id === 'continuity') assert.equal(await v.locator('.changed').count(), 2)
+    if (item.id === 'lesson') {
+      await v.getByText('查看验收问题').click()
+      assert.ok(await v.getByText('支点在哪里？', { exact: true }).first().isVisible())
+    }
+    if (item.id === 'comic') {
+      await v.locator('.people button').nth(1).click()
+      assert.equal(await v.getByLabel('页码').inputValue(), '2')
+    }
+    if (item.id === 'product') {
+      await v.locator('.references input').setInputFiles('test-results/code-film.png')
+      await v.locator('img.reference').waitFor({ timeout: 3000 })
+      await v.locator('#list button').nth(1).click()
+      assert.equal(await v.locator('img.reference').count(), 0)
+      await v.locator('#list button').first().click()
+      await v.locator('.references').getByText('移除').click()
+      assert.equal(await v.locator('img.reference').count(), 0)
     }
     if (item.id === 'blocking') {
       const { x, y, width, height } = await v.locator('canvas').boundingBox()
@@ -98,6 +136,9 @@ try {
       await v.getByText('播放字效').click()
       await v.getByText('停止预演').click()
     }
+    await v.locator('#blank').click()
+    await v.locator('dialog[open] button').last().click()
+    assert.equal(await v.locator('#list button').count(), 1)
     await v.locator('#add').click()
     await v.locator('.record').last().locator('textarea,input').first().fill('新内容')
     await v.locator('.record').last().getByText('上移').click()

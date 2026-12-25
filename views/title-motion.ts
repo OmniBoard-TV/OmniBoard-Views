@@ -22,7 +22,7 @@ export default {
       output: [title, '字色 ' + ink + ' / 背景 ' + bg + ' / 字距 ' + spacing + 'px', seq.output].join('\n'),
     }
   },
-  illustrate(root, rows, [, ink, bg, spacing]) {
+  illustrate(root, rows, [, ink, bg, spacing], _change, selected) {
     const stage = document.createElement('div'),
       play = document.createElement('button')
     stage.className = 'stage'
@@ -30,9 +30,10 @@ export default {
     stage.style.color = ink
     stage.style.letterSpacing = Math.min(40, num(spacing)) + 'px'
     stage.style.overflow = 'hidden'
-    stage.textContent = rows[0]?.[0] || '输入片头文字'
+    stage.textContent = rows[selected]?.[0] || '输入片头文字'
     play.textContent = '播放字效'
     root.append(stage, play)
+    const frames = rows.slice(selected).concat(rows.slice(0, selected))
     let running = false
     play.onclick = () => {
       if (running) {
@@ -46,7 +47,7 @@ export default {
       function frame() {
         if (!running || !stage.isConnected) return
         let t = (performance.now() - start) / 1000
-        for (const [text, kind, sec] of rows) {
+        for (const [text, kind, sec] of frames) {
           const duration = num(sec, 3)
           if (t >= duration) {
             t -= duration
