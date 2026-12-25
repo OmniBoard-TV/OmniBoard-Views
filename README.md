@@ -14,7 +14,7 @@
 
 | [**商品摄影棚**](https://omniboard-tv.github.io/OmniBoard-Views/#product) | [**分镜导演台**](https://omniboard-tv.github.io/OmniBoard-Views/#storyboard) | [**角色设定集**](https://omniboard-tv.github.io/OmniBoard-Views/#cast) |
 | :---: | :---: | :---: |
-| [![商品摄影棚](site/previews/70bac3e82834c023ca704db1e8a6da7845c7ed9de58de21d7a18a700ceb30411-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#product) | [![分镜导演台](site/previews/1d9d3e03f1dd8fa28193e256ba40434291db5a3ab35fcca71dc65631257adc6d-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#storyboard) | [![角色设定集](site/previews/34cfe9d6a7cd7acd72bbd93db703f14efe178d5df3bb1815ce5ac17090d8c345-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#cast) |
+| [![商品摄影棚](site/previews/eb8a07b8a15874e37ebb9c425ad043d0aa6b23e8210da3cbef0ccb0dfa78b7db-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#product) | [![分镜导演台](site/previews/1408c448826fb8ce5d0e2749c8c1bab61890b3fe08a89da87b34dcdf325e1e45-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#storyboard) | [![角色设定集](site/previews/aa753d26fd209c796c8ead6e9e1075d5eab0f11f43e06e6a406fec83a7a397be-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#cast) |
 | 布置灯光与机位 | 预演镜头与切换节奏 | 整理角色外观与设定 |
 
 ## 按创作场景查找
@@ -34,19 +34,19 @@
 
 [场景设计说明](docs/scenes.md) · [开发接口](docs/sdk.md) · [最小示例](community/scene-notes/index.html)
 
-## 1.1 版创作台
+## 1.2 版创作台
 
-打开视图后，可以在目录中选中镜头、场景或素材，直接在中央预演，在参数区修改内容。点击预览区右上角的展开图标进入专注模式，按 Esc 返回。下方「输出内容」可以核对即将写入画布的文本。
+用「场记与接戏」并排或滑动比对同场镜头，直接在差异行里修改道具位置。点「漫画排版台」的对白按钮可单看构图，在「商品摄影棚」打开细节放大后可以移动查看材质。示例画面已随 HTML 打包。点击预览区右上角的展开图标进入专注模式，按 Esc 返回。下方「输出内容」可以核对即将写入画布的文本。
 
 - 镜头和字幕支持播放及拖动进度，点时间轴上的片段即可切换编辑对象。
 - 在多画幅适配中拖动取景框调整焦点，在机位走位图中拖动演员和机位标记。也可以直接修改坐标。
 - 支持参考图的视图可从本机选择 PNG、JPEG 或 WebP。图片只在当前预览中使用，不会上传或存入草稿。内置示意图用于预演，实际出片由画布节点完成。
-- 新视图会展示可编辑的示例，点击「清空」可从头开始。已保存的草稿会优先恢复。旧版视图是独立副本，要用新版可从社区重新导入。
+- 新视图会展示可编辑的示例，点击「清空」可从头开始。已保存的草稿会优先恢复。已导入的视图不会自动覆盖。需要独立试用时请重新导入。要保留原项目标签，可先导出旧版备份，再在「管理源码」中选择「替换 HTML 文件」并核对后保存。替换会更新本机引用该视图的所有项目。
 
 ## 使用视图
 
 1. 在社区按场景筛选，打开详情。官方视图可以在隔离的示例环境中试用，不会连接真实项目。
-2. 桌面版 0.6.12 可从项目顶部「视图」查看界面、下载文件或直接导入。首页「视图」也可以管理本机视图。已有 HTML 时，在项目中点「＋」→「导入视图」。
+2. 桌面版 0.6.12 可从项目顶部「视图」下载文件或直接导入。内置截图与文件版本绑定，缺少新版本截图时可到在线社区查看。首页「视图」也可以管理本机视图。已有 HTML 时，在项目中点「＋」→「导入视图」。
 3. 核对源码和权限后，信任并保存。视图里的草稿按项目和视图留在本机。写入节点会改变当前画布，请核对弹窗里的内容。
 
 0.6.8 可手动导入 HTML 和写入成片脚本。带有新版社区接口的客户端还可以创建代码视频草稿，随后在原画布中执行生成和渲染。社区不提供模型、渲染算力、登录凭证或私人项目数据。

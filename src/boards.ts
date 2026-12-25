@@ -1,9 +1,11 @@
 import { el, button, pad } from './studio'
 import { num, distinct, time } from './tools'
 import type { Reference } from './references'
-import { avatar, landscape, room, pack } from './scenery'
+import { picture } from './scenery'
+import { continuity } from './continuity'
 import type { Row } from './types'
-type Board = {
+export type Board = {
+  controls: HTMLElement
   reference: Reference
   id: string
   root: HTMLElement
@@ -13,7 +15,8 @@ type Board = {
   select: (i: number) => void
   change: (i?: number) => void
 }
-export function drawBoard({ id, root, rows, values, selected, select, change, reference }: Board) {
+export function drawBoard(board: Board) {
+  const { id, root, rows, values, selected, select, change, reference, controls } = board
   const row = rows[selected]
   const card = (i: number, css = 'card') => {
     const b = button('', () => select(i))
@@ -29,16 +32,38 @@ export function drawBoard({ id, root, rows, values, selected, select, change, re
   switch (id) {
     case 'series': {
       const map = el('div', '', 'story-map')
+      const all = button('全剧', () => filter(false)),
+        unresolved = button('未回收', () => filter(true))
+      const items: HTMLElement[] = []
+      function filter(open: boolean) {
+        all.setAttribute('aria-pressed', String(!open))
+        unresolved.setAttribute('aria-pressed', String(open))
+        items.forEach((x) => (x.hidden = open && !x.hasAttribute('data-open')))
+        empty.hidden = items.some((x) => !x.hidden)
+      }
+      const empty = el('p', '没有待回收的悬念。')
+      controls.append(all, unresolved)
       rows.forEach(([conflict, turn, hook, link], i) => {
+        const ep = el('article', '', 'episode')
         const b = card(i)
-        const top = el('span', '', 'tag')
-        top.append(el('b', 'EP. ' + pad(i + 1)), el('span', link ? '回收第 ' + link + ' 集' : '新线索'))
-        const chain = el('div', '', 'thread')
-        chain.append(section('冲突', conflict), section('转折', turn), section('悬念', hook))
-        b.append(top, chain)
-        map.append(b)
+        const banner = el('div', '', 'episode-cover')
+        banner.append(picture(reference, i), el('b', 'EP. ' + pad(i + 1)))
+        b.append(banner, section('冲突', conflict), section('反转', turn), section('悬念', hook))
+        ep.append(b)
+        const target = rows.findIndex((r, n) => n > i && +r[3] === i + 1)
+        const prev = +link - 1
+        if (hook && target < 0) {
+          ep.dataset.open = ''
+          ep.append(el('small', '悬念待回收', 'pending'))
+        }
+        if (target >= 0) ep.append(button('第 ' + (target + 1) + ' 集回收 →', () => select(target)))
+        if (rows[prev] && prev < i)
+          ep.append(button('← 查看第 ' + (prev + 1) + ' 集的伏笔', () => select(prev)))
+        map.append(ep)
+        items.push(ep)
       })
-      root.append(map)
+      root.append(map, empty)
+      filter(false)
       break
     }
     case 'campaign': {
@@ -46,8 +71,15 @@ export function drawBoard({ id, root, rows, values, selected, select, change, re
       const ad = el('div', '', 'ad')
       const content = el('div', '', 'copy')
       content.append(el('small', values[0] || '广告预览'), el('strong'), el('p'), el('span'))
-      ad.append(reference(selected) ?? pack(), content)
-      const controls = el('div', '', 'remix')
+      ad.append(picture(reference, selected), content)
+      const selection = row.slice(0, 3)
+      const apply = button('应用此组合', () => {
+        row.splice(0, 3, ...selection)
+        change()
+      })
+      apply.disabled = true
+      controls.append(apply)
+      const remix = el('div', '', 'remix')
       const render = (j: number, v: string) => {
         content.children[j + 1].textContent = v || '待填写'
       }
@@ -55,18 +87,20 @@ export function drawBoard({ id, root, rows, values, selected, select, change, re
         const group = el('div', '', 'options')
         group.append(el('small', ['开场', '证据', '行动'][i]))
         set.forEach((v, k) => {
-          const b = button(pad(k + 1), () => {
+          const b = button(pad(k + 1) + '　' + v, () => {
             group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+            selection[i] = v
             render(i, v)
+            apply.disabled = selection.every((value, index) => value === row[index])
           })
           b.title = v
           b.setAttribute('aria-pressed', String(v === row[i].trim()))
           group.append(b)
         })
         render(i, row[i])
-        controls.append(group)
+        remix.append(group)
       })
-      root.append(ad, controls)
+      root.append(ad, remix)
       break
     }
     case 'cast': {
@@ -79,15 +113,31 @@ export function drawBoard({ id, root, rows, values, selected, select, change, re
         section('性格', row[2]),
         section('随身道具', row[3]),
       )
-      sheet.append(reference(selected) ?? avatar(selected), notes)
+      sheet.append(picture(reference, selected), notes)
       root.append(sheet)
       const people = el('div', '', 'people')
       rows.forEach((r, i) => {
         const b = card(i)
-        b.append(reference(i) ?? avatar(i), el('b', r[0] || '角色 ' + pad(i + 1)))
+        b.append(picture(reference, i), el('b', r[0] || '角色 ' + pad(i + 1)))
         people.append(b)
       })
-      root.append(people)
+      const contact = el('div', '', 'lineup')
+      rows.forEach((r, i) => {
+        const face = card(i)
+        face.append(picture(reference, i), el('strong', r[0] || '未命名'), el('span', r[1]))
+        contact.append(face)
+      })
+      const solo = button('个人档案', () => show(false)),
+        both = button('角色对照', () => show(true))
+      function show(wide: boolean) {
+        solo.setAttribute('aria-pressed', String(!wide))
+        both.setAttribute('aria-pressed', String(wide))
+        sheet.hidden = people.hidden = wide
+        contact.hidden = !wide
+      }
+      controls.append(solo, both)
+      root.append(people, contact)
+      show(false)
       break
     }
     case 'comic': {
@@ -101,43 +151,21 @@ export function drawBoard({ id, root, rows, values, selected, select, change, re
       rows.forEach(([page, shot, speech, width], i) => {
         if (page !== row[0]) return
         const panel = card(i, width.includes('宽') ? 'comic wide' : 'comic')
-        panel.append(
-          reference(i) ?? (i % 3 === 1 ? avatar(i) : landscape(i, i % 3 === 2)),
-          el('span', shot || '空画格'),
-        )
+        panel.append(picture(reference, i), el('span', shot || '空画格'))
         if (speech) panel.append(el('strong', speech))
         paper.append(panel)
       })
+      const speech = button('对白', () => {
+        paper.classList.toggle('silent')
+        speech.setAttribute('aria-pressed', String(!paper.classList.contains('silent')))
+      })
+      speech.setAttribute('aria-pressed', 'true')
+      controls.append(speech)
       root.append(pages, paper)
       break
     }
     case 'continuity': {
-      const prev = rows
-        .slice(0, selected)
-        .map((r) => r[0].trim())
-        .lastIndexOf(row[0].trim())
-      const next = rows.findIndex((r, i) => i > selected && r[0].trim() === row[0].trim())
-      const pair = prev >= 0 ? [prev, selected] : [selected, next]
-      const grid = el('div', '', 'compare')
-      for (const i of pair) {
-        if (i < 0) {
-          grid.append(el('p', '暂无同场记录，新增同名场景可对照。'))
-          continue
-        }
-        const b = card(i)
-        b.append(
-          reference(i) ?? room(rows[i][1].includes('夜'), rows[i][2].includes('左')),
-          el('b', '#' + pad(i + 1) + '　' + rows[i][0]),
-        )
-        for (let j = 1; j < 4; j++) {
-          const line = section(['', '光线', '道具', '服化'][j], rows[i][j])
-          if (pair[1] >= 0 && rows[pair[0]][j].trim() !== rows[pair[1]][j].trim())
-            line.classList.add('changed')
-          b.append(line)
-        }
-        grid.append(b)
-      }
-      root.append(grid, el('small', '橙色标记表示同一场景的记录存在差异。'))
+      continuity(board)
       break
     }
     case 'social': {
@@ -154,7 +182,9 @@ export function drawBoard({ id, root, rows, values, selected, select, change, re
       const coord = (i: number) => clamp(Number.isFinite(+values[i]) ? +values[i] : 50)
       frame.style.aspectRatio = String(w / h)
       frame.style.maxWidth = String((390 * w) / h) + 'px'
+      const renders: (() => void)[] = []
       function position() {
+        renders.forEach((refresh) => refresh())
         Object.assign(crop.style, {
           left: clamp(coord(2) - cw * 50, 100 * (1 - cw)) + '%',
           top: clamp(coord(3) - ch * 50, 100 * (1 - ch)) + '%',
@@ -185,13 +215,38 @@ export function drawBoard({ id, root, rows, values, selected, select, change, re
         change()
         root.querySelector<HTMLButtonElement>('.frame')?.focus()
       }
-      frame.append(reference(0) ?? landscape(0), crop)
+      frame.append(picture(reference, 0), crop)
       const versions = el('div', '', 'people')
       rows.forEach(([name, x, y], i) => {
         const b = card(i)
-        b.append(el('strong', name || '未命名'), el('small', x + ' × ' + y))
+        const mini = el('div', '', 'rendition')
+        const ratio = num(x, 1) / num(y, 1)
+        mini.style.aspectRatio = String(ratio)
+        const image = picture(reference, 0)
+        const width = Math.min(1, (ratio * h) / w),
+          height = Math.min(1, w / (ratio * h))
+        const sync = () =>
+          Object.assign(image.style, {
+            position: 'absolute',
+            width: 100 / width + '%',
+            height: 100 / height + '%',
+            left: -clamp(coord(2) - width * 50, 100 * (1 - width)) / width + '%',
+            top: -clamp(coord(3) - height * 50, 100 * (1 - height)) / height + '%',
+          })
+        renders.push(sync)
+        sync()
+        mini.append(image)
+        const result = el('div', '', 'output-frame')
+        result.append(mini)
+        b.append(result, el('strong', name || '未命名'), el('small', x + ' × ' + y))
         versions.append(b)
       })
+      controls.append(
+        button('焦点居中', () => {
+          values[2] = values[3] = '50'
+          change()
+        }),
+      )
       root.append(
         frame,
         el('small', '拖动取景框调整焦点   ·   ' + Math.round(cw * w) + ' × ' + Math.round(ch * h) + ' px'),
@@ -203,11 +258,30 @@ export function drawBoard({ id, root, rows, values, selected, select, change, re
       const kanban = el('div', '', 'kanban')
       for (const state of ['待选', '入选', '补拍']) {
         const col = el('div', '', 'column')
+        col.ondragover = (e) => {
+          if (e.dataTransfer?.types.includes('application/x-view-asset')) {
+            e.preventDefault()
+            col.classList.add('receiving')
+          }
+        }
+        col.ondragleave = () => col.classList.remove('receiving')
+        col.ondrop = (e) => {
+          e.preventDefault()
+          col.classList.remove('receiving')
+          const source = e.dataTransfer?.getData('application/x-view-asset')
+          if (source && /^\d+$/.test(source) && rows[+source]) {
+            rows[+source][2] = state
+            change(+source)
+          }
+        }
         col.append(el('b', state + '  ' + rows.filter((r) => r[2] === state).length))
         rows.forEach((r, i) => {
           if (r[2] !== state) return
           const b = card(i)
-          b.append(el('small', r[1] || '未知类型'), el('strong', r[0] || '未命名'), el('span', r[3]))
+          b.draggable = true
+          b.ondragstart = (e) => e.dataTransfer?.setData('application/x-view-asset', String(i))
+          const thumb = picture(reference, i)
+          b.append(thumb, el('small', r[1] || '未知类型'), el('strong', r[0] || '未命名'), el('span', r[3]))
           const s = el('select')
           s.setAttribute('aria-label', '移动素材 ' + pad(i + 1))
           for (const key of ['待选', '入选', '补拍']) s.append(new Option(key, key, false, state === key))
@@ -221,6 +295,11 @@ export function drawBoard({ id, root, rows, values, selected, select, change, re
         })
         kanban.append(col)
       }
+      const dense = button('紧凑列表', () => {
+        kanban.classList.toggle('dense')
+        dense.textContent = kanban.classList.contains('dense') ? '缩略图' : '紧凑列表'
+      })
+      controls.append(dense)
       root.append(kanban)
       break
     }
@@ -247,7 +326,23 @@ export function drawBoard({ id, root, rows, values, selected, select, change, re
         )
         track.append(lane)
       })
-      root.append(track)
+      const clip = el('div', '', 'retake-frame')
+      clip.append(
+        picture(reference, selected),
+        el('span', 'IN  ' + row[0] + 's     /     OUT  ' + row[1] + 's'),
+        el('strong', row[2]),
+      )
+      controls.append(
+        button('前移 0.1 秒', () => nudge(-0.1)),
+        button('后移 0.1 秒', () => nudge(0.1)),
+      )
+      function nudge(by: number) {
+        if (!row[0] || !row[1] || !(+row[0] >= 0 && +row[1] > +row[0] && +row[1] <= duration)) return
+        const move = Math.min(duration - +row[1], Math.max(-Number(row[0]), by))
+        for (const k of [0, 1]) row[k] = String(Math.round((Number(row[k]) + move) * 1000) / 1000)
+        change()
+      }
+      root.append(clip, track)
       break
     }
   }

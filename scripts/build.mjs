@@ -1,6 +1,7 @@
 import { build } from 'esbuild'
 import { createHash } from 'node:crypto'
 import { mkdir, writeFile, readFile, readdir, copyFile, unlink } from 'node:fs/promises'
+import { sheetFor } from '../src/media.ts'
 import { official } from '../views/index.ts'
 const read = (path) => readFile(path, 'utf8')
 const version = JSON.parse(await read('package.json')).version
@@ -21,7 +22,9 @@ const settings = {
   legalComments: 'none',
 }
 await build({ ...settings, entryPoints: ['site/main.ts'], outfile: 'dist/site.js' })
-const css = await read('src/desk.css')
+const css = (
+  await Promise.all(['desk', 'monitor', 'boards', 'layout'].map((name) => read('src/' + name + '.css')))
+).join('\n')
 function safeString(s, max) {
   return typeof s === 'string' && s.trim() && s.length <= max && !/[<>\x00-\x1F]/.test(s)
 }
@@ -73,11 +76,18 @@ for (const info of official) {
     stdin: { contents, resolveDir: process.cwd(), loader: 'ts' },
     write: false,
   })
+  const sheet = sheetFor(info.id)
+  const mediaCss = sheet
+    ? 'body{--sheet:url(data:image/webp;base64,' +
+      (await readFile('media/' + sheet + '.webp')).toString('base64') +
+      ')}'
+    : ''
   const html =
     '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
     info.name +
     '</title><style>' +
     css +
+    mediaCss +
     '</style></head><body><main id="app"></main><script>' +
     outputFiles[0].text +
     '</script></body></html>'

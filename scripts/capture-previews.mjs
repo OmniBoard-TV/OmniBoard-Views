@@ -16,7 +16,7 @@ try {
     if (
       !item.official &&
       (item.id !== 'scene-notes' ||
-        item.sha256 !== '0426c9a21098c37f162fe792beb38c64dac4e908c2f2eebc96041976f9f8ad13')
+        item.sha256 !== 'e70478d592a4b9f580df2ee117cb75ae7f0920acba0e473f82309dec61a897dc')
     )
       continue
     const html = await readFile('dist/' + item.file, 'utf8')

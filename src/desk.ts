@@ -25,12 +25,31 @@ export function mount(info: Info, desk: Desk) {
     busy = false
   const app = document.querySelector('main')!
   let selected = 0
+  const frames = new WeakMap<Row, number>()
   const ui = studio(info.id)
+  const overlay = ['continuity', 'assets', 'series'].includes(info.id)
   app.dataset.mode = ui.mode
+  if (overlay) app.classList.add('drawer')
+  if (
+    [
+      'product',
+      'storyboard',
+      'campaign',
+      'cast',
+      'mv',
+      'ugc',
+      'title-motion',
+      'trailer',
+      'blocking',
+      'social',
+      'assets',
+    ].includes(info.id)
+  )
+    app.classList.add('ribbon')
   app.dataset.view = info.id
   app.style.setProperty('--accent', ui.accent)
   app.innerHTML = `<header><div class="logo"></div><div class="identity"><h1></h1><div class="kicker"></div></div>
-  <small id="project"></small>
+  <small id="project"></small><small id="state"></small>
   <nav><button id="sample">载入示例</button><button id="blank">清空</button><button id="save">保存草稿</button><button class="primary" id="send">写入画布</button></nav></header>
   <div class="layout">
   <section class="library panel">
@@ -41,13 +60,13 @@ export function mount(info: Info, desk: Desk) {
     <small id="count"></small><div id="nodes"></div></details>
   </section>
   <section class="monitor panel">
-    <div class="bar"><h2 id="stage-name"></h2><small id="state"></small><button id="focus" aria-label="专注预览" aria-pressed="false" title="专注预览"></button></div>
+    <div class="bar"><h2 id="stage-name"></h2><div id="controls"></div><button id="edit" aria-expanded="false"></button><button id="focus" aria-label="专注预览" aria-pressed="false" title="专注预览"></button></div>
     <div class="preview"></div>
     <div class="metrics"><div class="stats"></div><div class="tabs"></div></div>
     <details class="result"><summary>输出内容</summary><pre tabindex="0"></pre></details>
   </section>
   <aside class="panel inspector">
-    <div class="bar"><h2>参数调整</h2><span class="position"></span></div>
+    <div class="bar"><h2 id="editor-name"></h2><span class="position"></span><button id="close-edit" aria-label="关闭编辑">×</button></div>
     <div id="rows"></div><div class="references"></div><div class="setting">项目设置</div><div class="fields"></div>
   </aside></div>
   <footer><span id="hint"></span><span role="status" id="status"></span></footer>`
@@ -66,18 +85,38 @@ export function mount(info: Info, desk: Desk) {
   get('.logo').append(icon(ui.path))
   get('#directory').textContent = ui.list
   get('#stage-name').textContent = ui.stage
+  get('#editor-name').textContent = ui.unit + '编辑'
+  const edit = get<HTMLButtonElement>('#edit')
+  edit.hidden = get('#close-edit').hidden = !overlay
+  edit.append(icon(icons.settings), '编辑' + ui.unit)
+  function showEdit(open: boolean) {
+    if (!overlay) return
+    app.classList.toggle('editing', open)
+    edit.setAttribute('aria-expanded', String(open))
+    if (!open) edit.focus()
+  }
+  edit.onclick = () => showEdit(!app.classList.contains('editing'))
+  get('#close-edit').onclick = () => showEdit(false)
   get('.setting').prepend(icon(icons.settings))
   get('#add').textContent = '添加' + ui.unit
   get('#add').prepend(icon(icons.add))
   get('#focus').append(icon(icons.expand))
   function focusMode(active: boolean) {
+    if (active && overlay) showEdit(false)
     app.classList.toggle('focus', active)
     get('#focus').setAttribute('aria-pressed', String(active))
     get('#focus').title = active ? '退出专注预览' : '专注预览'
   }
   get('#focus').onclick = () => focusMode(!app.classList.contains('focus'))
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !document.querySelector('dialog[open]')) focusMode(false)
+    if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
+      if (app.classList.contains('editing')) showEdit(false)
+      else focusMode(false)
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && omni) {
+      event.preventDefault()
+      save.click()
+    }
   })
   const syncReferences = references(info.id, get('.references'), status, () => update(false))
   get('#sample').prepend(icon(icons.sample))
@@ -136,6 +175,7 @@ export function mount(info: Info, desk: Desk) {
     get('pre').textContent = text
     get('.number').textContent = String(rows.length)
     get('.position').textContent = rows.length ? ui.unit + '  ' + pad(selected + 1) : '暂无内容'
+    const reference = syncReferences(rows, selected, frames)
     const list = get('#list')
     list.replaceChildren(
       ...rows.map((row, i) => {
@@ -151,12 +191,21 @@ export function mount(info: Info, desk: Desk) {
               ? '第 ' + row[0] + ' 页'
               : row[1]
         label.append(element('b', title), element('small', details || ui.unit + ' ' + pad(i + 1)))
+        const thumb = reference(i)
+        if (thumb && !['mv', 'social', 'ugc', 'campaign', 'assets'].includes(info.id)) {
+          thumb.classList.remove('reference')
+          thumb.classList.add('thumb')
+          item.append(thumb)
+        }
         item.append(element('span', pad(i + 1), 'index'), label)
         if (segments[i]) item.append(element('small', Number(segments[i].weight.toFixed(2)) + 's', 'length'))
         return item
       }),
     )
-    const reference = syncReferences(rows, selected)
+    const controls = get('#controls')
+    controls.replaceChildren()
+    const stageName = get('#stage-name')
+    stageName.textContent = ui.stage
     const root = get('.preview')
     if (!rows.length) {
       root.replaceChildren(button('添加第一个' + ui.unit, () => get('#add').click(), icons.add))
@@ -166,7 +215,7 @@ export function mount(info: Info, desk: Desk) {
       selected = i
       render()
     }
-    previews(info.id, root, rows, values, segments, selected, select, change, reference)
+    previews(info.id, root, rows, values, segments, selected, select, change, reference, controls)
     desk.illustrate?.(root, rows, values, change, selected)
   }
   function field(text: string, data: string[], index: number, area: boolean) {
@@ -220,7 +269,16 @@ export function mount(info: Info, desk: Desk) {
       nav.append(
         up,
         down,
-        button('复制', () => insert([...row], i + 1), icons.copy),
+        button(
+          '复制',
+          () => {
+            const copy = [...row],
+              frame = frames.get(row)
+            if (frame !== undefined) frames.set(copy, frame)
+            insert(copy, i + 1)
+          },
+          icons.copy,
+        ),
         button(
           '删除',
           () => {
@@ -258,12 +316,14 @@ export function mount(info: Info, desk: Desk) {
   function reset(sample: boolean) {
     selected = 0
     rows = sample ? structuredClone(desk.samples) : [desk.columns.map(() => '')]
+    if (sample) rows.forEach((r, i) => frames.set(r, i))
     values = desk.inputs.map((_, i) => desk.defaults?.[i] ?? '')
     render(sample)
   }
   get('#sample').onclick = () =>
     confirmation('用示例替换当前编辑内容？保存前不会改动本机草稿。', () => reset(true))
   get('#add').onclick = () => {
+    showEdit(true)
     insert(desk.columns.map(() => ''))
     get('#rows').querySelector<HTMLElement>('textarea,input')?.focus()
     get('#list').lastElementChild?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
@@ -447,7 +507,7 @@ export function mount(info: Info, desk: Desk) {
         setTimeout(() => URL.revokeObjectURL(a.href), 30000)
       }),
     )
-  const serialize = () => JSON.stringify({ rows, values })
+  const serialize = () => JSON.stringify({ rows, values, samples: rows.map((r) => frames.get(r) ?? null) })
   save.onclick = async () => {
     if (!omni || busy) return
     const draft = serialize()
@@ -491,6 +551,11 @@ export function mount(info: Info, desk: Desk) {
         )
           throw Error()
         rows = d.rows
+        rows.forEach((r, i) => {
+          const frame =
+            d.samples?.[i] ?? desk.samples.findIndex((sample) => sample.every((v, j) => v === r[j]))
+          if (Number.isInteger(frame) && frame >= 0 && frame < desk.samples.length) frames.set(r, frame)
+        })
         values = d.values
         render(false)
         get('#state').textContent = '已恢复'

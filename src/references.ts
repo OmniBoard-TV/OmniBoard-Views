@@ -1,6 +1,7 @@
+import { sampleFrame, sheetFor } from './media'
 import type { Row } from './types'
 import { el, button } from './studio'
-export type Reference = (index: number) => HTMLImageElement | undefined
+export type Reference = (index: number) => HTMLElement | undefined
 export function references(
   id: string,
   host: HTMLElement,
@@ -54,29 +55,16 @@ export function references(
     previews.set(key(row), url)
     repaint()
   }
-  return (rows: Row[], selected: number): Reference => {
+  return (rows: Row[], selected: number, frames: WeakMap<Row, number>): Reference => {
     current = rows[selected]
     for (const row of previews.keys()) if (row !== shared && !rows.includes(row)) discard(row)
-    host.hidden =
-      !current ||
-      ![
-        'code-film',
-        'product',
-        'storyboard',
-        'trailer',
-        'subtitle',
-        'social',
-        'campaign',
-        'cast',
-        'comic',
-        'continuity',
-      ].includes(id)
+    host.hidden = !current || (id !== 'code-film' && !sheetFor(id))
     clear.hidden = !current || !previews.has(key(current))
     label.hidden = clear.hidden
     choose.textContent = clear.hidden ? '选参考图' : '更换参考图'
     return (i: number) => {
       const src = previews.get(key(rows[i]))
-      if (!src) return
+      if (!src) return sampleFrame(id, frames.get(rows[id === 'social' ? 0 : i]) ?? -1)
       const img = el('img', '', 'illustration reference')
       img.src = src
       img.alt = '本机参考图'

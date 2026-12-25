@@ -10,159 +10,311 @@
       }
       body {
         margin: 0;
-        color: #eeeef2;
-        background: #101216;
+        background: #141915;
+        color: #e4e8df;
         font:
-          15px/1.65 'Segoe UI',
+          14px/1.65 'Segoe UI',
           'Microsoft YaHei',
-          system-ui,
           sans-serif;
         color-scheme: dark;
       }
       main {
-        width: min(860px, 94vw);
-        margin: 6vh auto;
+        margin: auto;
+        width: min(1030px, 92vw);
+        padding: clamp(16px, 7vh, 80px) 0;
       }
       header,
       footer,
-      nav {
+      nav,
+      .tools {
         display: flex;
         align-items: center;
         gap: 12px;
         flex-wrap: wrap;
       }
-      svg {
-        width: 43px;
-        height: 43px;
-        background: #23322e;
-        color: #abe8cb;
-        border-radius: 12px;
-        padding: 9px;
+      header {
+        margin-bottom: 22px;
       }
       h1 {
-        font-size: 23px;
-        line-height: 1.25;
+        font-weight: 650;
         margin: 0;
+        font-size: 23px;
+      }
+      svg {
+        width: 29px;
+        height: 29px;
+        color: #c2d7a2;
       }
       small,
-      output {
-        color: #a4adba;
-        font-size: 12px;
+      #day,
+      p {
+        color: #a6b2a4;
+        font-size: 13px;
       }
-      #day {
+      #day,
+      output {
         margin-left: auto;
       }
       section {
-        margin: 24px 0 14px;
-        border: 1px solid #30353e;
-        border-radius: 16px;
-        background: #191c22;
+        display: grid;
+        grid-template-columns: clamp(206px, 23vw, 260px) 1fr;
+        box-shadow: 0 18px 50px #06090749;
+        border-radius: 10px;
         overflow: hidden;
       }
-      nav {
-        border-bottom: 1px solid #30353e;
-        padding: 16px 24px;
+      aside {
+        background: #29352c;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 21px;
+      }
+      aside b {
+        color: #c3d6af;
+        font:
+          13px/1.5 Consolas,
+          monospace;
+        border-bottom: 1px solid #526051;
+        padding-bottom: 14px;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        color: #c7d4c7;
+      }
+      label span {
+        font-weight: bold;
+        color: #475046;
       }
       button,
+      input,
       select,
       textarea {
         font: inherit;
       }
+      input,
       select {
-        border-radius: 6px;
-        border: 1px solid #424951;
-        background: #262c33;
-        padding: 5px 8px;
+        width: 100%;
+        min-width: 0;
+        background: #1d271f;
+        color: #f3f7ee;
+        border-radius: 5px;
+        padding: 9px 11px;
+        border: 1px solid #425244;
+      }
+      input::placeholder {
+        color: #9ba69d;
+      }
+      select {
+        cursor: pointer;
+      }
+      article {
+        background: #f5f0e3;
+        color: #222c23;
+        padding: 22px clamp(18px, 4vw, 42px);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        color-scheme: light;
+      }
+      nav {
+        padding-bottom: 13px;
+        border-bottom: 1px solid #c5c1b3;
+      }
+      nav label {
+        color: inherit;
+        font:
+          600 17px/1.5 Georgia,
+          serif;
+      }
+      output {
+        color: #666959;
         font-size: 13px;
       }
       textarea {
+        flex: 1;
         resize: vertical;
-        width: 100%;
         display: block;
-        color: inherit;
-        padding: 24px 28px;
+        width: 100%;
         line-height: 36px;
         font-size: 17px;
-        min-height: 36vh;
-        border: none;
-        background: repeating-linear-gradient(transparent 0 35px, #373a45 35px 36px) 0 24px;
-        background-clip: content-box;
+        min-height: clamp(180px, 34vh, 510px);
+        background: repeating-linear-gradient(transparent 0 35px, #d8d3c5 35px 36px);
+        padding: 0;
+        border: 0;
+        color: inherit;
+        caret-color: #9f4f28;
       }
-      textarea:focus {
-        outline: 1px solid #abe8cb;
-        outline-offset: -2px;
-      }
-      label {
-        font-weight: 600;
-      }
-      output {
-        margin-left: auto;
+      textarea::placeholder {
+        color: #878475;
       }
       button {
-        background: #abe8cb;
-        color: #11241d;
-        border: none;
-        font-weight: 650;
-        padding: 10px 17px;
-        border-radius: 9px;
+        border-radius: 6px;
         cursor: pointer;
+        transition: background-color 0.15s;
       }
-      button:disabled {
-        opacity: 0.5;
-        cursor: default;
+      .tools {
+        gap: 7px;
+      }
+      .tools button {
+        background: transparent;
+        color: #454e42;
+        border: 1px solid #cbc9b9;
+        font-size: 13px;
+        padding: 5px 10px;
+      }
+      .tools button:hover {
+        background: #e2e2d1;
+      }
+      :focus-visible {
+        outline: 2px solid #b5d389;
+        outline-offset: 3px;
+      }
+      article :focus-visible {
+        outline-color: #657852;
+      }
+      textarea:focus-visible {
+        outline: none;
+        box-shadow: -2px 0 #7d9061;
+        padding-left: 10px;
       }
       footer {
         justify-content: space-between;
+        margin-top: 14px;
       }
-      p {
-        color: #b7c0cd;
-        font-size: 13px;
+      #send {
+        background: #c3dfa2;
+        color: #182217;
+        border: 0;
+        font-weight: 650;
+        padding: 10px 18px;
+      }
+      #send:hover:enabled {
+        background: #d6f4b4;
+      }
+      button:disabled {
+        opacity: 0.57;
+        cursor: default;
+      }
+      @media (max-height: 610px) {
+        main {
+          padding: 14px 0;
+        }
+        header {
+          margin-bottom: 10px;
+        }
+        aside {
+          gap: 10px;
+          padding: 16px;
+        }
+        article {
+          padding-block: 14px;
+          gap: 9px;
+        }
+        footer {
+          margin-top: 6px;
+        }
+      }
+      @media (max-width: 690px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+          padding: 14px;
+        }
+        aside b,
+        header small {
+          display: none;
+        }
+        aside label:first-of-type {
+          grid-column: 1/-1;
+        }
+        article {
+          padding: 16px;
+        }
+        textarea {
+          font-size: 15px;
+        }
+        footer p {
+          margin: 0;
+        }
+        #send {
+          margin-left: auto;
+        }
       }
     </style>
   </head>
   <body>
     <main>
       <header>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M3 5h12v4H3zm0 4v12h18V9h-5M5 15h6m3 2 7-12-3-2-7 12v3z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M19 12v9H5V3h9M3 7h4m-4 5h4m-4 5h4M11 14l1-4 7-7 3 3-7 7-4 1Z" />
         </svg>
-        <div>
-          <h1>场景速记</h1>
-          <small>剧组笔记　/　OmniBoard</small>
-        </div>
-        <small id="day"></small>
+        <h1>场景速记</h1>
+        <small>剧组笔记</small><time id="day"></time>
       </header>
       <section>
-        <nav>
-          <label for="memo">现场笔记</label
-          ><select aria-label="笔记类型">
-            <option>场景速记</option>
-            <option>镜头灵感</option>
-            <option>接戏提醒</option>
-            <option>待补拍</option></select
-          ><output>0 字</output>
-        </nav>
-        <textarea
-          id="memo"
-          placeholder="记下这一场的动作、光线，或一个转瞬即逝的想法…"
-          maxlength="19000"
-        ></textarea>
+        <aside>
+          <b>FIELD NOTES　/　现场</b>
+          <label
+            >笔记类型<select>
+              <option>场景速记</option>
+              <option>镜头灵感</option>
+              <option>接戏提醒</option>
+              <option>待补拍</option>
+            </select></label
+          >
+          <label>场次<input id="scene" placeholder="如 第 03 场" maxlength="36" /></label>
+          <label>地点与时段<input id="place" placeholder="车站 · 清晨" maxlength="60" /></label>
+        </aside>
+        <article>
+          <nav><label for="memo">现场笔记</label><output>0 字</output></nav>
+          <textarea
+            id="memo"
+            placeholder="记下这一场的动作、光线，或一个转瞬即逝的想法…"
+            maxlength="19000"
+          ></textarea>
+          <div class="tools" aria-label="在光标处插入">
+            <button data-time>＋ 时间</button><button data-mark="镜头">＋ 镜头</button
+            ><button data-mark="对白">＋ 对白</button><button data-mark="接戏">＋ 接戏</button>
+          </div>
+        </article>
       </section>
       <footer>
         <p role="status">Ctrl + Enter 写入画布，原稿留在当前页面。</p>
-        <button>添加到画布 ↗</button>
+        <button id="send">添加到画布 ↗</button>
       </footer>
     </main>
     <script>
-      const message = document.querySelector('p')
-      const button = document.querySelector('button')
-      const memo = document.querySelector('textarea')
-      document.querySelector('#day').textContent = new Date().toLocaleDateString('zh-CN', {
-        dateStyle: 'full',
-      })
+      const $ = (s) => document.querySelector(s)
+      const message = $('p'),
+        button = $('#send'),
+        memo = $('#memo')
+      $('#day').textContent = new Date().toLocaleDateString('zh-CN', { dateStyle: 'full' })
       memo.oninput = () => {
-        document.querySelector('output').textContent = Array.from(memo.value.trim()).length + ' 字'
+        $('output').textContent = Array.from(memo.value.trim()).length + ' 字'
       }
+      document.querySelectorAll('.tools button').forEach(
+        (mark) =>
+          (mark.onclick = () => {
+            const text = mark.hasAttribute('data-time')
+              ? new Date().toLocaleTimeString('zh-CN', { hour12: false })
+              : mark.dataset.mark
+            const offset = memo.selectionStart
+            const addition = (offset && memo.value[offset - 1] !== '\n' ? '\n' : '') + '【' + text + '】'
+            if (memo.value.length + addition.length > memo.maxLength) {
+              message.textContent = '内容已接近字数上限。'
+              return
+            }
+            memo.setRangeText(addition, offset, offset, 'end')
+            memo.focus()
+            memo.oninput()
+          }),
+      )
       memo.onkeydown = (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !e.isComposing) {
           e.preventDefault()
@@ -172,14 +324,16 @@
       button.disabled = !window.omni
       if (!window.omni) message.textContent = '导入桌面画布后可添加文本节点。'
       button.onclick = async () => {
-        const text = memo.value.trim()
-        if (!text) {
+        if (!memo.value.trim()) {
           message.textContent = '请先写下内容。'
+          memo.focus()
           return
         }
+        const heading = [$('#scene').value.trim(), $('#place').value.trim()].filter(Boolean).join('　')
+        const text = [heading, memo.value.trim()].filter(Boolean).join('\n\n')
         button.disabled = true
         try {
-          await window.omni.canvas.addText({ title: document.querySelector('select').value, text })
+          await window.omni.canvas.addText({ title: $('select').value, text })
           message.textContent = '已添加到画布，原稿仍在本页。'
         } catch {
           message.textContent = '未添加，内容已保留。'

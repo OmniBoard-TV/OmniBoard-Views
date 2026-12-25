@@ -2,7 +2,7 @@ import type { Desk } from '../src/types'
 import { stat, num, time, timed } from '../src/tools.ts'
 export default {
   inputs: ['片名', '标题颜色', '背景色', '字距 px'],
-  defaults: ['', '#dbfc63', '#2529da', '5'],
+  defaults: ['', '#f5d9a2', '#15212a', '12'],
   columns: ['标题文字', '入场方式', '时长（秒）'],
   choices: { 入场方式: ['逐字', '滑入', '渐显'] },
   samples: [
@@ -22,7 +22,28 @@ export default {
       output: [title, '字色 ' + ink + ' / 背景 ' + bg + ' / 字距 ' + spacing + 'px', seq.output].join('\n'),
     }
   },
-  illustrate(root, rows, [, ink, bg, spacing], _change, selected) {
+  illustrate(root, rows, values, change, selected) {
+    const [, ink, bg, spacing] = values
+    const swatches = document.createElement('div')
+    swatches.className = 'swatches'
+    for (const [name, fg, back] of [
+      ['暮金', '#f5d9a2', '#15212a'],
+      ['墨拓', '#252320', '#eee8d7'],
+      ['朱砂', '#fff2d9', '#962d20'],
+      ['星野', '#e1e1ff', '#263059'],
+    ]) {
+      const option = document.createElement('button')
+      option.textContent = name
+      option.style.background = back
+      option.style.color = fg
+      option.setAttribute('aria-pressed', String(fg === ink && back === bg))
+      option.onclick = () => {
+        values[1] = fg
+        values[2] = back
+        change()
+      }
+      swatches.append(option)
+    }
     const stage = document.createElement('div'),
       play = document.createElement('button')
     stage.className = 'stage'
@@ -32,7 +53,7 @@ export default {
     stage.style.overflow = 'hidden'
     stage.textContent = rows[selected]?.[0] || '输入片头文字'
     play.textContent = '播放字效'
-    root.append(stage, play)
+    root.append(stage, swatches, play)
     const frames = rows.slice(selected).concat(rows.slice(0, selected))
     let running = false
     play.onclick = () => {

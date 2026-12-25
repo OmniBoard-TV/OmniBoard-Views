@@ -101,7 +101,8 @@ try {
     const v = await browser.newPage({ viewport: { width: 1280, height: 820 } })
     v.on('pageerror', (e) => errors.push(item.id + ': ' + e.message))
     await v.setContent(html)
-    await v.locator('.record').first().waitFor({ timeout: 3000 })
+    const drawer = (await v.locator('main.drawer').count()) > 0
+    await v.locator('.record').first().waitFor({ timeout: 3000, state: 'attached' })
     if (item.id === 'code-film') await v.screenshot({ path: 'test-results/code-film.png' })
     if (item.id === 'code-film') {
       await v.getByText('播放预演').click()
@@ -115,7 +116,9 @@ try {
     await v.locator('#focus').click()
     assert.equal(await v.locator('.inspector').isVisible(), false)
     await v.keyboard.press('Escape')
+    if (drawer) await v.locator('#edit').click()
     assert.equal(await v.locator('.inspector').isVisible(), true)
+    if (drawer) await v.locator('#close-edit').click()
     if (item.id === 'social') {
       await v.locator('.frame').click({ position: { x: 60, y: 100 } })
       assert.ok(Number(await v.getByLabel('焦点 X %').inputValue()) < 25)
@@ -123,6 +126,9 @@ try {
       assert.equal(await v.getByLabel('渠道').inputValue(), '方形封面')
     }
     if (item.id === 'assets') {
+      await v.getByText('紧凑列表').click()
+      assert.ok(await v.locator('.kanban.dense').isVisible())
+      await v.getByText('缩略图', { exact: true }).click()
       await v.getByLabel('移动素材 01').selectOption('补拍')
       assert.equal(await v.locator('.column').last().locator('.asset').count(), 2)
     }
@@ -130,7 +136,64 @@ try {
       await v.locator('.options').first().locator('button').nth(1).click()
       assert.match(await v.locator('.copy strong').innerText(), /一只包/)
     }
-    if (item.id === 'continuity') assert.equal(await v.locator('.changed').count(), 2)
+    if (item.id === 'continuity') {
+      assert.equal(await v.locator('.changed').count(), 2)
+      await v.getByText('滑动对照', { exact: true }).click()
+      await v.getByLabel('对照分界线').fill('65')
+      assert.equal(await v.locator('.compare').evaluate((e) => e.style.getPropertyValue('--split')), '65%')
+      await v.getByText('并排', { exact: true }).click()
+      const marks = v.locator('input.changed')
+      await marks.last().fill(await marks.first().inputValue())
+      await marks.last().press('Enter')
+      assert.equal(await v.locator('.changed').count(), 0)
+    }
+    if (item.id === 'campaign') {
+      await v.getByText('应用此组合').click()
+      assert.match(await v.locator('.record textarea').first().inputValue(), /一只包/)
+    }
+    if (item.id === 'cast') {
+      await v.getByText('角色对照', { exact: true }).click()
+      assert.ok(await v.locator('.lineup').isVisible())
+    }
+    if (item.id === 'series') {
+      await v.getByText('未回收', { exact: true }).first().click()
+      assert.equal(await v.locator('.episode:visible:not([data-open])').count(), 0)
+    }
+    if (item.id === 'trailer' || item.id === 'retake') {
+      const before = await v
+        .locator('.record input,.record textarea')
+        .evaluateAll((n) => n.map((v) => v.value))
+      await v.locator('#controls button').first().click()
+      assert.notDeepEqual(
+        await v.locator('.record input,.record textarea').evaluateAll((n) => n.map((v) => v.value)),
+        before,
+      )
+    }
+    if (item.id === 'mv') {
+      const tap = v.getByText('点按测速', { exact: true })
+      await tap.click()
+      await v.waitForTimeout(320)
+      await tap.click()
+      await v.getByText('采用', { exact: true }).click()
+      assert.equal(await v.locator('#state').innerText(), '未保存')
+    }
+    const toggles = {
+      ugc: '镜像',
+      storyboard: '构图线',
+      product: '细节放大',
+      subtitle: '译文',
+
+      comic: '对白',
+    }
+    if (toggles[item.id]) {
+      const toggle = v.locator('#controls').getByText(toggles[item.id], { exact: true })
+      const before = await toggle.getAttribute('aria-pressed')
+      await toggle.click()
+      assert.notEqual(await toggle.getAttribute('aria-pressed'), before)
+    }
+    await v.setViewportSize({ width: 1132, height: 515 })
+    assert.equal(await v.evaluate(() => document.documentElement.scrollWidth), 1132, item.id)
+    await v.setViewportSize({ width: 1280, height: 820 })
     if (item.id === 'lesson') {
       await v.getByText('查看验收问题').click()
       assert.ok(await v.getByText('支点在哪里？', { exact: true }).first().isVisible())
@@ -177,6 +240,29 @@ try {
     await v.close()
     console.log('PASS', item.id)
   }
+  const notes = await browser.newPage({ viewport: { width: 390, height: 760 } })
+  await notes.evaluate(() => {
+    window.omni = {
+      canvas: {
+        addText: async (input) => {
+          window.written = input
+          throw new Error('cancel')
+        },
+      },
+    }
+  })
+  await notes.setContent(await readFile('community/scene-notes/index.html', 'utf8'))
+  await notes.locator('#scene').fill('03')
+  await notes.locator('#place').fill('清晨')
+  await notes.locator('#memo').fill('车站')
+  await notes.locator('[data-mark="接戏"]').click()
+  await notes.locator('#memo').press('Control+Enter')
+  await notes.getByText('未添加，内容已保留。').waitFor()
+  assert.equal(await notes.locator('#memo').inputValue(), '车站\n【接戏】')
+  assert.equal(await notes.evaluate(() => window.written.text), '03　清晨\n\n车站\n【接戏】')
+  assert.equal(await notes.evaluate(() => document.documentElement.scrollWidth), 390)
+  await notes.close()
+  console.log('PASS scene-notes')
   await page.goto(new URL('../release/OmniBoard-Views.html', import.meta.url).href)
   await page.locator('#art img').evaluate((img) => img.decode())
   await page.locator('.feature').click()

@@ -2,11 +2,12 @@ import type { Desk } from '../src/types'
 import { lines, stat } from '../src/tools.ts'
 export default {
   inputs: ['片名', '场记'],
+  defaults: ['末班渡轮', ''],
   columns: ['场景名', '光线 / 时间', '道具位置', '服化状态'],
   samples: [
-    ['家中', '傍晚暖光', '信封在桌面右边', '外套敞开'],
-    ['街道', '夜景', '信封在手上', '扣紧外套'],
-    ['家中', '傍晚暖光', '信封在桌面左边', '外套敞开'],
+    ['书房', '斜阳穿过百叶窗', '信封在桌面右边', '空镜，无人物'],
+    ['雨巷', '夜景 · 街灯', '一把黄伞', '深色长外套'],
+    ['书房', '斜阳穿过百叶窗', '信封在桌面左边', '空镜，无人物'],
   ],
   calculate(rows, [title, owner]) {
     const last = new Map<string, number>()

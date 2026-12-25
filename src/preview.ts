@@ -2,7 +2,8 @@ import type { Row } from './types'
 import { clock, num, time } from './tools'
 import { el, button, pad, icon, svgButtons, caption } from './studio'
 import type { Reference } from './references'
-import { motionArt, landscape, bottle, skyline } from './scenery'
+import { motionArt, picture } from './scenery'
+import { monitorTools } from './monitorTools'
 import { drawBoard } from './boards'
 
 type Span = { weight: number }
@@ -16,11 +17,12 @@ export function previews(
   select: (i: number) => void,
   change: (i?: number) => void,
   reference: Reference,
+  controls: HTMLElement,
 ) {
   root.replaceChildren()
   if (id === 'blocking' || id === 'title-motion') return
   if (!spans.length && id !== 'subtitle') {
-    drawBoard({ id, root, rows, values, selected, select, change, reference })
+    drawBoard({ id, root, rows, values, selected, select, change, reference, controls })
     return
   }
   const timed =
@@ -68,7 +70,13 @@ export function previews(
     const cell = button('', () => select(i))
     cell.title = caption(id, rows[i]) + ' · ' + time(start) + ' – ' + time(end)
     cell.setAttribute('aria-label', '定位 ' + pad(i + 1) + ' ' + cell.title)
+    if (['storyboard', 'trailer', 'product'].includes(id)) {
+      const shot = picture(reference, i)
+      shot.classList.remove('reference')
+      cell.append(shot)
+    }
     cell.append(el('b', pad(i + 1)), el('span', caption(id, rows[i])))
+    cell.hidden = end <= start
     cell.style.left = (100 * start) / (total || 1) + '%'
     cell.style.width = (100 * Math.max(0, end - start)) / (total || 1) + '%'
     track.append(cell)
@@ -94,6 +102,8 @@ export function previews(
     cursor.textContent = clock(t, true).slice(3, -1).replace(',', '.')
     scrub.style.setProperty('--progress', pos + '%')
     needle.style.left = pos + '%'
+    const rhythm = root.querySelector('.rhythm')
+    if (rhythm) rhythm.setAttribute('style', '--pos:' + pos + '%')
     if (i !== active || !comp.childNodes.length) {
       active = i
       pieces.forEach((p, k) => p.setAttribute('aria-pressed', String(i === k)))
@@ -101,7 +111,7 @@ export function previews(
       plate.replaceChildren()
       counter.textContent = i < 0 ? '字幕间隔' : pad(i + 1) + '  /  ' + pad(rows.length)
       if (i < 0) {
-        comp.append(landscape(0, true))
+        comp.append(picture(reference, 0))
         return
       }
       const r = rows[i]
@@ -118,12 +128,12 @@ export function previews(
           break
         }
         case 'product':
-          comp.append(reference(i) ?? bottle(i))
+          comp.append(picture(reference, i))
           line(r[0], r[1])
           comp.append(el('div', r[2], 'light'))
           break
         case 'storyboard':
-          comp.append(reference(i) ?? landscape(i))
+          comp.append(picture(reference, i))
           comp.append(el('div', [r[1], r[2]].filter(Boolean).join('  /  '), 'light'))
           line(
             r[0],
@@ -143,7 +153,8 @@ export function previews(
           break
         case 'mv': {
           comp.append(
-            el('small', '♩ ' + values[1] + ' BPM'),
+            picture(reference, i),
+            el('small', values[1] + ' BPM'),
             el('strong', r[0]),
             el('p', r[1] + '  ·  ' + r[2]),
           )
@@ -153,7 +164,7 @@ export function previews(
           break
         }
         case 'subtitle':
-          comp.append(reference(i) ?? landscape(i, true))
+          comp.append(picture(reference, i))
           line(r[2], r[3])
           break
         case 'lesson': {
@@ -164,11 +175,16 @@ export function previews(
           const check = button('查看验收问题', show)
           const answer = el('p', r[2] || '尚未填写验收问题')
           answer.hidden = true
+          if (r[0].includes('杠杆') || r[0].includes('力臂')) {
+            const lever = el('div', '', 'lever')
+            lever.append(el('span', '施力'), el('b', '支点'), el('i', '重物'))
+            comp.append(lever)
+          }
           comp.append(el('small', 'STEP  ' + pad(i + 1)), el('strong', r[0]), el('p', r[1]), check, answer)
           break
         }
         case 'trailer':
-          comp.append(reference(i) ?? skyline())
+          comp.append(picture(reference, i))
           line(r[0], r[3])
           comp.append(el('div', r[1] + 's  →  ' + r[2] + 's', 'light'))
           break
@@ -181,7 +197,22 @@ export function previews(
     }
     if (i >= 0) {
       const progress = Math.max(0, Math.min(1, (t - clips[i].start) / (clips[i].end - clips[i].start || 1)))
-      stage.style.setProperty('--phase', String(progress))
+      const easing = root.dataset.ease
+      const u =
+        easing === '匀速'
+          ? progress
+          : easing === '急停'
+            ? 1 - (1 - progress) ** 4
+            : progress * progress * (3 - 2 * progress)
+      stage.style.setProperty('--phase', String(u))
+      if (id === 'code-film') {
+        const dot = stage.querySelector<SVGGElement>('.orb')
+        if (dot)
+          dot.setAttribute(
+            'transform',
+            'translate(' + Math.sin(u * Math.PI * 2) * 68 + ' ' + -22 * Math.sin(u * Math.PI) + ')',
+          )
+      }
     }
   }
   function tick() {
@@ -206,5 +237,20 @@ export function previews(
   }
   toggle(false)
   root.append(stage, transport, timebar, tape)
+  monitorTools(id, controls, stage, rows, values, selected, change)
+  if (id === 'mv') {
+    const rhythm = el('div', '', 'rhythm')
+    const count = Math.min(256, Math.max(1, Math.round((total * num(values[1], 120)) / 60)))
+    for (let j = 0; j < count; j++) {
+      const hit = button('', () => {
+        scrub.value = String((total * j) / count)
+        scrub.oninput?.call(scrub, new Event('input'))
+      })
+      hit.setAttribute('aria-label', '定位第 ' + (j + 1) + ' 拍')
+      hit.classList.toggle('first', j % num(values[2], 4) === 0)
+      rhythm.append(hit)
+    }
+    tape.before(rhythm)
+  }
   draw(selected)
 }

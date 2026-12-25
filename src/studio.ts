@@ -29,7 +29,7 @@ const tools = {
     'M7 8a5 5 0 1 0 10 0 5 5 0 1 0-10 0M3 21q1-7 9-7t9 7',
   ],
   comic: ['画格顺序', '画格', '分格排版', 'board', '#ffe085', 'M3 3h18v18H3zM3 10h18M14 10l-4 11'],
-  continuity: ['场次记录', '场记', '前后场对照', 'board', '#ffbe86', 'M3 4h7v16H3zM14 4h7v16h-7zM7 12h10'],
+  continuity: ['场次记录', '场记', '接戏检查', 'board', '#ffbe86', 'M3 4h7v16H3zM14 4h7v16h-7zM7 12h10'],
   mv: ['段落编排', '乐段', '节拍监视器', 'cut', '#acafff', 'M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4'],
   subtitle: ['字幕列表', '字幕', '双语预览', 'cut', '#9cd4ff', 'M3 4h18v16H3zM6 12h3m3 0h6M6 16h7m3 0h2'],
   lesson: [
