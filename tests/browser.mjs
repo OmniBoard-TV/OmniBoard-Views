@@ -23,6 +23,33 @@ try {
   await page.locator('article').first().waitFor()
   assert.equal(await page.locator('article').count(), items.length)
   await page.screenshot({ path: 'test-results/desktop.png' })
+  await page.locator('#switches button').nth(1).click()
+  assert.equal(await page.locator('.feature').getAttribute('href'), '#product')
+  await page.locator('#art img').evaluate((img) => img.decode())
+  assert.equal(await page.locator('article img').count(), items.length)
+  const quick = page.waitForEvent('download')
+  await page.locator('.card-tools button').first().click()
+  assert.equal(
+    createHash('sha256')
+      .update(await readFile(await (await quick).path()))
+      .digest('hex'),
+    items[0].sha256,
+  )
+  await page.locator('.get-app').click()
+  await page
+    .locator('#desktop')
+    .getByText(/安装包未签名/)
+    .waitFor()
+  const installer = await page.locator('#desktop a').getAttribute('href')
+  await page.locator('#desktop summary').click()
+  const digest = await page.locator('#desktop code').textContent()
+  assert.match(digest, /^[A-F0-9]{64}$/)
+  assert.ok(
+    installer.startsWith(
+      'https://cdn.omniboard.tv/webcanvas/web/desktop/' + digest.slice(0, 16).toLowerCase() + '/',
+    ),
+  )
+  await page.locator('.nav-tab').click()
   await page.locator('.publish').click()
   await page.locator('input[type=file]').setInputFiles('community/scene-notes/index.html')
   for (const [name, value] of Object.entries({
@@ -53,8 +80,10 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
   await page.setViewportSize({ width: 1280, height: 820 })
   for (const item of items.filter((x) => x.official)) {
-    await page.locator('article a[href="#' + item.id + '"]').click()
+    await page.locator('article > a[href="#' + item.id + '"]').click()
     await page.locator('dialog[open]').waitFor()
+    await page.locator('#detail-art img').evaluate((img) => img.decode())
+    assert.equal(await page.locator('#title').textContent(), item.name)
     if (item.id === 'code-film') {
       await page.locator('#demo').click()
       await page.frameLocator('#stage iframe').locator('#sample').waitFor()
@@ -149,6 +178,7 @@ try {
     console.log('PASS', item.id)
   }
   await page.goto(new URL('../release/OmniBoard-Views.html', import.meta.url).href)
+  await page.locator('#art img').evaluate((img) => img.decode())
   await page.locator('.feature').click()
   await page.locator('#demo').click()
   await page.frameLocator('#stage iframe').locator('#sample').waitFor()

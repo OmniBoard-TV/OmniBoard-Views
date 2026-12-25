@@ -96,7 +96,18 @@ for (const f of await readdir('dist/packages')) {
   if (/^[a-z][a-z0-9-]+-[a-f0-9]{64}\.txt$/.test(f) && !items.some((item) => item.file === 'packages/' + f))
     await unlink('dist/packages/' + f)
 }
-const data = { catalog: { schemaVersion: 1, items }, files: {} }
+const data = { catalog: { schemaVersion: 1, items }, files: {}, previews: {} }
+await mkdir('dist/previews', { recursive: true })
+const available = new Set(await readdir('site/previews'))
+for (const item of items) {
+  for (const suffix of ['.jpg', '-cover.jpg']) {
+    const name = item.sha256 + suffix
+    if (!available.has(name)) continue
+    const bytes = await readFile('site/previews/' + name)
+    await writeFile('dist/previews/' + name, bytes)
+    data.previews[name] = 'data:image/jpeg;base64,' + bytes.toString('base64')
+  }
+}
 for (const item of items) data.files[item.file] = await read('dist/' + item.file)
 const mark = 'data:image/svg+xml;base64,' + Buffer.from(await read('site/mark.svg')).toString('base64')
 const style = await read('site/site.css')

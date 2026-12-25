@@ -1,10 +1,38 @@
-# OmniBoard Views · 画布视图社区
+<div align="center">
 
-[浏览并下载视图](https://omniboard-tv.github.io/OmniBoard-Views/) · [离线包与官方合集](https://github.com/OmniBoard-TV/OmniBoard-Views/releases/latest) · [提出需求或反馈问题](https://github.com/OmniBoard-TV/OmniBoard-Views/issues)
+<img src="site/mark.svg" width="58" alt="" />
 
-为 OmniBoard 桌面画布分享独立的 HTML 视图。首发的「代码成片」把镜头、运动和时间编排成脚本，在支持的客户端里可创建代码视频草稿。
+# OmniBoard Views
 
-[官方视图和设计依据](docs/scenes.md) · [投稿指南](CONTRIBUTING.md) · [开发接口](docs/sdk.md) · [最小示例](community/scene-notes/index.html)
+**画布视图社区**　·　为 OmniBoard 桌面画布挑选、试用和分享创作工具
+
+[浏览全部视图](https://omniboard-tv.github.io/OmniBoard-Views/#library)　 / 　[下载桌面版](https://omniboard-tv.github.io/OmniBoard-Views/#desktop)　 / 　[离线合集](https://github.com/OmniBoard-TV/OmniBoard-Views/releases/latest)　 / 　[投稿](CONTRIBUTING.md)　 / 　[反馈](https://github.com/OmniBoard-TV/OmniBoard-Views/issues)
+
+</div>
+
+[![打开画布视图社区，体验代码成片](docs/community.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#code-film)
+
+| [**商品摄影棚**](https://omniboard-tv.github.io/OmniBoard-Views/#product) | [**分镜导演台**](https://omniboard-tv.github.io/OmniBoard-Views/#storyboard) | [**角色设定集**](https://omniboard-tv.github.io/OmniBoard-Views/#cast) |
+| :---: | :---: | :---: |
+| [![商品摄影棚](site/previews/70bac3e82834c023ca704db1e8a6da7845c7ed9de58de21d7a18a700ceb30411-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#product) | [![分镜导演台](site/previews/1d9d3e03f1dd8fa28193e256ba40434291db5a3ab35fcca71dc65631257adc6d-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#storyboard) | [![角色设定集](site/previews/34cfe9d6a7cd7acd72bbd93db703f14efe178d5df3bb1815ce5ac17090d8c345-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#cast) |
+| 布置灯光与机位 | 预演镜头与切换节奏 | 整理角色外观与设定 |
+
+## 按创作场景查找
+
+18 个官方创作台可以在线试用。另有一个 GitHub 社区投稿示例「场景速记」，可查看截图、检查源码或下载到本机。
+
+| 场景 | 点击名称查看界面和下载文件 |
+| :--- | :--- |
+| 代码成片 | [代码成片](https://omniboard-tv.github.io/OmniBoard-Views/#code-film)　·　[片头字效台](https://omniboard-tv.github.io/OmniBoard-Views/#title-motion) |
+| 电商广告 | [商品摄影棚](https://omniboard-tv.github.io/OmniBoard-Views/#product)　·　[口播提词器](https://omniboard-tv.github.io/OmniBoard-Views/#ugc)　·　[广告变体实验室](https://omniboard-tv.github.io/OmniBoard-Views/#campaign) |
+| 影视短剧 | [分镜导演台](https://omniboard-tv.github.io/OmniBoard-Views/#storyboard)　·　[短剧编剧室](https://omniboard-tv.github.io/OmniBoard-Views/#series)　·　[场记与接戏](https://omniboard-tv.github.io/OmniBoard-Views/#continuity)　·　[机位走位图](https://omniboard-tv.github.io/OmniBoard-Views/#blocking)　·　[场景速记](https://omniboard-tv.github.io/OmniBoard-Views/#scene-notes) |
+| 动画漫剧 | [角色设定集](https://omniboard-tv.github.io/OmniBoard-Views/#cast)　·　[漫画排版台](https://omniboard-tv.github.io/OmniBoard-Views/#comic) |
+| 音乐视频 | [MV 节拍板](https://omniboard-tv.github.io/OmniBoard-Views/#mv) |
+| 剪辑交付 | [字幕校对台](https://omniboard-tv.github.io/OmniBoard-Views/#subtitle)　·　[多画幅适配](https://omniboard-tv.github.io/OmniBoard-Views/#social)　·　[素材清点台](https://omniboard-tv.github.io/OmniBoard-Views/#assets)　·　[重拍区间表](https://omniboard-tv.github.io/OmniBoard-Views/#retake) |
+| 知识内容 | [教学演示台](https://omniboard-tv.github.io/OmniBoard-Views/#lesson) |
+| 游戏宣发 | [游戏预告剪辑台](https://omniboard-tv.github.io/OmniBoard-Views/#trailer) |
+
+[场景设计说明](docs/scenes.md) · [开发接口](docs/sdk.md) · [最小示例](community/scene-notes/index.html)
 
 ## 1.1 版创作台
 
@@ -18,7 +46,7 @@
 ## 使用视图
 
 1. 在社区按场景筛选，打开详情。官方视图可以在隔离的示例环境中试用，不会连接真实项目。
-2. 下载 HTML 文件，打开 OmniBoard 桌面项目，点顶部「＋」→「导入视图」。有社区入口的客户端也可以直接从「视图社区」选择。
+2. 桌面版 0.6.12 可从项目顶部「视图」查看界面、下载文件或直接导入。首页「视图」也可以管理本机视图。已有 HTML 时，在项目中点「＋」→「导入视图」。
 3. 核对源码和权限后，信任并保存。视图里的草稿按项目和视图留在本机。写入节点会改变当前画布，请核对弹窗里的内容。
 
 0.6.8 可手动导入 HTML 和写入成片脚本。带有新版社区接口的客户端还可以创建代码视频草稿，随后在原画布中执行生成和渲染。社区不提供模型、渲染算力、登录凭证或私人项目数据。
@@ -39,6 +67,7 @@ npm run preview
 
 `npm run build` 从 `views/index.ts` 和 `community/<id>/view.json` 生成目录，将每个官方视图及其依赖打包成独立 HTML。请通过修改源码和重建来更新目录。
 
+- 预览图使用视图文件的 SHA-256 命名。只在审核代码后运行 `npm run capture:previews`，再执行 `npm run build`，检查新增截图。无对应截图的视图会显示默认封面。
 - `dist/` 是可以直接托管的静态网站。目录使用 `catalog.json`，每个文件按内容哈希命名并以纯文本形式存储。下载时校验 SHA-256 和字节数并恢复 HTML 后缀。
 - `release/OmniBoard-Views.html` 内嵌整个社区目录，可以离线打开、试用和下载。收藏仅保存在当前浏览器。
 - GitHub Pages 使用 gh-pages 分支根目录。发布前运行测试，将 dist 目录的文件发布到该分支。保留仍被已发布目录引用的哈希包。官方内容可同步至对象存储，镜像文件字节应与目录完全一致。

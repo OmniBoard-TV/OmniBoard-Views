@@ -19,27 +19,48 @@
         <a class="brand" href="./"
           ><img alt="" src="mark.svg" width="35" height="35" /> OmniBoard <em>Views</em></a
         >
-        <a class="how" href="#guide">安装指南</a
-        ><a href="https://github.com/OmniBoard-TV/OmniBoard-Views" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="nav-tab" href="#library">视图</a>
+        <a class="how" href="#guide">安装指南</a>
+        <a
+          class="release"
+          href="https://github.com/OmniBoard-TV/OmniBoard-Views/releases/latest"
+          target="_blank"
+          rel="noopener"
+          >下载合集</a
+        >
+        <a
+          class="github"
+          href="https://github.com/OmniBoard-TV/OmniBoard-Views"
+          target="_blank"
+          rel="noopener"
+          aria-label="GitHub 仓库"
+          >GitHub ↗</a
+        >
         <button type="button" class="publish">＋ 投稿视图</button>
       </nav>
     </header>
     <main>
       <section class="intro">
-        <div>
-          <div class="mono eyebrow">OMNIBOARD &nbsp; / &nbsp; OPEN VIEWS</div>
+        <div class="lead">
+          <div class="eyebrow"><i></i> OMNIBOARD / OPEN SOURCE</div>
           <h1>画布视图社区</h1>
-          <p>为你的创作场景，挑一个顺手的工作台。<br />下载开源视图，在本地画布里使用、修改和分享。</p>
-          <a href="#library" class="action">浏览视图 <span>↓</span></a>
+          <p>从第一张分镜到最后一帧字幕。<br />挑一款开源工作台，带进你的画布。</p>
+          <div class="hero-actions">
+            <a href="#library" class="action">探索视图 <span>↓</span></a>
+            <a class="get-app" href="#desktop">下载桌面版 ↓</a>
+          </div>
         </div>
-        <a class="feature" href="#code-film" aria-label="查看首发视图 代码成片"
-          ><div id="art"></div>
-          <span class="mono">01 / FEATURED</span><strong>代码成片　↗</strong></a
-        >
+        <div class="showcase">
+          <a class="feature" href="#code-film" aria-label="查看首发视图 代码成片"><div id="art"></div></a>
+          <div class="reel">
+            <a id="feature-title" href="#code-film">代码成片 ↗</a>
+            <div id="switches" aria-label="精选视图"></div>
+          </div>
+        </div>
       </section>
       <section id="library">
         <div class="bar">
-          <h2>探索视图 <small id="total"></small></h2>
+          <h2>全部视图 <small id="total"></small></h2>
           <label class="search"
             ><svg
               aria-hidden="true"
@@ -59,15 +80,34 @@
         <div id="results" aria-live="polite">正在加载目录…</div>
         <div class="grid" id="grid"></div>
       </section>
+      <section id="desktop" aria-labelledby="desktop-heading">
+        <div>
+          <div class="eyebrow"><i></i> WINDOWS x64　/　公开内测</div>
+          <h2 id="desktop-heading">OmniBoard 桌面版</h2>
+          <p>打开项目顶部的「视图」，查看工作台预览，下载 HTML 或直接导入项目。</p>
+          <p>
+            <strong>安装包未签名，Windows 可能提示风险。</strong
+            >登录和项目同步需要联网。本版本不支持自动更新。
+          </p>
+          <details>
+            <summary>核对文件与 SHA-256</summary>
+            <p>OmniBoardDesktop-0.6.12-x64-setup.exe · 366726580 字节</p>
+            <code>9EE62866C14A848FDE79B92FEE539C0C212D675C08872E666DCB611EB5FCCAA4</code>
+          </details>
+        </div>
+        <a
+          class="action"
+          href="https://cdn.omniboard.tv/webcanvas/web/desktop/9ee62866c14a848f/OmniBoardDesktop-0.6.12-x64-setup.exe"
+          referrerpolicy="no-referrer"
+          >下载 0.6.12　·　350 MiB ↓</a
+        >
+      </section>
       <section id="guide">
         <h2>把视图放进画布</h2>
         <ol>
-          <li>在详情页下载 HTML 文件，保留原文件名和后缀。</li>
-          <li>
-            打开 <a href="https://omniboard.tv/" target="_blank" rel="noopener">OmniBoard 桌面版</a> 0.6.8
-            或更新版本，进入项目，点击顶部「＋」→「导入视图」。
-          </li>
-          <li>核对源码和权限，信任后保存。已保存的视图可以在项目内再次打开。</li>
+          <li><b>挑选工作台</b>点开卡片查看完整截图。官方视图还可以直接在浏览器中试用。</li>
+          <li><b>下载到本机</b>点击「下载视图」保存 HTML，或在新版桌面画布的「视图」入口下载。</li>
+          <li><b>添加到项目</b>在项目顶部点「＋」→「导入视图」，选择文件，核对来源和权限后确认添加。</li>
         </ol>
         <p>视图能读取当前画布的文字和节点信息。写入前需要你确认，请只导入可信来源的文件。</p>
       </section>
