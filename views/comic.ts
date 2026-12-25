@@ -1,5 +1,7 @@
 import type { Desk } from '../src/types'
-import { lines, stat, distinct, num } from '../src/tools.ts'
+import { stat } from '../src/tools.ts'
+import { comicStudio, dialogueLimit, folio, isWide } from './comic.studio.ts'
+
 export default {
   inputs: ['章节', '每格对白上限'],
   defaults: ['', '24'],
@@ -10,31 +12,45 @@ export default {
     ['1', '时针突然逆转', '等等。', '窄'],
     ['2', '列车从雾中驶出', '', '宽'],
   ],
+  start: (source) => source.map((line) => ['1', line, '', '宽']),
+  enhance: comicStudio,
   calculate(rows, [title, size]) {
-    const dense = rows.filter((r) => Array.from(r[2]).length > num(size, 24))
+    const pages = folio(rows)
+    const limit = dialogueLimit(size)
+    let dense = 0,
+      index = 0
+    const blanks: number[] = []
+    const script = pages.map(([page, indices]) => {
+      const panels = indices.map((i) => {
+        const [, action, speech] = rows[i]
+        index++
+        if (!action.trim() && !speech.trim()) blanks.push(index)
+        const warning = Array.from(speech).length > limit
+        if (warning) dense++
+        return (
+          'P' +
+          page +
+          ' #' +
+          index +
+          ' ' +
+          (isWide(rows[i]) ? '宽' : '窄') +
+          ' ' +
+          (action.trim() || (speech.trim() ? '' : '[空画格]')) +
+          (speech ? '「' + speech + '」' : '') +
+          (warning ? ' [建议拆格]' : '')
+        )
+      })
+      return '第 ' + page + ' 页 · ' + indices.length + ' 格\n' + panels.join('\n')
+    })
+    const issue = !rows.length
+      ? '请先添加画格。'
+      : blanks.length
+        ? '请补充动作或对白，或删除空画格 #' + blanks.join('、#') + '。'
+        : ''
     return {
-      stats: [
-        stat('页数', distinct(rows.map((r) => r[0])).length),
-        stat('画格', rows.length),
-        stat('对白超限', dense.length),
-      ],
-      output:
-        title +
-        '\n' +
-        lines(
-          rows,
-          ([page, shot, speech, style], i) =>
-            'P' +
-            page +
-            ' #' +
-            (i + 1) +
-            ' ' +
-            style +
-            ' ' +
-            shot +
-            (speech ? '「' + speech + '」' : '') +
-            (Array.from(speech).length > num(size, 24) ? ' [建议拆格]' : ''),
-        ),
+      stats: [stat('页数', pages.length), stat('画格', rows.length), stat('对白超限', dense)],
+      invalid: Boolean(issue),
+      output: [issue, title.trim(), ...script].filter(Boolean).join('\n\n'),
     }
   },
 } satisfies Desk

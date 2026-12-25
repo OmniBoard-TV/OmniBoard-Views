@@ -1,0 +1,260 @@
+@media (min-width: 761px) {
+  main[data-view='blocking']:not(.focus) .layout {
+    grid-template-areas: 'rail screen tools';
+    grid-template-columns: var(--rail) minmax(0, 1fr) var(--tools);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  main[data-view='blocking'] .library {
+    display: block;
+    padding: 0 10px 10px;
+    border-top: 0;
+  }
+  main[data-view='blocking'] .library > .bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  main[data-view='blocking'] #list {
+    flex-direction: column;
+  }
+  main[data-view='blocking'] #list button {
+    width: 100%;
+    padding: 11px 7px;
+  }
+  main[data-view='blocking'] #materials:not([hidden]) {
+    margin-top: 15px;
+    border-top: 1px solid var(--line);
+  }
+  main[data-view='blocking'] #materials[open] {
+    position: static;
+    width: auto;
+    padding: 6px;
+    box-shadow: none;
+  }
+}
+[data-view='blocking'] #list .index {
+  order: 3;
+  color: var(--dim);
+}
+[data-view='blocking'] .floor-kind {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 3px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 8px;
+}
+[data-view='blocking'] .floor-kind svg {
+  width: 19px;
+  height: 19px;
+}
+[data-view='blocking'] .floor-tools {
+  margin: 0;
+}
+[data-view='blocking'] .floor-viewport {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid #2e3439;
+  border-radius: 10px 10px 0 0;
+  background:
+    radial-gradient(#75819022 1px, transparent 1px) 0 0 / 16px 16px,
+    #131619;
+  height: max(230px, calc(100dvh - 322px));
+  overflow: hidden;
+}
+[data-view='blocking'] .floor-frame {
+  position: relative;
+  transform: translate(5px, 4px);
+  box-shadow:
+    0 0 0 5px #3d464a,
+    0 10px 45px #0006;
+  color: #a1afb6;
+  font:
+    11px Consolas,
+    monospace;
+}
+[data-view='blocking'] .floor-frame canvas {
+  touch-action: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  margin: 0;
+}
+[data-view='blocking'] .floor-frame canvas:focus-visible {
+  outline-offset: 3px;
+}
+[data-view='blocking'] .floor-frame span {
+  position: absolute;
+}
+[data-view='blocking'] .no-grid span {
+  display: none;
+}
+[data-view='blocking'] .floor-x {
+  top: -24px;
+  transform: translateX(-50%);
+}
+[data-view='blocking'] .floor-y {
+  left: -12px;
+  transform: translate(-100%, -50%);
+}
+[data-view='blocking'] .floor-size {
+  position: absolute;
+  bottom: 5px;
+  right: 12px;
+  color: #aebfc3;
+  font-size: 11px;
+}
+[data-view='blocking'] .floor-readout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #303438;
+  border-top: 0;
+  background: #191d20;
+  border-radius: 0 0 10px 10px;
+  font-size: 13px;
+  text-align: left;
+  flex-wrap: wrap;
+}
+[data-view='blocking'] .floor-readout b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+[data-view='blocking'] .floor-readout button {
+  margin-left: auto;
+  background: #282f34;
+}
+[data-view='blocking'] .floor-relations {
+  display: grid;
+  gap: 9px;
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+[data-view='blocking'] .floor-relations button {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 8px;
+  background: #20292a;
+  text-align: left;
+  padding: 11px;
+}
+[data-view='blocking'] .floor-relations button:hover {
+  background: #2c3839;
+}
+[data-view='blocking'] .floor-relations button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-view='blocking'] .floor-relations button :is(b, svg) {
+  color: var(--accent);
+}
+[data-view='blocking'] .floor-issue {
+  color: #ffc28e;
+}
+[data-view='blocking'] .fields label:not(:first-child),
+[data-view='blocking'] .cells label {
+  grid-column: span 1;
+}
+@media (max-width: 1100px) {
+  [data-view='blocking'] .floor-tools svg,
+  [data-view='blocking'] #list .index {
+    display: none;
+  }
+  [data-view='blocking'] .floor-readout small {
+    order: 3;
+    flex-basis: 100%;
+  }
+  [data-view='blocking'] .floor-readout {
+    gap: 4px;
+  }
+}
+@media (max-height: 690px) and (min-width: 761px) {
+  [data-view='blocking'] .floor-viewport {
+    height: max(220px, calc(100dvh - 263px));
+  }
+  [data-view='blocking'] .metrics {
+    padding-block: 7px;
+  }
+}
+@media (max-width: 760px) {
+  [data-view='blocking'] .floor-viewport {
+    height: clamp(260px, 85vw, 460px);
+  }
+  [data-view='blocking'] #controls button {
+    padding-inline: 5px;
+  }
+  [data-view='blocking'] #stage-name {
+    font-size: 14px;
+  }
+  [data-view='blocking'] .floor-readout b {
+    font-size: 12px;
+  }
+  [data-view='blocking'] .metrics {
+    gap: 8px;
+  }
+}
+[data-view='blocking'] .floor-frame span {
+  white-space: nowrap;
+}
+@media (max-width: 1130px) {
+  [data-view='blocking'] #list .index {
+    display: none;
+  }
+}
+[data-view='blocking'] .floor-trial {
+  display: grid;
+  gap: 7px;
+  border-top: 1px solid var(--line);
+  margin: 16px 4px 0;
+  padding-top: 12px;
+  font-size: 13px;
+}
+[data-view='blocking'] .floor-trial div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+[data-view='blocking'] .floor-trial button {
+  font-size: 12px;
+  padding: 4px 7px;
+}
+[data-view='blocking'] .floor-trial input {
+  width: 100%;
+  margin: 0;
+}
+[data-view='blocking'] .floor-trial small:last-child {
+  color: #93979f;
+  font-size: 11px;
+}
+@media (max-width: 760px) {
+  [data-view='blocking'] .floor-trial {
+    grid-template-columns: auto 1fr;
+    gap: 5px 10px;
+    margin-top: 7px;
+    padding-top: 7px;
+    align-items: center;
+  }
+  [data-view='blocking'] .floor-trial h2 {
+    display: none;
+  }
+  [data-view='blocking'] .floor-trial div {
+    grid-row: 1;
+    grid-column: 2;
+    justify-content: end;
+  }
+  [data-view='blocking'] .floor-trial span {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  [data-view='blocking'] .floor-trial input {
+    grid-column: 1/-1;
+  }
+  [data-view='blocking'] .floor-trial small:last-child {
+    text-align: right;
+  }
+}

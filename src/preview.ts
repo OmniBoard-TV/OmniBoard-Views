@@ -40,18 +40,22 @@ export function previews(
     return { start, end }
   })
   const total = Number.isFinite(elapsed) ? elapsed : 0
+  const stamp = (seconds: number) => {
+    const label = clock(seconds, true).replace(/^00:/, '').replace(',', '.')
+    return id === 'subtitle' ? label : label.slice(0, -1)
+  }
   const stage = el('div', '', 'stage')
   const timebar = el('div', '', 'timebar'),
     transport = el('div', '', 'transport')
   const cursor = el('output'),
     scrub = el('input'),
     play = el('button'),
-    readout = el('span', clock(total, true).slice(3, -1).replace(',', '.'), 'readout')
+    readout = el('span', stamp(total), 'readout')
   scrub.type = 'range'
   scrub.setAttribute('aria-label', '预演进度')
   scrub.min = '0'
   scrub.max = String(total)
-  scrub.step = '.01'
+  scrub.step = '.001'
   scrub.value = String(clips[selected].start)
   const comp = el('div', '', 'composition')
   const plate = el('div', '', 'plate')
@@ -99,7 +103,7 @@ export function previews(
     const found = clips.findIndex((c) => t >= c.start && t < c.end)
     const i = preferred ?? (found < 0 ? (t >= total ? clips.length - 1 : -1) : found)
     const pos = (t / (total || 1)) * 100
-    cursor.textContent = clock(t, true).slice(3, -1).replace(',', '.')
+    cursor.textContent = stamp(t)
     scrub.style.setProperty('--progress', pos + '%')
     needle.style.left = pos + '%'
     const rhythm = root.querySelector('.rhythm')
@@ -144,12 +148,7 @@ export function previews(
           )
           break
         case 'ugc':
-          comp.append(
-            el('p', rows[i - 1]?.[0] || '准备开始'),
-            el('strong', r[0] || '输入台词'),
-            el('p', rows[i + 1]?.[0] || '口播结束'),
-          )
-          plate.append(el('span', r[1] + '  ·  停顿 ' + num(r[2]) + ' 秒'))
+          // The teleprompter renders its own continuous text and transport.
           break
         case 'mv': {
           comp.append(
@@ -167,22 +166,10 @@ export function previews(
           comp.append(picture(reference, i))
           line(r[2], r[3])
           break
-        case 'lesson': {
-          const show = () => {
-            answer.hidden = !answer.hidden
-            check.textContent = answer.hidden ? '查看验收问题' : '收起问题'
-          }
-          const check = button('查看验收问题', show)
-          const answer = el('p', r[2] || '尚未填写验收问题')
-          answer.hidden = true
-          if (r[0].includes('杠杆') || r[0].includes('力臂')) {
-            const lever = el('div', '', 'lever')
-            lever.append(el('span', '施力'), el('b', '支点'), el('i', '重物'))
-            comp.append(lever)
-          }
-          comp.append(el('small', 'STEP  ' + pad(i + 1)), el('strong', r[0]), el('p', r[1]), check, answer)
+        case 'lesson':
+          comp.dataset.lessonStep = String(i)
+          comp.dispatchEvent(new Event('segmentchange'))
           break
-        }
         case 'trailer':
           comp.append(picture(reference, i))
           line(r[0], r[3])
@@ -237,20 +224,9 @@ export function previews(
   }
   toggle(false)
   root.append(stage, transport, timebar, tape)
-  monitorTools(id, controls, stage, rows, values, selected, change)
+  monitorTools(id, controls, stage, values, change)
   if (id === 'mv') {
-    const rhythm = el('div', '', 'rhythm')
-    const count = Math.min(256, Math.max(1, Math.round((total * num(values[1], 120)) / 60)))
-    for (let j = 0; j < count; j++) {
-      const hit = button('', () => {
-        scrub.value = String((total * j) / count)
-        scrub.oninput?.call(scrub, new Event('input'))
-      })
-      hit.setAttribute('aria-label', '定位第 ' + (j + 1) + ' 拍')
-      hit.classList.toggle('first', j % num(values[2], 4) === 0)
-      rhythm.append(hit)
-    }
-    tape.before(rhythm)
+    tape.before(el('div', '', 'rhythm'))
   }
   draw(selected)
 }

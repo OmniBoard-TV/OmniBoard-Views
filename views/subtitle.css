@@ -1,0 +1,288 @@
+[data-view='subtitle'] {
+  --rail: clamp(203px, 19vw, 312px);
+  --tools: clamp(269px, 23vw, 352px);
+}
+@media (min-width: 761px) {
+  main[data-view='subtitle']:not(.focus) .layout {
+    grid-template-areas: 'rail screen tools';
+    grid-template-columns: var(--rail) minmax(0, 1fr) var(--tools);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  [data-view='subtitle'] .library {
+    grid-row: auto;
+    position: static;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+  }
+  [data-view='subtitle'] #list {
+    overflow: auto;
+    min-height: 112px;
+    flex: 1;
+  }
+  [data-view='subtitle'] .monitor {
+    overflow: auto;
+  }
+  [data-view='subtitle']:not(.focus) .stage {
+    aspect-ratio: 16/9;
+    max-height: clamp(150px, calc(100dvh - 420px), 54vh);
+  }
+  [data-view='subtitle'] .inspector {
+    border-top: 0;
+    padding: 0 15px 16px;
+  }
+}
+[data-view='subtitle'] .sub-import {
+  width: 100%;
+  border: 1px solid #414751;
+  color: var(--accent);
+  background: #20252b;
+  margin: 0 0 14px;
+}
+[data-view='subtitle'] #list button,
+[data-view='subtitle'] #list button:has(.thumb) {
+  border-radius: 7px;
+  padding: 12px 9px;
+  align-items: start;
+  grid-template-columns: 28px 1fr;
+}
+[data-view='subtitle'] #list .index {
+  text-align: center;
+  padding-top: 3px;
+}
+[data-view='subtitle'] #list .index small {
+  display: block;
+  color: var(--gold);
+  margin-top: 5px;
+}
+[data-view='subtitle'] #list .item-label small:not(.sub-alt) {
+  font:
+    12px/1.4 Consolas,
+    monospace;
+  margin-top: 6px;
+}
+[data-view='subtitle'] .sub-alt {
+  color: #d2d5dc;
+  font-size: 13px;
+}
+[data-view='subtitle'] .cells {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-view='subtitle'] .cells label:not(.compact) {
+  grid-column: 1/-1;
+}
+[data-view='subtitle'] .cells input {
+  height: 38px;
+  font-family: Consolas, monospace;
+}
+[data-view='subtitle'] .cells textarea {
+  height: 68px;
+}
+[data-view='subtitle'] .plate {
+  white-space: pre-line;
+  text-shadow:
+    0 2px 4px #000,
+    0 0 6px #000;
+  padding: 10% 4% 4%;
+}
+[data-view='subtitle'] .plate span {
+  font-size: 16px;
+  margin-top: 3px;
+}
+[data-view='subtitle'] [data-language='译文'] .plate span:empty:before {
+  content: '待补译文';
+}
+[data-view='subtitle'] .sub-tools,
+[data-view='subtitle'] .sub-review {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+[data-view='subtitle'] .sub-tools {
+  margin-top: 12px;
+}
+[data-view='subtitle'] .sub-tools button {
+  font-size: 12px;
+  padding: 6px 8px;
+  background: #25282e;
+  border: 1px solid #343840;
+}
+[data-view='subtitle'] .sub-tools button:last-child {
+  margin-left: auto;
+  color: var(--accent);
+}
+[data-view='subtitle'] .sub-tools button:hover {
+  background: #353b44;
+}
+[data-view='subtitle'] .sub-review {
+  justify-content: space-between;
+  min-height: 43px;
+  margin-top: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+[data-view='subtitle'] .sub-review small:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9ddec3;
+  font-size: 13px;
+}
+[data-view='subtitle'] .sub-review.sub-issue small:first-child,
+[data-view='subtitle'] .stats button,
+[data-view='subtitle'] .track button.sub-issue {
+  color: var(--gold);
+}
+[data-view='subtitle'] .sub-review button {
+  color: var(--gold);
+  background: #352e22;
+  padding: 6px 10px;
+}
+[data-view='subtitle'] .stats button {
+  padding: 5px;
+  gap: 4px;
+}
+[data-view='subtitle'] .stats button small {
+  color: inherit;
+}
+[data-view='subtitle'] .track button {
+  padding-inline: 0;
+}
+[data-view='subtitle'] .track button b {
+  margin-left: 9px;
+  flex: none;
+}
+[data-view='subtitle'] .track button span {
+  padding-right: 8px;
+}
+[data-view='subtitle'] .track button[aria-pressed='true'] {
+  z-index: 1;
+}
+[data-view='subtitle'] .metrics {
+  padding: 12px 0;
+}
+[data-view='subtitle'] .stats div {
+  padding-right: 9px;
+}
+[data-view='subtitle'] .stats div + div {
+  padding-left: 9px;
+}
+[data-view='subtitle'] .sub-dialog {
+  width: 520px;
+  max-width: 94vw;
+}
+[data-view='subtitle'] .sub-dialog[open] {
+  display: grid;
+  gap: 14px;
+}
+[data-view='subtitle'] .sub-dialog > textarea {
+  height: 25vh;
+  font:
+    14px/1.65 Consolas,
+    monospace;
+}
+[data-view='subtitle'] .sub-dialog nav {
+  margin: 0;
+}
+[data-view='subtitle'] .sub-pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (min-width: 761px) and (max-height: 690px) {
+  [data-view='subtitle'] .inspector > .bar {
+    min-height: 44px;
+    margin-bottom: 8px;
+  }
+  [data-view='subtitle'] .cells {
+    gap: 6px;
+  }
+  [data-view='subtitle'] .cells textarea {
+    height: 54px;
+    padding-block: 3px;
+  }
+  [data-view='subtitle'] .transport {
+    margin: 8px 0;
+  }
+  [data-view='subtitle'] .row-tools {
+    margin: 7px 0;
+  }
+  [data-view='subtitle'] .sub-review {
+    margin-top: 6px;
+    min-height: 36px;
+    padding-bottom: 3px;
+  }
+  [data-view='subtitle'] .metrics {
+    padding: 6px 0;
+  }
+  [data-view='subtitle'] .plate strong {
+    font-size: 18px;
+  }
+  [data-view='subtitle'] .plate span {
+    font-size: 14px;
+  }
+}
+@media (max-width: 940px) and (min-width: 761px) {
+  [data-view='subtitle'] {
+    --rail: 180px;
+    --tools: 250px;
+  }
+  [data-view='subtitle'] .inspector {
+    padding-inline: 10px;
+  }
+  [data-view='subtitle'] .monitor > .bar {
+    gap: 2px;
+  }
+  [data-view='subtitle'] #stage-name {
+    font-size: 14px;
+  }
+  [data-view='subtitle'] .sub-tools {
+    gap: 3px;
+  }
+  [data-view='subtitle'] .sub-tools button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 760px) {
+  main[data-view='subtitle'] .library {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  main[data-view='subtitle'] .sub-import {
+    margin: 0;
+    padding: 5px 8px;
+  }
+  main[data-view='subtitle'] .library > .bar {
+    padding-right: 12px;
+  }
+  main[data-view='subtitle'] .library #list {
+    grid-column: 1/-1;
+  }
+  main[data-view='subtitle'] .library #list button,
+  main[data-view='subtitle'] .library #list button:has(.thumb) {
+    grid-template-columns: 1fr;
+    flex-basis: 175px;
+  }
+  main[data-view='subtitle'] #list button .index {
+    display: none;
+  }
+  main[data-view='subtitle'] #list .sub-issue {
+    border-color: var(--gold);
+  }
+  main[data-view='subtitle'] #materials {
+    grid-column: 1/-1;
+  }
+  [data-view='subtitle'] .stage {
+    max-height: none;
+  }
+  [data-view='subtitle'] .plate span {
+    font-size: 13px;
+  }
+  [data-view='subtitle'] .monitor > .bar {
+    min-height: 48px;
+    padding-block: 6px;
+  }
+}

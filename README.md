@@ -14,7 +14,7 @@
 
 | [**商品摄影棚**](https://omniboard-tv.github.io/OmniBoard-Views/#product) | [**分镜导演台**](https://omniboard-tv.github.io/OmniBoard-Views/#storyboard) | [**角色设定集**](https://omniboard-tv.github.io/OmniBoard-Views/#cast) |
 | :---: | :---: | :---: |
-| [![商品摄影棚](site/previews/eb8a07b8a15874e37ebb9c425ad043d0aa6b23e8210da3cbef0ccb0dfa78b7db-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#product) | [![分镜导演台](site/previews/1408c448826fb8ce5d0e2749c8c1bab61890b3fe08a89da87b34dcdf325e1e45-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#storyboard) | [![角色设定集](site/previews/aa753d26fd209c796c8ead6e9e1075d5eab0f11f43e06e6a406fec83a7a397be-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#cast) |
+| [![商品摄影棚](site/previews/7f6206649ff78668e2fb81737459ad82d016a266d55cf9148906d84fc092ef98-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#product) | [![分镜导演台](site/previews/921d31e9e8b75636377142adf799a865b61c145115e40cee6ccebd7f6a9feeeb-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#storyboard) | [![角色设定集](site/previews/2f338355792548c3a76d960e1a57ae0f507ce3914dd1abc4a422b0f402e9fb76-cover.jpg)](https://omniboard-tv.github.io/OmniBoard-Views/#cast) |
 | 布置灯光与机位 | 预演镜头与切换节奏 | 整理角色外观与设定 |
 
 ## 按创作场景查找
@@ -34,12 +34,13 @@
 
 [场景设计说明](docs/scenes.md) · [开发接口](docs/sdk.md) · [最小示例](community/scene-notes/index.html)
 
-## 1.2 版创作台
+## 1.3 版创作台
 
-用「场记与接戏」并排或滑动比对同场镜头，直接在差异行里修改道具位置。点「漫画排版台」的对白按钮可单看构图，在「商品摄影棚」打开细节放大后可以移动查看材质。示例画面已随 HTML 打包。点击预览区右上角的展开图标进入专注模式，按 Esc 返回。下方「输出内容」可以核对即将写入画布的文本。
+先选一组镜头，在「分镜导演台」里切到联系表调整顺序，再试着按帧调整片长。短剧的伏笔可以追到回收集，广告版本能并排比较，字幕可直接导入 SRT。点击「交付预览」核对要写进画布的内容。
 
-- 镜头和字幕支持播放及拖动进度，点时间轴上的片段即可切换编辑对象。
-- 在多画幅适配中拖动取景框调整焦点，在机位走位图中拖动演员和机位标记。也可以直接修改坐标。
+- **桌面画布**　按 Ctrl+S 保存本项目草稿。写入前可以取消，确认后可定位到新节点。代码视频仍需在画布中生成或渲染。
+- **单独打开 HTML**　按 Ctrl+S 下载 JSON 草稿，下次用同一视图的「打开草稿」继续。请在关闭页面之前保留文件。
+- **回改**　用工具栏或 Ctrl+Z 撤销，Ctrl+Shift+Z 重做。文本框内保留系统原生撤销。点击预览区右上角的展开图标进入专注模式，Esc 退出。
 - 支持参考图的视图可从本机选择 PNG、JPEG 或 WebP。图片只在当前预览中使用，不会上传或存入草稿。内置示意图用于预演，实际出片由画布节点完成。
 - 新视图会展示可编辑的示例，点击「清空」可从头开始。已保存的草稿会优先恢复。已导入的视图不会自动覆盖。需要独立试用时请重新导入。要保留原项目标签，可先导出旧版备份，再在「管理源码」中选择「替换 HTML 文件」并核对后保存。替换会更新本机引用该视图的所有项目。
 
@@ -67,7 +68,9 @@ npm run preview
 
 `npm run build` 从 `views/index.ts` 和 `community/<id>/view.json` 生成目录，将每个官方视图及其依赖打包成独立 HTML。请通过修改源码和重建来更新目录。
 
-- 预览图使用视图文件的 SHA-256 命名。只在审核代码后运行 `npm run capture:previews`，再执行 `npm run build`，检查新增截图。无对应截图的视图会显示默认封面。
+- 预览图使用视图文件的 SHA-256 命名。在构建并审核代码后运行 `npm run capture:previews`，同时更新封面、大图和离线社区包。新投稿默认跳过，需逐份审阅，只有明确列入 `scripts/reviewed.mjs` 的版本才可加入自动截图和离线体验馆。
+- 运行 `npm run review` 生成 `release/OmniBoard-Studio.html`，可断网搜索、切换和下载已审核的视图。切换保留当次页面内的编辑，关闭前请导出草稿。
+- 运行 `npm run test:scenes` 做分场景操作和草稿往返验证，运行 `npm run test:review` 核对体验馆下载的内容。两者默认使用 Chrome。
 - `dist/` 是可以直接托管的静态网站。目录使用 `catalog.json`，每个文件按内容哈希命名并以纯文本形式存储。下载时校验 SHA-256 和字节数并恢复 HTML 后缀。
 - `release/OmniBoard-Views.html` 内嵌整个社区目录，可以离线打开、试用和下载。收藏仅保存在当前浏览器。
 - GitHub Pages 使用 gh-pages 分支根目录。发布前运行测试，将 dist 目录的文件发布到该分支。保留仍被已发布目录引用的哈希包。官方内容可同步至对象存储，镜像文件字节应与目录完全一致。

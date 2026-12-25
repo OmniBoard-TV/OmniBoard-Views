@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OmniBoard · 视图体验馆</title>
+    <style>
+      /* style */
+    </style>
+  </head>
+  <body>
+    <header>
+      <button id="choose" aria-haspopup="dialog" aria-label="打开视图目录">
+        <img alt="" src="mark.svg" /><strong>视图体验馆</strong><span id="amount"></span
+        ><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <nav aria-label="切换视图">
+        <button id="prev" aria-label="上一个视图">
+          <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></svg>
+        </button>
+        <span class="position"></span>
+        <button id="next" aria-label="下一个视图">
+          <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+        </button>
+      </nav>
+      <small id="hint"></small>
+      <a id="file" download title="下载当前视图，导入桌面版画布"
+        ><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5" /></svg>下载 HTML</a
+      >
+    </header>
+    <main></main>
+    <dialog aria-labelledby="title">
+      <section>
+        <h1 id="title">切换视图</h1>
+        <label
+          ><svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <input type="search" autocomplete="off" aria-label="查找视图" placeholder="搜索名称、分类或功能"
+        /></label>
+        <button id="dismiss" aria-label="关闭目录">
+          <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg>
+        </button>
+      </section>
+      <div class="filters" role="group" aria-label="视图分类"></div>
+      <div class="grid"></div>
+      <p hidden role="status">没有匹配的视图，请更换搜索词或分类。</p>
+      <footer>切换视图会保留本次编辑。关闭页面前请导出草稿，参考图仅本次预览可用。</footer>
+    </dialog>
+    <script id="archive" type="application/json"></script>
+    <script>
+      /* script */
+    </script>
+  </body>
+</html>

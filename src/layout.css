@@ -361,12 +361,6 @@ main.focus .ad {
   .plate span {
     font-size: 12px;
   }
-  .kanban {
-    gap: 6px;
-  }
-  .column {
-    padding: 8px;
-  }
 }
 @media (max-width: 760px) {
   main {
@@ -490,9 +484,6 @@ main.focus .ad {
   [data-view='lesson'] .composition strong {
     font-size: 22px;
   }
-  .lever {
-    scale: 0.76;
-  }
   [data-view='mv'] .composition strong {
     font-size: 24px;
   }
@@ -531,12 +522,6 @@ main.focus .ad {
   }
   .part strong {
     font-size: 13px;
-  }
-  .kanban {
-    grid-template-columns: 1fr;
-  }
-  .column {
-    min-height: 78px;
   }
   .compare .take {
     aspect-ratio: 1.45;
@@ -656,7 +641,6 @@ main.focus[data-view] .inspector {
   .sheet,
   .paper,
   .story-map,
-  .kanban,
   .ad,
   .stage {
     animation: reveal 0.2s ease-out;

@@ -1,14 +1,11 @@
 import { el, button, icon } from './studio'
-import type { Row } from './types'
 import { num } from './tools'
 
 export function monitorTools(
   id: string,
   controls: HTMLElement,
   stage: HTMLElement,
-  rows: Row[],
   values: string[],
-  selected: number,
   change: (index?: number) => void,
 ) {
   const root = stage.parentElement!
@@ -65,22 +62,6 @@ export function monitorTools(
       scale.setAttribute('aria-label', '提词字号')
       scale.oninput = () => stage.style.setProperty('--prompt-size', scale.value + 'px')
       controls.append(el('small', '字号'), scale)
-      break
-    }
-    case 'trailer': {
-      const row = rows[selected]
-      for (const [name, k, by] of [
-        ['入点 +1 帧', 1, 1],
-        ['出点 −1 帧', 2, -1],
-      ] as const) {
-        const b = button(name, () => {
-          row[k] = String(Math.max(0, Math.round(((Number(row[k]) * 24 + by) * 1000) / 24) / 1000))
-          change()
-        })
-        b.disabled = !(+row[2] - Number(row[1]) > 1 / 24)
-        b.title = '按 24 fps 修剪原片'
-        controls.append(b)
-      }
       break
     }
     case 'subtitle': {

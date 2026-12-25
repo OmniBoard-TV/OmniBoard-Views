@@ -1,5 +1,5 @@
 import type { Reference } from './references'
-import { el } from './studio'
+import { el } from './studio.ts'
 
 export function picture(reference: Reference, i: number) {
   const node = reference(i)
@@ -31,38 +31,45 @@ function gradient(name: string, colors: string[], vertical = true) {
     '</linearGradient>'
   )
 }
-export function motionArt(index: number) {
-  const lines = Array.from({ length: 44 }, (_, i) => {
-    const h = i * 3.65
-    return (
-      '<path d="M -40 ' +
-      (240 + h) +
-      ' C 130 ' +
-      (190 - h * 0.15) +
-      ' 214 ' +
-      (480 - h) +
-      ' 407 ' +
-      (207 + h * 0.65) +
-      ' S 650 ' +
-      (110 + h * 1.6) +
-      ' 856 ' +
-      (43 + h * 0.9) +
-      '" opacity="' +
-      (0.22 + (0.77 * i) / 44) +
-      '"/>'
-    )
+export function motionArt(index: number, thumbnail = false) {
+  // A shared illustrative sequence. Playback drives geometry through --phase, including while scrubbing.
+  const scene = index % 3
+  const layers = thumbnail ? 12 : 46
+  const rays = Array.from({ length: layers }, (_, i) => {
+    const u = i / layers
+    if (scene === 0)
+      return `<ellipse cx="400" cy="194" rx="${186 + 215 * u}" ry="${42 + 73 * u}" transform="rotate(${-19 + 41 * u} 400 194)" opacity="${0.82 - 0.74 * u}"/>`
+    if (scene === 1)
+      return `<path d="M-20 ${305 + u * 66} C198 ${342 - u * 298} 307 ${28 + u * 490} 492 ${178 + u * 38} S740 ${43 + u * 260} 853 ${21 + u * 9}" opacity="${1 - 0.67 * u}"/>`
+    return `<ellipse cx="400" cy="213" rx="${124 + 188 * u}" ry="${156 - 79 * u}" transform="rotate(${u * 117} 400 213)" opacity="${0.2 + 0.66 * u}"/>`
   }).join('')
-  return artwork(
-    `<defs>${gradient('arc', ['#553d97', '#9282fc', '#ffd3ff', '#9affed', '#2a7bdb'], false)}
- <radialGradient id="orb" cx="32%" cy="26%"><stop stop-color="#fff"/><stop offset=".29" stop-color="#ddd6ff"/><stop offset=".78" stop-color="#9080fa"/><stop offset="1" stop-color="#4d3cad"/></radialGradient>
- <radialGradient id="glow"><stop stop-color="#765bff" stop-opacity=".52"/><stop offset="1" stop-color="#241843" stop-opacity="0"/></radialGradient>
- <pattern width="24" height="24" id="dot" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#9893d4" opacity=".26"/></pattern></defs>
- <rect width="800" height="450" fill="#101022"/><rect width="800" height="450" fill="url(#dot)"/>
- <circle cx="438" cy="208" r="330" fill="url(#glow)"/>
- <g stroke="#c8c5fd" fill="none" opacity=".2" stroke-dasharray="3 6"><path d="M0 217h800M427 0v450"/><circle cx="427" cy="217" r="135"/><circle cx="427" cy="217" r="152"/></g>
- <g stroke="url(#arc)" stroke-width="1.6" fill="none" transform="translate(0 ${(-index % 3) * 14})">${lines}</g>
- <g class="orb"><circle cx="426" cy="195" r="54" fill="url(#orb)"/><circle cx="426" cy="195" r="69" fill="none" stroke="#eae5ff" stroke-opacity=".5"/></g>
- <g stroke="#e9e6ff" stroke-width="1.5"><path d="M93 93h14m-7-7v14m545 199h16m-8-8v16"/><circle cx="640" cy="157" r="5" fill="#d5fff5"/></g>`,
-    '动态曲线示意',
+  const art = artwork(
+    `<defs>
+    ${gradient('sky', ['#050a18', '#101b41', '#202457', '#090e26'])}
+    ${gradient('silk', ['#3338ad', '#6791fe', '#b7fcff', '#e3e8ff', '#be96fc', '#4651ba'], false)}
+    <radialGradient id="halo"><stop stop-color="#deefff"/><stop offset=".25" stop-color="#6cbeff"/><stop offset=".45" stop-color="#4e67ff" stop-opacity=".52"/><stop offset="1" stop-color="#335fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="core" cx=".31" cy=".16" r=".84"><stop stop-color="#ffffff"/><stop offset=".12" stop-color="#aff1ff"/><stop offset=".36" stop-color="#4789fc"/><stop offset=".66" stop-color="#1b2eb2"/><stop offset=".82" stop-color="#282487"/><stop offset=".96" stop-color="#9a83ff"/><stop offset="1" stop-color="#fbeeff"/></radialGradient>
+    <radialGradient id="rim"><stop offset=".7" stop-color="#a6dfff" stop-opacity="0"/><stop offset=".93" stop-color="#a6dfff" stop-opacity=".23"/><stop offset="1" stop-color="#e2faff"/></radialGradient>
+    <pattern id="stars" width="137" height="101" patternUnits="userSpaceOnUse" fill="#bbdcff"><circle cx="21" cy="49" r=".9"/><circle cx="119" cy="23" r=".65"/><circle cx="59" cy="84" r=".6"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <rect width="800" height="450" fill="url(#stars)" opacity=".56"/>
+  <ellipse cx="400" cy="188" rx="328" ry="270" fill="url(#halo)" opacity="${scene === 0 ? 1 : 0.48}"/>
+  <g class="cf-strands" stroke="url(#silk)" stroke-width="${thumbnail ? 2.5 : 1.08}" fill="none">${rays}</g>
+  ${
+    scene === 0
+      ? `<g class="cf-globe">
+  <circle cx="400" cy="194" r="93" fill="url(#core)"/>
+  <circle cx="400" cy="194" r="93" fill="url(#rim)"/>
+  <ellipse cx="400" cy="194" rx="105" ry="44" transform="rotate(-27 400 194)" stroke="url(#silk)" stroke-width="1.5" fill="none"/>
+  <path d="M325 138Q398 57 474 138Q408 76 325 138" fill="#fff" opacity=".65"/></g>`
+      : ''
+  }
+  <g class="cf-tracer" fill="none" stroke="#ecffff" stroke-dasharray="1 99" stroke-linecap="round" stroke-width="4" opacity=".94">
+  ${scene === 1 ? '<path d="M-20 305 C198 342 307 28 492 178 S740 43 853 21" pathLength="100"/>' : '<ellipse cx="400" cy="194" rx="238" ry="62" transform="rotate(-9 400 194)" pathLength="100"/>'}
+  </g>`.replace(/(id="|url\(#)/g, '$1' + (thumbnail ? 'thumb' + index : 'screen')),
+    '抽象动效示意',
   )
+  art.classList.add(['cf-sphere', 'cf-wave', 'cf-ring'][scene])
+  return art
 }

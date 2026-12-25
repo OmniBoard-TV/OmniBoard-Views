@@ -408,6 +408,11 @@ textarea::placeholder {
   flex-wrap: wrap;
   margin-bottom: 18px;
 }
+.references.receiving button:first-of-type {
+  outline: 2px dashed var(--accent);
+  color: var(--accent);
+  background: var(--tint);
+}
 .references button,
 .tabs button,
 .films button,
@@ -626,4 +631,207 @@ img.illustration {
 }
 #close-edit {
   font-size: 22px;
+}
+.revisions {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+  flex: none;
+}
+.revisions button {
+  padding: 7px;
+  color: #d9dce3;
+}
+header .logo {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+header .logo svg {
+  width: 21px;
+  height: 21px;
+}
+header .identity,
+header nav,
+header #state {
+  flex: none;
+}
+header nav #report.primary {
+  margin-left: 8px;
+}
+header nav button.primary {
+  padding: 8px 12px;
+}
+#project {
+  max-width: 16vw;
+}
+#blank:hover {
+  color: #ffac9e;
+}
+header #export-draft,
+#save {
+  color: #efeff2;
+  border: 1px solid #414349;
+  border-radius: 7px;
+}
+button.primary:enabled:hover,
+.transport button:enabled:hover,
+dialog nav button:last-child:enabled:hover {
+  background: color-mix(in srgb, var(--accent, var(--gold)), white 28%);
+  color: #111316;
+}
+button:enabled:active {
+  filter: brightness(0.88);
+}
+#state[data-changed] {
+  color: #fed393;
+}
+#state[data-changed]::before {
+  background: currentColor;
+}
+.inspector :is(input:not([type='range']), select, textarea):hover {
+  border-color: #565a63;
+}
+.inspector :is(input:not([type='range']), select, textarea):focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.library > .bar h2 {
+  white-space: nowrap;
+}
+.empty-desk {
+  padding: 40px 8px;
+  display: grid;
+  gap: 12px;
+  place-items: center;
+  margin: auto;
+  text-align: center;
+}
+.empty-desk > svg {
+  width: 46px;
+  height: 46px;
+  color: var(--accent);
+}
+.empty-desk strong {
+  font-size: 17px;
+}
+.empty-desk button:first-of-type {
+  background: var(--tint);
+  color: var(--accent);
+}
+dialog.handoff {
+  width: 740px;
+  max-width: 95vw;
+  padding: 20px 24px;
+  background: #1b1d21;
+}
+.handoff > .bar {
+  justify-content: space-between;
+  min-height: 32px;
+  margin-bottom: 4px;
+}
+.handoff .bar button {
+  background: transparent;
+  color: var(--muted);
+  padding: 8px;
+}
+.handoff .bar button:hover {
+  color: white;
+  background: #ffffff0f;
+}
+.handoff textarea {
+  margin-top: 16px;
+  resize: none;
+  height: min(47dvh, 550px);
+  line-height: 1.85;
+  font-family: Consolas, 'Microsoft YaHei UI', monospace;
+  padding: 14px;
+}
+.handoff nav {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.handoff nav small {
+  margin-right: auto;
+}
+@media (max-width: 1050px) {
+  header nav button svg {
+    display: none;
+  }
+  header {
+    gap: 8px;
+  }
+  header .kicker,
+  header #project {
+    display: none;
+  }
+  header nav {
+    gap: 2px;
+  }
+}
+@media (max-width: 895px) {
+  header nav button.primary,
+  header nav button {
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+  header nav #report.primary {
+    margin-left: 2px;
+  }
+  header .logo {
+    width: 28px;
+    height: 28px;
+  }
+  .revisions {
+    padding-left: 4px;
+  }
+  .revisions button {
+    padding: 5px;
+  }
+}
+@media (max-width: 760px) {
+  header nav button {
+    flex: 1;
+  }
+  header .revisions {
+    margin-left: auto;
+  }
+  header #state {
+    margin-left: 0;
+  }
+  header nav {
+    gap: 5px;
+  }
+  header .identity {
+    flex: 0 1 auto;
+  }
+  header h1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  header #blank {
+    margin: 0;
+  }
+  header #save {
+    margin: 0;
+  }
+  header .revisions {
+    border: none;
+    padding-left: 0;
+  }
+  header .revisions button {
+    padding: 6px;
+  }
+}
+@media (max-width: 390px) {
+  header nav button,
+  header nav button.primary {
+    padding-inline: 4px;
+  }
 }

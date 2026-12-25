@@ -279,7 +279,6 @@
 [data-view='subtitle'] .tabs button {
   color: var(--accent);
 }
-[data-view='ugc'] .composition,
 [data-view='mv'] .composition {
   display: flex;
   flex-direction: column;
@@ -289,40 +288,6 @@
   gap: 18px;
   padding: 7%;
   isolation: isolate;
-}
-[data-view='ugc'] .composition strong {
-  font-size: min(var(--prompt-size, 44px), 5vw);
-  line-height: 1.4;
-  font-weight: 650;
-  max-height: 54%;
-  overflow: auto;
-  color: #fbfbf6;
-}
-[data-view='ugc'] .composition p {
-  color: #898b91;
-  font-size: clamp(16px, 1.6vw, 28px);
-  max-height: 23%;
-  overflow: hidden;
-}
-[data-view='ugc'] .composition:before {
-  content: '';
-  position: absolute;
-  left: 2%;
-  top: calc(50% - 12px);
-  border: 12px solid transparent;
-  border-left: 16px solid var(--accent);
-}
-[data-view='ugc'] .plate {
-  align-items: center;
-  bottom: 5%;
-  padding: 0;
-  background: none;
-}
-[data-view='ugc'] .plate span {
-  color: var(--accent);
-}
-.mirror .composition {
-  transform: scaleX(-1);
 }
 [data-view='mv'] .composition {
   justify-content: flex-end;
@@ -427,43 +392,6 @@
   pointer-events: auto;
   cursor: crosshair;
 }
-.lever {
-  position: absolute;
-  right: 7%;
-  top: 50%;
-  width: 38%;
-  height: 5px;
-  background: #c8c9a8;
-  transform: rotate(-12deg);
-}
-.lever span,
-.lever i,
-.lever b {
-  position: absolute;
-  bottom: 7px;
-  font-size: 13px;
-}
-.lever span {
-  left: 2%;
-  color: #ffe1af;
-}
-.lever i {
-  right: 4%;
-  padding: 20px;
-  background: #e6ab62;
-  color: #24221d;
-  border-radius: 3px;
-}
-.lever b {
-  left: 56%;
-  bottom: -56px;
-  padding-top: 25px;
-  border-top: 25px solid #84cebb;
-  clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%);
-  background: #84cebb;
-  color: #162c28;
-  line-height: 0.1;
-}
 [data-view='title-motion'] .stage {
   display: grid;
   place-items: center;
@@ -493,4 +421,20 @@
 }
 .swatches button[aria-pressed='true'] {
   box-shadow: 0 0 0 1px var(--accent);
+}
+.transport input[type='range'] {
+  appearance: none;
+  background: linear-gradient(to right, var(--accent) 0 var(--progress, 0%), #41454e var(--progress, 0%) 100%)
+    no-repeat center/100% 4px;
+}
+.transport input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.transport input[type='range']:active::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent);
 }

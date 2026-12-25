@@ -1,0 +1,284 @@
+[data-view='cast']:not(.focus) .people {
+  display: none;
+}
+[data-view='cast'] .sheet {
+  border: 1px solid #383535;
+  background: linear-gradient(145deg, #392e2a, #19191c);
+  animation: none;
+  grid-template-columns: 53% 1fr;
+}
+[data-view='cast'] .bio {
+  padding: clamp(18px, 2vw, 34px);
+  align-self: center;
+}
+[data-view='cast'] .bio > small {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  letter-spacing: 0.08em;
+}
+[data-view='cast'] .bio > small b {
+  color: #ffc085;
+}
+[data-view='cast'] .bio h3 {
+  margin: 7px 0 16px;
+  line-height: 1.35;
+}
+[data-view='cast'] .bio .part {
+  gap: 4px;
+  padding: 12px 0;
+}
+[data-view='cast'] .cast-edit {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  white-space: pre-wrap;
+  padding: 2px 0;
+  font: inherit;
+  letter-spacing: inherit;
+  gap: 10px;
+}
+[data-view='cast'] .cast-edit svg {
+  color: var(--muted);
+  width: 14px;
+  height: 14px;
+}
+[data-view='cast'] .cast-edit:is(:hover, :focus-visible) {
+  color: var(--accent);
+  background: transparent;
+}
+[data-view='cast'] .cast-edit:is(:hover, :focus-visible) svg {
+  color: inherit;
+}
+[data-view='cast'] .cast-missing {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+[data-view='cast'] .cast-photo,
+[data-view='cast'] .cast-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #16171a;
+  position: relative;
+  overflow: hidden;
+  min-height: 185px;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+  color: #fff;
+  border-radius: 0;
+}
+[data-view='cast'] .cast-photo[aria-pressed='true'] {
+  cursor: zoom-out;
+}
+[data-view='cast'] .cast-empty {
+  background: radial-gradient(ellipse at 50% 40%, #332c28, #18181a);
+  color: var(--accent);
+  cursor: auto;
+  gap: 12px;
+}
+[data-view='cast'] button.cast-empty {
+  cursor: pointer;
+}
+[data-view='cast'] .cast-empty svg {
+  width: 27px;
+  height: 27px;
+}
+[data-view='cast'] .cast-photo .illustration {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+[data-view='cast'] .cast-photo[aria-pressed='true'] .illustration {
+  transform: scale(2);
+}
+[data-view='cast'] .cast-photo .still[data-frame='6']:before,
+[data-view='cast'] #list .still[data-frame='6']:before,
+[data-view='cast'] .people .still[data-frame='6']:before {
+  transform: translate(-50%, -50%);
+  left: min(50%, max(calc(100% - 88.85cqh), calc(50% - 33cqh)));
+}
+
+[data-view='cast'] .cast-photo .cast-lens {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  background: #111216b8;
+  padding: 7px 11px;
+  gap: 6px;
+  color: #fff;
+  margin: 0;
+  font-size: 12px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+[data-view='cast'] .cast-photo:focus-visible {
+  outline: none;
+}
+[data-view='cast'] .cast-photo:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 2px solid var(--accent);
+}
+[data-view='cast'] .cast-palette {
+  border-top: 1px solid #ffffff1f;
+  padding-top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+[data-view='cast'] .cast-palette:empty {
+  display: none;
+}
+[data-view='cast'] .cast-palette small {
+  margin-inline-end: 4px;
+}
+[data-view='cast'] .cast-palette small:last-child {
+  margin-inline-start: 4px;
+}
+[data-view='cast'] .cast-palette button {
+  border: 1px solid #fff4;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  opacity: 1;
+}
+[data-view='cast'] .cast-palette button:enabled:hover {
+  border-color: white;
+}
+[data-view='cast'] .cast-palette button:disabled {
+  border: 2px solid var(--accent);
+}
+[data-view='cast'] .cast-palette svg {
+  color: white;
+  filter: drop-shadow(0 1px 1px #000);
+}
+[data-view='cast'] .lineup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+[data-view='cast'] .cast-current {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 12px;
+}
+[data-view='cast'] .cast-current small {
+  color: var(--accent);
+  flex: none;
+}
+[data-view='cast'] .cast-current .cast-edit {
+  font-size: 19px;
+  font-weight: 650;
+}
+[data-view='cast'] .lineup .cast-photo {
+  height: clamp(165px, 28vh, 385px);
+  border-radius: 8px;
+}
+[data-view='cast'] .cast-cell {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: pre-wrap;
+}
+[data-view='cast'] .cast-cell:nth-child(even) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+[data-view='cast'] .cast-cell button:not(.cast-edit) {
+  color: var(--accent);
+  background: var(--tint);
+  flex: none;
+  font-size: 12px;
+}
+[data-view='cast'] .cast-cell button:disabled {
+  opacity: 0.7;
+  background: none;
+}
+[data-view='cast'] .lineup button.cast-edit span {
+  margin: 0;
+  color: inherit;
+}
+[data-view='cast'] #list button:not(:has(.thumb)) .index {
+  position: static;
+  background: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-view='cast'] .cast-photo .illustration {
+    transition: transform 0.2s ease-out;
+  }
+}
+@media (min-width: 761px) and (max-height: 690px) {
+  [data-view='cast'] .bio {
+    padding: 14px 18px;
+  }
+  [data-view='cast'] .bio h3 {
+    font-size: 27px;
+    margin: 3px 0 7px;
+  }
+  [data-view='cast'] .bio .part {
+    padding: 6px 0;
+    gap: 2px;
+  }
+  [data-view='cast'] .cast-palette {
+    padding-top: 10px;
+  }
+  [data-view='cast'] .cast-palette button {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (max-width: 760px) {
+  [data-view='cast'] .sheet {
+    grid-template-columns: 1fr;
+  }
+  [data-view='cast'] .sheet .cast-photo {
+    aspect-ratio: 1.75;
+  }
+  [data-view='cast'] .bio {
+    padding: 14px 17px;
+  }
+  [data-view='cast'] .bio h3 {
+    margin: 3px 0 7px;
+  }
+  [data-view='cast'] .bio .part {
+    padding: 7px 0;
+    gap: 0;
+  }
+  [data-view='cast'] .cast-palette {
+    padding-top: 10px;
+  }
+  [data-view='cast'] .cast-palette small:last-child {
+    margin: 0;
+    width: 100%;
+  }
+  [data-view='cast'] .lineup {
+    gap: 0 10px;
+  }
+  [data-view='cast'] .cast-current,
+  [data-view='cast'] .cast-cell:nth-child(even) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  [data-view='cast'] .cast-current select {
+    padding: 4px;
+  }
+  [data-view='cast'] .lineup .cast-photo {
+    height: 175px;
+  }
+}

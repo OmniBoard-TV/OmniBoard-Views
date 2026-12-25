@@ -1,5 +1,8 @@
 import type { Desk } from '../src/types'
-import { stat, num, time, timed } from '../src/tools.ts'
+import { stat, time } from '../src/tools.ts'
+
+import { titleStudio, typography, timeline } from './title-motion.studio.ts'
+
 export default {
   inputs: ['片名', '标题颜色', '背景色', '字距 px'],
   defaults: ['', '#f5d9a2', '#15212a', '12'],
@@ -10,86 +13,45 @@ export default {
     ['冬至 · 第三幕', '滑入', '2'],
   ],
   start: (lines) => lines.map((line) => [line, '逐字', '3']),
-  calculate(rows, [title, ink, bg, spacing]) {
-    const seq = timed(
-      rows,
-      (r) => num(r[2], 3),
-      (r) => r[1] + '　' + r[0],
-    )
+  calculate(rows, [title, ink, bg, raw]) {
+    const style = typography(raw)
+    const { clips, total } = timeline(rows, style)
+    const align = { left: '左对齐', center: '居中', right: '右对齐' }[style.align]
+    const errors = clips.filter((c) => c.error).map((c) => c.label + '　' + c.error)
+    if (!rows.length) errors.push('请添加标题')
     return {
-      ...seq,
-      stats: [stat('标题', rows.length), stat('时长', time(seq.total))],
-      output: [title, '字色 ' + ink + ' / 背景 ' + bg + ' / 字距 ' + spacing + 'px', seq.output].join('\n'),
+      total,
+      segments: clips,
+      invalid: errors.length > 0,
+      stats: [stat('标题', rows.length), stat('时长', time(total))],
+      output: [
+        ...errors,
+        title || '片头字效',
+        '画幅 2.4:1 · 参考尺寸 960 × 400 · 四边安全区 8%',
+        '字色 ' + ink + ' / 背景 ' + bg + ' / ' + (style.ornament ? '日轮与金线山纹' : '纯色'),
+        style.face + ' ' + style.size + 'px / 字距 ' + style.spacing + 'px / ' + align + ' / 长标题等比缩排',
+        '节奏 ' + style.rhythm + ' · 入场缓出，退场淡出',
+        ...clips.map(
+          (c) =>
+            '\n' +
+            c.label +
+            '　' +
+            time(c.start) +
+            ' → ' +
+            time(c.end) +
+            '　' +
+            c.text +
+            '\n' +
+            c.mode +
+            ' ' +
+            time(c.incoming) +
+            '　停留 ' +
+            time(c.hold) +
+            '　淡出 ' +
+            time(c.outgoing),
+        ),
+      ].join('\n'),
     }
   },
-  illustrate(root, rows, values, change, selected) {
-    const [, ink, bg, spacing] = values
-    const swatches = document.createElement('div')
-    swatches.className = 'swatches'
-    for (const [name, fg, back] of [
-      ['暮金', '#f5d9a2', '#15212a'],
-      ['墨拓', '#252320', '#eee8d7'],
-      ['朱砂', '#fff2d9', '#962d20'],
-      ['星野', '#e1e1ff', '#263059'],
-    ]) {
-      const option = document.createElement('button')
-      option.textContent = name
-      option.style.background = back
-      option.style.color = fg
-      option.setAttribute('aria-pressed', String(fg === ink && back === bg))
-      option.onclick = () => {
-        values[1] = fg
-        values[2] = back
-        change()
-      }
-      swatches.append(option)
-    }
-    const stage = document.createElement('div'),
-      play = document.createElement('button')
-    stage.className = 'stage'
-    stage.style.backgroundColor = bg
-    stage.style.color = ink
-    stage.style.letterSpacing = Math.min(40, num(spacing)) + 'px'
-    stage.style.overflow = 'hidden'
-    stage.textContent = rows[selected]?.[0] || '输入片头文字'
-    play.textContent = '播放字效'
-    root.append(stage, swatches, play)
-    const frames = rows.slice(selected).concat(rows.slice(0, selected))
-    let running = false
-    play.onclick = () => {
-      if (running) {
-        running = false
-        play.textContent = '播放字效'
-        return
-      }
-      running = true
-      play.textContent = '停止预演'
-      const start = performance.now()
-      function frame() {
-        if (!running || !stage.isConnected) return
-        let t = (performance.now() - start) / 1000
-        for (const [text, kind, sec] of frames) {
-          const duration = num(sec, 3)
-          if (t >= duration) {
-            t -= duration
-            continue
-          }
-          const u = Math.min(1, t / (duration * 0.65))
-          stage.style.opacity = kind === '渐显' ? String(u) : '1'
-          stage.style.textIndent = kind === '滑入' ? -60 * (1 - u) ** 3 + '%' : '0'
-          stage.textContent =
-            kind === '逐字'
-              ? Array.from(text)
-                  .slice(0, Math.ceil(Array.from(text).length * u))
-                  .join('')
-              : text
-          requestAnimationFrame(frame)
-          return
-        }
-        running = false
-        play.textContent = '播放字效'
-      }
-      frame()
-    }
-  },
+  enhance: titleStudio,
 } satisfies Desk

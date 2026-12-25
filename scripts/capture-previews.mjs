@@ -1,4 +1,6 @@
+import { archive } from './archive.mjs'
 // Capture reviewed examples in a clean, offline browser. Never run arbitrary submissions.
+import { reviewed } from './reviewed.mjs'
 import { chromium } from 'playwright'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile } from 'node:fs/promises'
@@ -10,36 +12,35 @@ const context = await browser.newContext({
   reducedMotion: 'reduce',
   offline: true,
 })
-await mkdir('site/previews', { recursive: true })
+const folder = process.argv.includes('--staging') ? 'dist/previews' : 'site/previews'
+await mkdir(folder, { recursive: true })
 try {
   for (const item of catalog.items) {
-    if (
-      !item.official &&
-      (item.id !== 'scene-notes' ||
-        item.sha256 !== 'e70478d592a4b9f580df2ee117cb75ae7f0920acba0e473f82309dec61a897dc')
-    )
-      continue
+    if (!reviewed(item)) continue
     const html = await readFile('dist/' + item.file, 'utf8')
     assert.equal(createHash('sha256').update(html).digest('hex'), item.sha256)
     const page = await context.newPage()
     await page.setContent(html)
-    const file = 'site/previews/' + item.sha256
+    const file = folder + '/' + item.sha256
+    page.setDefaultTimeout(3000)
+    await page.evaluate(() => document.fonts.ready)
     if (!item.official) {
-      await page
-        .locator('#memo')
-        .fill(
-          '第 03 场　车站 · 清晨\n\n天刚放晴，玻璃上还有水汽。\n从女孩握着车票的手开始，缓慢拉远。\n\n接戏提醒　手表始终戴在左腕。',
-        )
-      await page.locator('#memo').blur()
+      // Keep the bundled example, without a volatile local date in the gallery.
       await page.locator('#day').evaluate((n) => (n.hidden = true))
     }
     await page.screenshot({ path: file + '.jpg', quality: 88 })
     const target = page
-      .locator('.stage, .frame, .paper, .ad, .sheet, .compare, .story-map, .kanban, .ranges, canvas, #memo')
+      .locator(
+        '.stage, .frame, .paper, .ad, .sheet, .compare, .story-map, .kanban, .retake-frame, canvas, .page:has(#memo)',
+      )
+      .filter({ visible: true })
       .first()
+    console.log('Capturing', item.id)
     await target.screenshot({ path: file + '-cover.jpg', quality: 86 })
     await page.close()
   }
 } finally {
   await browser.close()
 }
+
+await archive(catalog.items, folder)

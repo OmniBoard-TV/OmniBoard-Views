@@ -1,4 +1,7 @@
 import type { Desk, Info, NodeInfo, Row, FilmDraft } from './types'
+import { download, handoff, readDraft, canDownload } from './handoff'
+import { round } from './tools'
+import { editHistory } from './edits'
 import { references } from './references'
 import { previews } from './preview'
 import { studio, icon, el as element, button, pad, caption, svgButtons as icons } from './studio'
@@ -19,6 +22,7 @@ function confirmation(text: string, done: () => void) {
 }
 export function mount(info: Info, desk: Desk) {
   const omni = window.omni
+  const standalone = canDownload()
   let rows: Row[] = [],
     values: string[] = [],
     nodes: NodeInfo[] = [],
@@ -49,7 +53,7 @@ export function mount(info: Info, desk: Desk) {
   app.dataset.view = info.id
   app.style.setProperty('--accent', ui.accent)
   app.innerHTML = `<header><div class="logo"></div><div class="identity"><h1></h1><div class="kicker"></div></div>
-  <small id="project"></small><small id="state"></small>
+  <small id="project"></small><div class="revisions" role="group" aria-label="历史记录"></div><small id="state" role="status"></small>
   <nav><button id="sample">载入示例</button><button id="blank">清空</button><button id="save">保存草稿</button><button class="primary" id="send">写入画布</button></nav></header>
   <div class="layout">
   <section class="library panel">
@@ -86,10 +90,49 @@ export function mount(info: Info, desk: Desk) {
   get('#directory').textContent = ui.list
   get('#stage-name').textContent = ui.stage
   get('#editor-name').textContent = ui.unit + '编辑'
+  const changes = editHistory()
+  const documentState = () => ({ rows, values, selected })
+  let baseline = ''
+  let baselineLabel = '示例数据'
+  const undo = button('', () => step(-1), 'M9 14l-5-5 5-5M4 9h10a6 6 0 0 1 0 12h-2')
+  const redo = button('', () => step(1), 'M15 14l5-5-5-5m5 5H10a6 6 0 0 0 0 12h2')
+  for (const [control, label, key] of [
+    [undo, '撤销', 'Ctrl+Z'],
+    [redo, '重做', 'Ctrl+Shift+Z'],
+  ] as const) {
+    control.title = label + ' · ' + key
+    control.setAttribute('aria-label', label)
+    control.setAttribute('aria-keyshortcuts', key.replace('Ctrl', 'Control'))
+    get('.revisions').append(control)
+  }
+  function updateLabel() {
+    const dirty = serialize() !== baseline
+    get('#state').textContent = dirty ? '未保存' : baselineLabel
+    get('#state').toggleAttribute('data-changed', dirty)
+  }
+  function syncActions() {
+    undo.disabled = !changes.canUndo
+    redo.disabled = !changes.canRedo
+  }
+  function checkpoint(label: string, data: string) {
+    baseline = data
+    baselineLabel = label
+    updateLabel()
+  }
+  function step(by: -1 | 1) {
+    const snapshot = changes.move(by)
+    if (!snapshot) return
+    ;({ rows, values, selected } = snapshot)
+    render(false)
+    updateLabel()
+    get('#list [aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    status(by < 0 ? '已撤销' : '已重做')
+  }
   const edit = get<HTMLButtonElement>('#edit')
   edit.hidden = get('#close-edit').hidden = !overlay
   edit.append(icon(icons.settings), '编辑' + ui.unit)
   function showEdit(open: boolean) {
+    if (open && app.classList.contains('focus')) focusMode(false)
     if (!overlay) return
     app.classList.toggle('editing', open)
     edit.setAttribute('aria-expanded', String(open))
@@ -109,16 +152,28 @@ export function mount(info: Info, desk: Desk) {
   }
   get('#focus').onclick = () => focusMode(!app.classList.contains('focus'))
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
+    if (event.defaultPrevented || event.isComposing || document.querySelector('dialog[open]')) return
+    const editing =
+      event.target instanceof HTMLElement &&
+      (event.target.isContentEditable || event.target.matches('input,textarea,select'))
+    const key = event.key.toLowerCase()
+    if (!editing && (event.ctrlKey || event.metaKey) && (key === 'z' || key === 'y')) {
+      event.preventDefault()
+      step(key === 'y' || event.shiftKey ? 1 : -1)
+      return
+    }
+    if (event.key === 'Escape') {
       if (app.classList.contains('editing')) showEdit(false)
       else focusMode(false)
     }
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && omni) {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && (omni || standalone)) {
       event.preventDefault()
-      save.click()
+      if (omni) save.click()
+      else get('#export-draft').click()
     }
   })
-  const syncReferences = references(info.id, get('.references'), status, () => update(false))
+  const localImages = new WeakMap<Row, File>()
+  const syncReferences = references(info.id, get('.references'), status, () => update(false), localImages)
   get('#sample').prepend(icon(icons.sample))
   get('#save').prepend(icon(icons.save))
   get('#blank').onclick = () =>
@@ -141,7 +196,9 @@ export function mount(info: Info, desk: Desk) {
   send.prepend(icon(icons.send))
   if (!omni) {
     save.hidden = send.hidden = true
-    get('#hint').textContent = info.description + '  ·  导入桌面画布后可保存草稿并写入节点。'
+    get('#hint').textContent = standalone
+      ? 'Ctrl+S 导出草稿　·　Ctrl+Z 撤销　·　参考图仅在本次打开时可用'
+      : '独立预览　·　切换前请复制输出，或在桌面画布中保存草稿。'
   }
   function lock(state: boolean) {
     busy = state
@@ -156,9 +213,13 @@ export function mount(info: Info, desk: Desk) {
     render(false)
     get('#list').querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
-  function update(dirty = true) {
+  let studioCycle: AbortController | undefined
+  function update(dirty = true, typing?: Element) {
+    studioCycle?.abort()
+    changes.record(documentState(), typing)
+    syncActions()
     if (dirty) {
-      get('#state').textContent = '未保存'
+      updateLabel()
       status('')
     }
     const { stats, segments = [], output: text, invalid } = output()
@@ -208,15 +269,40 @@ export function mount(info: Info, desk: Desk) {
     stageName.textContent = ui.stage
     const root = get('.preview')
     if (!rows.length) {
-      root.replaceChildren(button('添加第一个' + ui.unit, () => get('#add').click(), icons.add))
-      return
+      const empty = element('div', '', 'empty-desk')
+      empty.append(
+        icon(ui.path),
+        element('strong', '还没有' + ui.unit),
+        button('添加第一个' + ui.unit, () => get('#add').click(), icons.add),
+        button('使用示例', () => get('#sample').click()),
+      )
+      root.replaceChildren(empty)
     }
     const change = (i = selected) => {
       selected = i
       render()
     }
-    previews(info.id, root, rows, values, segments, selected, select, change, reference, controls)
-    desk.illustrate?.(root, rows, values, change, selected)
+    if (rows.length) {
+      previews(info.id, root, rows, values, segments, selected, select, change, reference, controls)
+      desk.illustrate?.(root, rows, values, change, selected)
+    }
+    const mountStudio = rows.length ? desk.enhance : desk.empty
+    if (mountStudio) {
+      studioCycle = new AbortController()
+      mountStudio({
+        app,
+        root,
+        controls,
+        rows,
+        values,
+        selected,
+        select,
+        change,
+        reference,
+        status,
+        signal: studioCycle.signal,
+      })
+    }
   }
   function field(text: string, data: string[], index: number, area: boolean) {
     const label = element('label', text)
@@ -241,10 +327,16 @@ export function mount(info: Info, desk: Desk) {
     el.maxLength = area ? 3500 : 350
     el.oninput = () => {
       data[index] = el.value
-      update()
+      update(true, el)
     }
     label.append(el)
     return label
+  }
+  function restructure(next: Row[], index: number) {
+    desk.reorder?.(rows, next)
+    rows = next
+    selected = index
+    render()
   }
   function render(dirty = true) {
     selected = Math.max(0, Math.min(rows.length - 1, selected))
@@ -258,9 +350,9 @@ export function mount(info: Info, desk: Desk) {
         nav = element('div', '', 'row-tools'),
         cells = element('div', '', 'cells')
       const move = (to: number) => {
-        rows.splice(to, 0, ...rows.splice(i, 1))
-        selected = to
-        render()
+        const next = rows.slice()
+        next.splice(to, 0, ...next.splice(i, 1))
+        restructure(next, to)
       }
       const up = button('上移', () => move(i - 1), icons.up),
         down = button('下移', () => move(i + 1), icons.down)
@@ -275,6 +367,8 @@ export function mount(info: Info, desk: Desk) {
             const copy = [...row],
               frame = frames.get(row)
             if (frame !== undefined) frames.set(copy, frame)
+            const image = localImages.get(row)
+            if (image) localImages.set(copy, image)
             insert(copy, i + 1)
           },
           icons.copy,
@@ -283,8 +377,10 @@ export function mount(info: Info, desk: Desk) {
           '删除',
           () => {
             const remove = () => {
-              rows.splice(i, 1)
-              render()
+              restructure(
+                rows.filter((_, index) => index !== i),
+                i,
+              )
             }
             if (row.some(Boolean)) confirmation('删除' + ui.unit + ' ' + pad(i + 1) + '？', remove)
             else remove()
@@ -309,9 +405,7 @@ export function mount(info: Info, desk: Desk) {
       status('单次最多编辑 120 行，请分批处理。')
       return
     }
-    selected = i
-    rows.splice(i, 0, row)
-    render()
+    restructure([...rows.slice(0, i), row, ...rows.slice(i)], i)
   }
   function reset(sample: boolean) {
     selected = 0
@@ -382,14 +476,14 @@ export function mount(info: Info, desk: Desk) {
               : desk.start
                 ? desk.start(source)
                 : [[content, ...desk.columns.slice(1).map(() => '')]]
-          const keep = rows.filter((r) => r.some(Boolean))
+          const keep = rows.filter((row) =>
+            row.some((value, i) => value.trim() && !(info.id === 'assets' && i === 2 && value === '待选')),
+          )
           if (keep.length + incoming.length > 120 || incoming.some((r) => r.some((s) => s.length > 3500))) {
             status('节点内容过长，请先在画布分段。')
             return
           }
-          selected = keep.length
-          rows = [...keep, ...incoming]
-          render()
+          restructure([...keep, ...incoming], keep.length)
           status('已加入 ' + incoming.length + ' 行')
         })
         add.style.flex = '1'
@@ -465,7 +559,7 @@ export function mount(info: Info, desk: Desk) {
             title,
             brief: text,
             aspect: values[1] as FilmDraft['aspect'],
-            seconds: Math.ceil(desk.calculate(rows, values).segments!.reduce((n, x) => n + x.weight, 0)),
+            seconds: Math.ceil(round(resultText.segments!.reduce((n, x) => n + x.weight, 0))),
           })
         : await omni.canvas.addText({ title, text })
       status(asFilm ? '已创建代码视频草稿' : '已添加文本节点')
@@ -484,7 +578,7 @@ export function mount(info: Info, desk: Desk) {
   }
   send.onclick = () => {
     if (canFilm) {
-      const duration = output().segments!.reduce((n, x) => n + x.weight, 0)
+      const duration = round(output().segments!.reduce((n, x) => n + x.weight, 0))
       if (!['16:9', '9:16', '1:1', '4:5'].includes(values[1]) || duration < 5 || duration > 600) {
         status('请选择 16:9、9:16、1:1 或 4:5，片长须为 5–600 秒。')
         return
@@ -493,21 +587,75 @@ export function mount(info: Info, desk: Desk) {
     void write(Boolean(canFilm))
   }
   if (canFilm) get('.tabs').append(button('另存为文本节点', () => void write(false)))
-  if (!omni && desk.file)
-    get('.tabs').append(
-      button('下载 ' + desk.file, () => {
-        if (output().invalid) {
-          status('请先修正预览中的问题。')
-          return
-        }
-        const a = element('a')
-        a.href = URL.createObjectURL(new Blob([output().output], { type: 'text/plain;charset=utf-8' }))
-        a.download = desk.file!
-        a.click()
-        setTimeout(() => URL.revokeObjectURL(a.href), 30000)
-      }),
-    )
   const serialize = () => JSON.stringify({ rows, values, samples: rows.map((r) => frames.get(r) ?? null) })
+  function restore(d: ReturnType<typeof readDraft>) {
+    rows = d.rows
+    values = d.values
+    selected = 0
+    rows.forEach((r, i) => {
+      const frame = d.samples?.[i] ?? desk.samples.findIndex((sample) => sample.every((v, j) => v === r[j]))
+      if (Number.isInteger(frame) && frame >= 0 && frame < desk.samples.length) frames.set(r, frame)
+    })
+    render(false)
+  }
+  const report = button(
+    '交付预览',
+    () => handoff(app, info.name, output(), desk.file || info.name + '.txt', standalone),
+    'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h6',
+  )
+  report.id = 'report'
+  save.before(report)
+  if (!omni) report.className = 'primary'
+  if (standalone) {
+    const picker = element('input')
+    picker.type = 'file'
+    picker.accept = '.json'
+    picker.hidden = true
+    picker.onchange = async () => {
+      const file = picker.files?.[0]
+      picker.value = ''
+      if (!file) return
+      try {
+        if (file.size > 4 * 1024 * 1024) throw Error()
+        const payload = JSON.parse(await file.text())
+        if (payload.view !== info.id || payload.format !== 1) throw Error()
+        const draft = readDraft(JSON.stringify(payload.draft), desk)
+        confirmation('打开「' + file.name + '」？当前编辑会被替换，可撤销。', () => {
+          restore(draft)
+          checkpoint('已打开', serialize())
+        })
+      } catch {
+        status('无法打开。请选择本视图导出的 JSON 草稿（4 MB 以内）。')
+      }
+    }
+    const open = button('打开草稿', () => picker.click(), 'M3 19V5h7l2 3h9v11zM3 19l3-8h15')
+    open.id = 'open-draft'
+    const exportDraft = button(
+      '导出草稿',
+      () => {
+        download(
+          info.id + '.json',
+          JSON.stringify({ format: 1, view: info.id, draft: JSON.parse(serialize()) }),
+        )
+        status('已请求下载草稿 · 仅含文字和设置，不含本机图片')
+      },
+      icons.save,
+    )
+    exportDraft.id = 'export-draft'
+    exportDraft.title = '导出草稿文件 · Ctrl+S'
+    report.before(open, exportDraft, picker)
+    if (desk.file)
+      get('.tabs').append(
+        button('下载 ' + desk.file, () => {
+          const result = output()
+          if (result.invalid) {
+            status('请先修正预览中的问题。')
+            return
+          }
+          download(desk.file!, result.output)
+        }),
+      )
+  }
   save.onclick = async () => {
     if (!omni || busy) return
     const draft = serialize()
@@ -518,7 +666,7 @@ export function mount(info: Info, desk: Desk) {
     lock(true)
     try {
       await omni.state.set(draft)
-      if (draft === serialize()) get('#state').textContent = '已保存'
+      checkpoint('已保存', draft)
     } catch {
       status('保存未完成，请重试。')
     } finally {
@@ -527,7 +675,7 @@ export function mount(info: Info, desk: Desk) {
   }
   async function init() {
     reset(true)
-    get('#state').textContent = '示例数据'
+    checkpoint('示例数据', serialize())
     if (!omni) {
       lock(false)
       get('#materials').hidden = true
@@ -540,25 +688,10 @@ export function mount(info: Info, desk: Desk) {
       get('#project').textContent = (await omni.project.get()).name
       const data = await omni.state.get()
       if (data) {
-        const d = JSON.parse(data)
-        const strings = (r: unknown, n: number) =>
-          Array.isArray(r) && r.length === n && r.every((s) => typeof s === 'string')
-        if (
-          !strings(d.values, desk.inputs.length) ||
-          !Array.isArray(d.rows) ||
-          d.rows.length > 120 ||
-          !d.rows.every((r: unknown) => strings(r, desk.columns.length))
-        )
-          throw Error()
-        rows = d.rows
-        rows.forEach((r, i) => {
-          const frame =
-            d.samples?.[i] ?? desk.samples.findIndex((sample) => sample.every((v, j) => v === r[j]))
-          if (Number.isInteger(frame) && frame >= 0 && frame < desk.samples.length) frames.set(r, frame)
-        })
-        values = d.values
-        render(false)
-        get('#state').textContent = '已恢复'
+        restore(readDraft(data, desk))
+        changes.start(documentState())
+        syncActions()
+        checkpoint('已恢复', serialize())
       }
     } catch {
       status('无法恢复草稿，请检查连接。保存会覆盖原稿。')

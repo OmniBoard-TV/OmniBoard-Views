@@ -1,6 +1,8 @@
 import type { Desk } from '../src/types'
 import { timed, num, stat, time, distinct } from '../src/tools.ts'
+import { product } from './product.studio.ts'
 export default {
+  enhance: product,
   inputs: ['商品名', '目标人群', '外观必须保持'],
   defaults: ['', '', ''],
   columns: ['卖点 / 特征', '商品动作', '机位与光线', '秒数'],
@@ -21,9 +23,11 @@ export default {
       stats: [
         stat('卖点', distinct(rows.map((r) => r[0])).length),
         stat('时长', time(seq.total)),
-        stat('缺动作或机位', rows.filter((r) => !r[1] || !r[2]).length),
+        stat('缺动作或机位', rows.filter((r) => !r[1].trim() || !r[2].trim()).length),
       ],
-      output: [name || '商品展示', '受众 ' + audience, '连续性 ' + lock, seq.output].join('\n'),
+      output: [name || '商品展示', audience && '受众 ' + audience, lock && '连续性 ' + lock, seq.output]
+        .filter(Boolean)
+        .join('\n'),
     }
   },
 } satisfies Desk

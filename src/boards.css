@@ -152,8 +152,7 @@
 [data-view='continuity'] #stage-name {
   font-size: 23px;
 }
-.card,
-.lane {
+.card {
   display: flex;
   align-items: stretch;
   flex-direction: column;
@@ -257,24 +256,6 @@
   color: #31281f;
   border-radius: 4px;
   margin-top: 16px;
-}
-.remix {
-  margin-top: 14px;
-}
-.options {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
-}
-.options small {
-  width: 36px;
-}
-.options button {
-  border: 1px solid var(--line);
-  white-space: normal;
-  text-align: left;
 }
 .sheet {
   display: grid;
@@ -454,109 +435,6 @@
 .people button .rendition .illustration {
   max-width: none;
   border-radius: 0;
-}
-.kanban {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-.column {
-  padding: 14px;
-  border-radius: 8px;
-  background: #18191b;
-  border: 1px solid #2e3034;
-  min-height: 245px;
-}
-.column.receiving {
-  border: 1px dashed var(--accent);
-  background: var(--tint);
-}
-.column > b {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 15px;
-}
-.column > b:before {
-  content: '';
-  height: 8px;
-  width: 8px;
-  background: #99b2eb;
-  border-radius: 100%;
-}
-.column:nth-child(2) > b:before {
-  background: #8cd9b6;
-}
-.column:last-child > b:before {
-  background: #f6b27b;
-}
-.asset {
-  margin-top: 16px;
-  position: relative;
-}
-.asset .card {
-  width: 100%;
-  padding: 9px;
-  cursor: grab;
-}
-.asset .illustration {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1.78;
-  border-radius: 4px;
-}
-.asset .card strong {
-  font-size: 16px;
-}
-.asset select {
-  margin-top: 6px;
-  font-size: 12px;
-  padding-block: 4px;
-}
-.dense .illustration {
-  display: none;
-}
-.retake-frame {
-  aspect-ratio: 2.85;
-}
-.retake-frame strong {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 5% 4% 3%;
-  background: linear-gradient(transparent, #000a);
-}
-.ranges {
-  margin-top: 14px;
-}
-.lane {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  margin-top: 6px;
-}
-.lane > span {
-  grid-column: 1/-1;
-  color: #cbcbcf;
-  font-weight: 400;
-}
-.strip {
-  grid-column: 1/-1;
-  background: repeating-linear-gradient(
-    90deg,
-    #2e3035 0,
-    #2e3035 calc(2% - 1px),
-    #1a1b20 calc(2% - 1px),
-    #1a1b20 2%
-  );
-  border-radius: 2px;
-}
-.strip > div {
-  height: 13px;
-  background: var(--accent);
-  border-radius: 3px;
 }
 .floor-tools {
   justify-content: center;

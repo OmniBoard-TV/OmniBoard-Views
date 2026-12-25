@@ -1,5 +1,7 @@
 import type { Desk } from '../src/types'
-import { num, stat, time, timed } from '../src/tools.ts'
+import { num, stat, time } from '../src/tools.ts'
+import { prompter, scriptTiming } from './ugc.studio.ts'
+
 export default {
   inputs: ['口播主题', '语速（字/分钟）', '目标秒数'],
   defaults: ['', '230', '30'],
@@ -10,25 +12,22 @@ export default {
     ['一伸手就摸得到。', '取出钥匙', '1'],
   ],
   start: (lines) => lines.map((l) => [l, '', '0.4']),
+  enhance: prompter,
   calculate(rows, [title, speed, target]) {
-    const count = (s: string) => Array.from(s.replace(/[\p{P}\s]/gu, '')).length
-    const seq = timed(
-      rows,
-      (r) => (60 * count(r[0])) / num(speed, 230) + num(r[2]),
-      ([speech, action]) => speech + '【' + action + '】',
-    )
-    const left = num(target, 30) - seq.total
+    const { segments, total, output, count, error, rate } = scriptTiming(rows, speed, target)
+    const left = num(target, 30) - total
     return {
-      ...seq,
+      segments,
+      total,
       stats: [
-        stat(
-          '字数',
-          rows.reduce((n, r) => n + count(r[0]), 0),
-        ),
-        stat('预计', time(seq.total)),
+        stat('字数', count),
+        stat('预计', time(total)),
         stat(left >= 0 ? '剩余' : '超出', time(Math.abs(left))),
       ],
-      output: [title, seq.output].join('\n'),
+      invalid: !!error,
+      output:
+        error ||
+        [title.trim(), '语速 ' + rate + ' 字/分钟 · 预计 ' + time(total), output].filter(Boolean).join('\n'),
     }
   },
 } satisfies Desk

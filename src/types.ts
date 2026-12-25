@@ -33,7 +33,25 @@ export type Item = Info & {
 export type Registry = { schemaVersion: 1; items: Item[] }
 export type Row = string[]
 export type Summary = { label: string; value: string; progress?: number }
+export interface StudioContext {
+  app: HTMLElement
+  root: HTMLElement
+  controls: HTMLElement
+  rows: Row[]
+  values: string[]
+  selected: number
+  select(index: number): void
+  change(index?: number): void
+  reference(index: number): HTMLElement | undefined
+  status(message: string): void
+  signal: AbortSignal
+}
+
 export type Desk = {
+  /** Rebase row references following a structural edit, before recording the new state. */
+  reorder?(before: Row[], after: Row[]): void
+  enhance?: (context: StudioContext) => void
+  empty?: (context: StudioContext) => void
   inputs: string[]
   defaults?: string[]
   columns: string[]
