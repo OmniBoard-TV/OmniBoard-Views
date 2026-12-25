@@ -12,12 +12,12 @@
         "代码视频"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26845,
-      "sha256": "f3c47466c1681ace20e342ddb19627c233d5c46ea6e1b0b343eb547a192269f4",
-      "file": "packages/code-film-f3c47466c1681ace20e342ddb19627c233d5c46ea6e1b0b343eb547a192269f4.txt"
+      "bytes": 83718,
+      "sha256": "ef74c4c5f819751382b91444a3ce92c9ff6c5c1bd4f9d16a1ed07f4ad3978aff",
+      "file": "packages/code-film-ef74c4c5f819751382b91444a3ce92c9ff6c5c1bd4f9d16a1ed07f4ad3978aff.txt"
     },
     {
       "id": "product",
@@ -30,12 +30,12 @@
         "运镜"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26917,
-      "sha256": "9ad4e0e651bee2dfcc2ce9cb8806eee3cf8bf712e7aa9c1b0fcec062ec721a7a",
-      "file": "packages/product-9ad4e0e651bee2dfcc2ce9cb8806eee3cf8bf712e7aa9c1b0fcec062ec721a7a.txt"
+      "bytes": 83702,
+      "sha256": "70bac3e82834c023ca704db1e8a6da7845c7ed9de58de21d7a18a700ceb30411",
+      "file": "packages/product-70bac3e82834c023ca704db1e8a6da7845c7ed9de58de21d7a18a700ceb30411.txt"
     },
     {
       "id": "storyboard",
@@ -48,12 +48,12 @@
         "分镜"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26864,
-      "sha256": "1389caf544ab5b76a066f753c7a714e02e35cc71fdede5dc86eab5c05919d335",
-      "file": "packages/storyboard-1389caf544ab5b76a066f753c7a714e02e35cc71fdede5dc86eab5c05919d335.txt"
+      "bytes": 83737,
+      "sha256": "1d9d3e03f1dd8fa28193e256ba40434291db5a3ab35fcca71dc65631257adc6d",
+      "file": "packages/storyboard-1d9d3e03f1dd8fa28193e256ba40434291db5a3ab35fcca71dc65631257adc6d.txt"
     },
     {
       "id": "series",
@@ -66,12 +66,12 @@
         "剧情"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26393,
-      "sha256": "2a8d110999e0ece15763c2b7776da0272599ecec0f3c5e3356a3a8b5bbd0c028",
-      "file": "packages/series-2a8d110999e0ece15763c2b7776da0272599ecec0f3c5e3356a3a8b5bbd0c028.txt"
+      "bytes": 83342,
+      "sha256": "823abe7f57acdf09b5508a2d23e5ac19bc7cb945071d66b90e591b127543a9d1",
+      "file": "packages/series-823abe7f57acdf09b5508a2d23e5ac19bc7cb945071d66b90e591b127543a9d1.txt"
     },
     {
       "id": "ugc",
@@ -84,12 +84,12 @@
         "带货"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26913,
-      "sha256": "e922dbfdb85420c55ff4259a46654ccd207fa8f38878730eee4ec47ceaabb8ee",
-      "file": "packages/ugc-e922dbfdb85420c55ff4259a46654ccd207fa8f38878730eee4ec47ceaabb8ee.txt"
+      "bytes": 83786,
+      "sha256": "9740c6c5db72ce2568fa9bfea8ee386f66d6ee508bb7518e5b823bbc1c3cdbb6",
+      "file": "packages/ugc-9740c6c5db72ce2568fa9bfea8ee386f66d6ee508bb7518e5b823bbc1c3cdbb6.txt"
     },
     {
       "id": "campaign",
@@ -102,12 +102,12 @@
         "A/B"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26467,
-      "sha256": "644d3f5a6375153eddb9cac60f0e3eb6a998f1e20a24e3daefd0c903f683c372",
-      "file": "packages/campaign-644d3f5a6375153eddb9cac60f0e3eb6a998f1e20a24e3daefd0c903f683c372.txt"
+      "bytes": 83326,
+      "sha256": "e712d61cf3d6258cd168da52f2562db71ffb708fae8b3e8c8454dad149dda4c3",
+      "file": "packages/campaign-e712d61cf3d6258cd168da52f2562db71ffb708fae8b3e8c8454dad149dda4c3.txt"
     },
     {
       "id": "cast",
@@ -120,12 +120,12 @@
         "三视图"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26397,
-      "sha256": "382de9809042e513f9d6be69e4133796bdf9e0eb539c7e92d4056786cab8a7d8",
-      "file": "packages/cast-382de9809042e513f9d6be69e4133796bdf9e0eb539c7e92d4056786cab8a7d8.txt"
+      "bytes": 83258,
+      "sha256": "34cfe9d6a7cd7acd72bbd93db703f14efe178d5df3bb1815ce5ac17090d8c345",
+      "file": "packages/cast-34cfe9d6a7cd7acd72bbd93db703f14efe178d5df3bb1815ce5ac17090d8c345.txt"
     },
     {
       "id": "comic",
@@ -138,12 +138,12 @@
         "对白"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26382,
-      "sha256": "fbb3e84bd402313e1818a7523cdc1810f2a21f9ac38524a77788e975a7e8b1a4",
-      "file": "packages/comic-fbb3e84bd402313e1818a7523cdc1810f2a21f9ac38524a77788e975a7e8b1a4.txt"
+      "bytes": 83243,
+      "sha256": "7d819920e1c9bafcc0b2539e3b6271098522d258f7f2891b20cb5a64b0ca573d",
+      "file": "packages/comic-7d819920e1c9bafcc0b2539e3b6271098522d258f7f2891b20cb5a64b0ca573d.txt"
     },
     {
       "id": "continuity",
@@ -156,12 +156,12 @@
         "连续性"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26437,
-      "sha256": "e1ed92e17b7e9d955863a6ea61ba466e054493e4cb1f231718fccc025d06083a",
-      "file": "packages/continuity-e1ed92e17b7e9d955863a6ea61ba466e054493e4cb1f231718fccc025d06083a.txt"
+      "bytes": 83386,
+      "sha256": "7a4e0a217c4b79015e05f66d039d89bcc94fb712f0063a94a19cca407205034f",
+      "file": "packages/continuity-7a4e0a217c4b79015e05f66d039d89bcc94fb712f0063a94a19cca407205034f.txt"
     },
     {
       "id": "mv",
@@ -174,12 +174,12 @@
         "节奏"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26621,
-      "sha256": "699ca3cc945f9319089adf3cca0a7cbd50f5c67e2a0472e576360219029dacc7",
-      "file": "packages/mv-699ca3cc945f9319089adf3cca0a7cbd50f5c67e2a0472e576360219029dacc7.txt"
+      "bytes": 83494,
+      "sha256": "fde52d2a8c8e7bd076db323271b39debef2d84428f347aee860a797e0d25cee7",
+      "file": "packages/mv-fde52d2a8c8e7bd076db323271b39debef2d84428f347aee860a797e0d25cee7.txt"
     },
     {
       "id": "subtitle",
@@ -192,12 +192,12 @@
         "SRT"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 27013,
-      "sha256": "7d3a8d786932ada6da3c20aa859cbe88a5bd7d1d2f96adaf59e77c8b4b4db0ab",
-      "file": "packages/subtitle-7d3a8d786932ada6da3c20aa859cbe88a5bd7d1d2f96adaf59e77c8b4b4db0ab.txt"
+      "bytes": 83676,
+      "sha256": "165faec063f17fcd8a42bd6352ac26cef26066bcc28ec475adeef09c0ec3cb49",
+      "file": "packages/subtitle-165faec063f17fcd8a42bd6352ac26cef26066bcc28ec475adeef09c0ec3cb49.txt"
     },
     {
       "id": "lesson",
@@ -210,12 +210,12 @@
         "讲解"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 27054,
-      "sha256": "4d2251d280c7f86472baccabe9b6d676e94f056ef2d44f9eee2b61e9ecd76b6f",
-      "file": "packages/lesson-4d2251d280c7f86472baccabe9b6d676e94f056ef2d44f9eee2b61e9ecd76b6f.txt"
+      "bytes": 83643,
+      "sha256": "d67083a197797b2dad95aa908e86f2fa190baa279ced4bd9e2c511c0c2f3b11c",
+      "file": "packages/lesson-d67083a197797b2dad95aa908e86f2fa190baa279ced4bd9e2c511c0c2f3b11c.txt"
     },
     {
       "id": "trailer",
@@ -228,12 +228,12 @@
         "素材"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26758,
-      "sha256": "d585320d8d18434dec25d3f1417568db2e762767b7a0f31d0a66d2eb33227520",
-      "file": "packages/trailer-d585320d8d18434dec25d3f1417568db2e762767b7a0f31d0a66d2eb33227520.txt"
+      "bytes": 83631,
+      "sha256": "92e3e8b20ca91be0f65bab578ae8390ca49c257020d82d53c55873ddf644d305",
+      "file": "packages/trailer-92e3e8b20ca91be0f65bab578ae8390ca49c257020d82d53c55873ddf644d305.txt"
     },
     {
       "id": "social",
@@ -246,12 +246,12 @@
         "竖屏"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26589,
-      "sha256": "cbae4c6adaf7b572327aedae6d06ab660e8f9e1a35bdeb74e165d769146ecb00",
-      "file": "packages/social-cbae4c6adaf7b572327aedae6d06ab660e8f9e1a35bdeb74e165d769146ecb00.txt"
+      "bytes": 83538,
+      "sha256": "363fba38aba925f2fbbbb8485a5025c63c2732d87649cb4a4dc13867a67d00c5",
+      "file": "packages/social-363fba38aba925f2fbbbb8485a5025c63c2732d87649cb4a4dc13867a67d00c5.txt"
     },
     {
       "id": "assets",
@@ -264,12 +264,12 @@
         "选片"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 26492,
-      "sha256": "2a2950ad387ec6a6013a261a10d7371ea79bed203228a7633d3a482a74dc9a3f",
-      "file": "packages/assets-2a2950ad387ec6a6013a261a10d7371ea79bed203228a7633d3a482a74dc9a3f.txt"
+      "bytes": 83353,
+      "sha256": "0216e8bc18e06a564eec8485133b052daa237aa588dc7f8ef50d1cf9c2e46c6d",
+      "file": "packages/assets-0216e8bc18e06a564eec8485133b052daa237aa588dc7f8ef50d1cf9c2e46c6d.txt"
     },
     {
       "id": "title-motion",
@@ -282,12 +282,12 @@
         "标题"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 28280,
-      "sha256": "0ab495d1feef565258d5313beec9544f45e865750b09306eeb53ef90f848a9cc",
-      "file": "packages/title-motion-0ab495d1feef565258d5313beec9544f45e865750b09306eeb53ef90f848a9cc.txt"
+      "bytes": 85256,
+      "sha256": "0c150f3ca65a6c11e6ae5b489ed9e2ad9575e96110535722d00775d13cc99e23",
+      "file": "packages/title-motion-0c150f3ca65a6c11e6ae5b489ed9e2ad9575e96110535722d00775d13cc99e23.txt"
     },
     {
       "id": "blocking",
@@ -300,12 +300,12 @@
         "预演"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 29187,
-      "sha256": "53219ac81c0a6f2998cb0d408f2312553f8a5f0a96f887e5525fbf56d93f6391",
-      "file": "packages/blocking-53219ac81c0a6f2998cb0d408f2312553f8a5f0a96f887e5525fbf56d93f6391.txt"
+      "bytes": 86428,
+      "sha256": "f2bd0bd08591b5468b7e379edf37d905570037a9bfe8623219b23664053a145c",
+      "file": "packages/blocking-f2bd0bd08591b5468b7e379edf37d905570037a9bfe8623219b23664053a145c.txt"
     },
     {
       "id": "retake",
@@ -318,12 +318,12 @@
         "时间码"
       ],
       "author": "OmniBoard",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": true,
-      "bytes": 27213,
-      "sha256": "82b275281f76993032f8a273d505227f2108c3d522fe711af3adae5d80875f8e",
-      "file": "packages/retake-82b275281f76993032f8a273d505227f2108c3d522fe711af3adae5d80875f8e.txt"
+      "bytes": 83799,
+      "sha256": "0f46282dc11afd3efe294e93cc620e88cb80b5b133a922f236d46ee79a2f455a",
+      "file": "packages/retake-0f46282dc11afd3efe294e93cc620e88cb80b5b133a922f236d46ee79a2f455a.txt"
     },
     {
       "id": "scene-notes",
@@ -334,12 +334,12 @@
         "笔记"
       ],
       "author": "开发示例",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "official": false,
-      "bytes": 1064,
-      "sha256": "e5ecd1878a410ecfbe529e2ef036c1174daa798f2ebbf0fc7e0b49e1fd53a24e",
-      "file": "packages/scene-notes-e5ecd1878a410ecfbe529e2ef036c1174daa798f2ebbf0fc7e0b49e1fd53a24e.txt"
+      "bytes": 5066,
+      "sha256": "0426c9a21098c37f162fe792beb38c64dac4e908c2f2eebc96041976f9f8ad13",
+      "file": "packages/scene-notes-0426c9a21098c37f162fe792beb38c64dac4e908c2f2eebc96041976f9f8ad13.txt"
     }
   ]
 }

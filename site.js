@@ -149,7 +149,7 @@
   var dialog = byId("detail");
   var saved = byId("saved");
   var archive = window.viewArchive;
-  var repo = "https://github.com/aimerfeng/OmniBoard-Views";
+  var repo = "https://github.com/OmniBoard-TV/OmniBoard-Views";
   var all = [];
   var category = "全部";
   var onlySaved = false;

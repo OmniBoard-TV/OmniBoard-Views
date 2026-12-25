@@ -1,0 +1,2861 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>商品摄影棚</title><style>* {
+  box-sizing: border-box;
+  scrollbar-color: #3a3e49 transparent;
+  scrollbar-width: thin;
+}
+:root {
+  color-scheme: dark;
+  --bg: #101115;
+  --surface: #181a20;
+  --line: #2b2e37;
+  --mute: #a4a9b9;
+  --ink: #f3f5fb;
+  --raised: #21242d;
+  --danger: #ffad89;
+  --r: 10px;
+  --mono: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  --ease: 160ms ease-out;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+}
+main {
+  --tint: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  --edge: color-mix(in srgb, var(--accent) 42%, var(--surface));
+  min-height: 100dvh;
+  max-width: 1980px;
+  margin: auto;
+}
+h1,
+h2,
+h3,
+p,
+pre {
+  margin: 0;
+}
+h1 {
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+}
+h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+small {
+  font-size: 12px;
+  color: var(--mute);
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  outline-offset: 3px;
+}
+button,
+summary {
+  cursor: pointer;
+  transition:
+    background var(--ease),
+    color var(--ease),
+    border-color var(--ease),
+    opacity var(--ease);
+}
+button {
+  display: inline-flex;
+  gap: 7px;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #363a46;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--raised);
+  line-height: 1.55;
+}
+button:not(:disabled):hover,
+summary:hover {
+  background: #2d303a;
+  color: white;
+  border-color: #505767;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent, #b8afff);
+}
+button.primary,
+dialog nav button:last-child {
+  background: var(--accent, #c3b0ff);
+  border-color: transparent;
+  color: #161622;
+  font-weight: 650;
+}
+button.primary:hover:not(:disabled),
+dialog nav button:last-child:hover {
+  background: #f3f2ff;
+  color: #111522;
+}
+[hidden] {
+  display: none !important;
+}
+svg:not(.illustration) {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+header,
+.bar,
+nav,
+footer,
+.guide,
+.metrics,
+.setting,
+.row-tools,
+.tabs,
+.stats,
+.tag,
+.transport,
+.timebar,
+.people,
+.remix,
+.options,
+.scale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+header {
+  padding: 16px 24px;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-content: center;
+  color: var(--accent);
+  background: var(--tint);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.logo svg {
+  width: 23px;
+  height: 23px;
+}
+.kicker {
+  color: var(--mute);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+#project,
+.item-label b,
+.item-label small,
+#hint,
+.tape button span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  min-width: 0;
+}
+#project {
+  max-width: 26vw;
+}
+header nav {
+  margin-left: auto;
+  gap: 8px;
+}
+#blank,
+#sample {
+  background: transparent;
+  color: var(--mute);
+  border-color: transparent;
+}
+#sample:hover,
+#blank:hover {
+  color: var(--ink);
+  background: var(--raised);
+}
+.layout {
+  display: grid;
+  grid-template-columns: clamp(223px, 20vw, 316px) minmax(0, 1fr) clamp(264px, 23vw, 370px);
+  gap: 14px;
+  padding: 16px 20px 0;
+  align-items: start;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  min-width: 0;
+  overflow: hidden;
+}
+.library,
+.inspector {
+  max-height: calc(100dvh - 130px);
+  overflow-y: auto;
+  position: sticky;
+  top: 12px;
+}
+.library {
+  display: flex;
+  flex-direction: column;
+}
+.bar {
+  min-height: 52px;
+  padding: 0 17px;
+  border-bottom: 1px solid var(--line);
+}
+.bar h2 {
+  white-space: nowrap;
+}
+.number,
+.position,
+.counter,
+.index,
+.length,
+#state,
+.readout,
+.transport output,
+.tag b {
+  font:
+    12px/1.4 var(--mono),
+    system-ui;
+}
+.number {
+  color: var(--mute);
+  font-size: 12px;
+}
+.position,
+#state {
+  margin-left: auto;
+  color: var(--mute);
+}
+#state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#state:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: var(--accent);
+}
+#focus,
+#add {
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  padding: 5px;
+  gap: 3px;
+}
+#focus:hover,
+#add:hover {
+  background: var(--raised);
+  color: var(--accent);
+}
+#add {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 12px;
+}
+#list {
+  padding: 10px;
+  overflow-y: auto;
+  min-height: 85px;
+  flex: 1;
+}
+#list button {
+  border: 1px solid transparent;
+  background: none;
+  text-align: left;
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  padding: 12px 9px;
+  justify-content: start;
+}
+#list button + button {
+  margin-top: 4px;
+}
+#list button:hover {
+  background: var(--raised);
+}
+#list button[aria-current='true'],
+.preview button[aria-pressed='true']:not(.comic) {
+  border-color: var(--edge);
+  background: var(--tint);
+}
+.index {
+  padding: 7px 5px;
+  min-width: 28px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mute);
+  background: #272a34;
+}
+[aria-current='true'] .index {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+.item-label {
+  flex: 1;
+  min-width: 0;
+}
+.item-label b,
+.item-label small {
+  display: block;
+}
+.item-label b {
+  font-weight: 550;
+}
+.item-label small {
+  margin-top: 3px;
+  font-size: 11.5px;
+}
+.length {
+  font-size: 11px;
+}
+.inspector .bar {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+#rows,
+.fields,
+.setting {
+  padding: 16px 18px;
+}
+#rows:empty {
+  display: none;
+}
+.cells,
+.fields {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+label {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #c0c5d3;
+}
+label.compact:has(+ .compact),
+label.compact + .compact,
+[data-view='social'] .fields label,
+[data-view='title-motion'] .fields label:not(:first-child) {
+  grid-column: span 1;
+}
+input:not([type='range']),
+textarea,
+select {
+  color: var(--ink);
+  width: 100%;
+  background: #111318;
+  border: 1px solid #323641;
+  border-radius: 7px;
+  padding: 9px 10px;
+  font-size: 13px;
+  transition: border-color var(--ease);
+}
+input[type='color'] {
+  height: 37px;
+  padding: 4px;
+  cursor: pointer;
+}
+textarea {
+  min-height: 64px;
+  resize: vertical;
+  line-height: 1.6;
+  field-sizing: content;
+  max-height: 200px;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--tint);
+}
+input::placeholder,
+textarea::placeholder {
+  color: #858b9a;
+}
+.row-tools {
+  margin-top: 14px;
+  gap: 4px;
+  justify-content: space-between;
+}
+.row-tools button {
+  font-size: 12px;
+  gap: 4px;
+  padding: 6px 3px;
+  color: #c9cedb;
+  background: none;
+  border: none;
+}
+.row-tools svg {
+  width: 14px;
+  height: 14px;
+}
+.row-tools button:last-child:hover {
+  color: var(--danger);
+}
+.setting {
+  border-top: 1px solid var(--line);
+  padding-bottom: 0;
+  font-weight: 600;
+  font-size: 13px;
+}
+.setting svg {
+  color: var(--mute);
+}
+summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 17px;
+  font-size: 13px;
+  color: #c9cfdd;
+}
+summary:after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin-left: auto;
+  margin-bottom: 3px;
+}
+[open] > summary:after {
+  transform: rotate(225deg);
+}
+details,
+.films:not(:empty) {
+  border-top: 1px solid var(--line);
+}
+#materials[open] {
+  overflow: auto;
+  flex: 0 1 auto;
+  min-height: 180px;
+}
+.guide,
+.films .tabs {
+  gap: 5px;
+  padding: 6px 10px;
+  flex-wrap: wrap;
+}
+.guide input {
+  flex: 1 1 100%;
+}
+.guide select {
+  flex: 1;
+}
+.guide button {
+  padding: 7px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#count {
+  display: block;
+  padding: 7px 14px;
+}
+#nodes {
+  max-height: 220px;
+  overflow: auto;
+}
+.metrics {
+  padding: 14px 18px 18px;
+  flex-wrap: wrap;
+}
+.stats {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.stats div {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.stats b {
+  font:
+    600 14px/1.6 var(--mono),
+    system-ui;
+}
+.tabs {
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.tabs:empty {
+  display: none;
+}
+.tabs button {
+  font-size: 12px;
+}
+.result pre {
+  font:
+    13px/1.95 var(--mono),
+    system-ui;
+  color: #d5daea;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 320px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 16px;
+  margin: 2px 16px 16px;
+}
+.invalid summary {
+  color: var(--danger);
+}
+footer {
+  padding: 12px 23px 15px;
+  color: var(--mute);
+  justify-content: space-between;
+  font-size: 12px;
+}
+#status:not(:empty) {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 85vw;
+  z-index: 5;
+  background: #292e3b;
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 12px 20px;
+  box-shadow: 0 6px 25px #0007;
+  border: 1px solid #424752;
+  pointer-events: none;
+}
+dialog {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid #414553;
+  padding: 22px;
+  border-radius: 15px;
+  width: min(90%, 400px);
+  line-height: 1.8;
+}
+dialog::backdrop {
+  background: #07080cb8;
+  backdrop-filter: blur(4px);
+}
+dialog nav {
+  justify-content: end;
+  margin-top: 22px;
+}
+.focus .library,
+.focus .inspector {
+  display: none;
+}
+.focus .layout {
+  grid-template-columns: minmax(0, 1120px);
+  justify-content: center;
+}
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 16px 16px 0;
+  gap: 14px;
+  min-width: 0;
+}
+.illustration {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.stage,
+.ad,
+.frame,
+.sheet {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+  isolation: isolate;
+  background: #101115;
+}
+.stage,
+.ad {
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+}
+.composition,
+.composition > .illustration,
+.ad > .illustration,
+.frame > .illustration,
+.comic > .illustration {
+  position: absolute;
+  inset: 0;
+}
+.composition > .illustration {
+  transform: scale(calc(1 + var(--phase, 0) * 0.056));
+}
+.plate,
+.copy {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 5px;
+  padding: 12% 5% 5%;
+  background: linear-gradient(transparent, rgba(7, 9, 18, 0.92));
+  overflow-wrap: anywhere;
+}
+.plate:empty {
+  display: none;
+}
+.plate strong,
+.copy strong,
+.composition > strong,
+.comic strong {
+  font-size: clamp(17px, 3.6cqw, 36px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.plate strong,
+.plate span,
+.copy strong,
+.copy p,
+.composition strong,
+.composition p,
+.comic strong,
+.comic span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.plate span,
+.copy p,
+.composition p {
+  font-size: clamp(12px, 2.45cqw, 24px);
+  color: #d1d9ee;
+}
+.counter,
+.light {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  background: #07091577;
+  backdrop-filter: blur(6px);
+  font-size: clamp(10px, 2cqw, 16px);
+  color: white;
+  border: 1px solid #ffffff32;
+  border-radius: 5px;
+  padding: 4px 8px;
+}
+.light {
+  left: auto;
+  right: 4%;
+  max-width: 58%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.safe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 90%;
+  max-width: 95%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #d0cbff3d;
+  border-radius: 3px;
+}
+.orb {
+  transform: translate(calc(var(--phase, 0) * 72px), calc(var(--phase, 0) * -24px));
+}
+.transport,
+.timebar {
+  gap: 12px;
+}
+.transport button {
+  background: var(--accent);
+  border: 0;
+  font-size: 12px;
+  color: #15141c;
+  padding: 7px 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.transport button:hover:not(:disabled) {
+  background: #fafaff;
+  color: #15141c;
+}
+.transport svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.6;
+}
+.transport output {
+  color: var(--accent);
+}
+.readout {
+  color: var(--mute);
+}
+input[type='range'] {
+  appearance: none;
+  flex: 1;
+  min-width: 32px;
+  cursor: pointer;
+  padding: 8px 0;
+  background: linear-gradient(90deg, var(--accent) var(--progress), #3b3f4b var(--progress)) center/100% 4px
+    no-repeat;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 100%;
+  background: var(--accent);
+}
+.timebar,
+.scale,
+.tag {
+  justify-content: space-between;
+}
+.timebar {
+  margin-top: 7px;
+}
+.tape {
+  position: relative;
+  padding-top: 13px;
+  background: repeating-linear-gradient(90deg, #454958 0 1px, transparent 1px 2%) top/100% 5px no-repeat;
+}
+.track {
+  position: relative;
+  height: 48px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #111318;
+}
+.tape button {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--surface);
+  justify-content: flex-start;
+  overflow: hidden;
+  background: #282d39;
+  white-space: nowrap;
+  padding: 0 9px;
+  gap: 8px;
+  font-size: 12px;
+  color: #c6ccda;
+}
+.tape button b {
+  color: var(--accent);
+  font: 12px var(--mono);
+}
+.tape .track button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  color: var(--ink);
+  border-color: var(--edge);
+}
+.needle {
+  position: absolute;
+  top: 2px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--accent);
+  pointer-events: none;
+  box-shadow: 0 1px 4px #1115;
+}
+.needle:before {
+  content: '';
+  position: absolute;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--accent);
+  left: -4px;
+}
+[data-view='subtitle'] .plate {
+  text-align: center;
+}
+[data-view='trailer'] .plate strong {
+  font-weight: 850;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  font-size: 6cqw;
+}
+[data-view='ugc'] .composition,
+[data-view='mv'] .composition,
+[data-view='lesson'] .composition {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2.5cqw;
+  padding: 10%;
+  text-align: center;
+}
+[data-view='ugc'] .composition strong {
+  color: var(--accent);
+  font-size: 4.75cqw;
+}
+[data-view='ugc'] .composition p {
+  opacity: 0.55;
+}
+[data-view='ugc'] .plate {
+  text-align: center;
+  padding: 3%;
+  background: none;
+}
+[data-view='mv'] .composition {
+  background: radial-gradient(ellipse at 50% 130%, #633899, #12172e 70%);
+}
+[data-view='mv'] .composition strong {
+  font-size: 7cqw;
+}
+.beats {
+  display: flex;
+  gap: 8px;
+}
+.beats i {
+  width: clamp(8px, 3.5cqw, 27px);
+  height: clamp(8px, 3.5cqw, 27px);
+  border: 2px solid #a3a0e4;
+  border-radius: 50%;
+}
+.beats .hit {
+  background: var(--accent);
+  box-shadow: 0 0 24px var(--accent);
+}
+[data-view='lesson'] .composition {
+  background: linear-gradient(130deg, #14312d, #23524e);
+  align-items: start;
+  text-align: left;
+  padding: 10% 7% 5%;
+  gap: 1.6cqw;
+}
+[data-view='lesson'] .composition strong {
+  font-size: 5cqw;
+}
+[data-view='lesson'] .composition small {
+  color: var(--accent);
+  letter-spacing: 0.25em;
+}
+[data-view='lesson'] .composition button {
+  background: #ffffff12;
+  border-color: #ffffff44;
+}
+[data-view='title-motion'] .stage {
+  font:
+    700 clamp(26px, 3vw, 72px)/1.4 Georgia,
+    serif;
+  text-align: center;
+  word-break: break-all;
+}
+[data-view='title-motion'] .preview > button {
+  align-self: center;
+}
+.preview canvas {
+  max-height: 56vh;
+  max-width: 100%;
+  height: auto;
+  align-self: center;
+  cursor: grab;
+  border-radius: 8px;
+}
+.preview canvas:active {
+  cursor: grabbing;
+}
+.card,
+.comic,
+.lane {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 9px;
+  padding: 16px;
+  gap: 12px;
+}
+.story-map,
+.ranges {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.thread,
+.kanban,
+.compare,
+.paper,
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.tag b {
+  color: var(--accent);
+}
+.tag span {
+  color: var(--mute);
+  font-size: 12px;
+}
+.part {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.part strong {
+  font-weight: 550;
+  white-space: pre-line;
+  word-break: break-word;
+}
+.thread .part + .part {
+  border-left: 1px solid #434653;
+  padding-left: 12px;
+}
+.compare,
+.paper {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.compare .card {
+  padding: 0 0 14px;
+  overflow: hidden;
+  justify-content: flex-start;
+}
+.compare .illustration {
+  aspect-ratio: 16/9;
+  height: auto;
+}
+.compare b,
+.compare .part {
+  margin: 0 12px;
+}
+.compare .part {
+  padding: 6px 8px;
+}
+.changed {
+  background: #ffad8914;
+  border-left: 3px solid var(--danger);
+  color: var(--danger);
+}
+.sheet {
+  grid-template-columns: 44% 1fr;
+  gap: 0;
+}
+.bio {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  word-break: break-word;
+}
+.bio small,
+.copy small {
+  color: var(--accent);
+}
+.bio h3 {
+  font-size: 30px;
+}
+.ad .copy {
+  gap: 2cqw;
+  background: linear-gradient(0deg, #0f1019ee, #11151c88, transparent);
+  padding-top: 18%;
+}
+.ad .copy span {
+  background: var(--accent);
+  border-radius: 40px;
+  align-self: start;
+  justify-self: start;
+  padding: 5px 15px;
+  color: #1c1e24;
+}
+.people,
+.options,
+.remix {
+  flex-wrap: wrap;
+}
+.people .card {
+  flex-direction: row;
+  align-items: center;
+  padding: 7px 11px;
+  font-size: 12px;
+  gap: 9px;
+}
+.people .illustration {
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
+}
+.options {
+  gap: 5px;
+}
+.options button {
+  font: 12px var(--mono);
+  padding: 8px;
+}
+.remix {
+  justify-content: space-between;
+}
+.paper {
+  background: #e9e7e0;
+  padding: 10px;
+  gap: 8px;
+  border-radius: 5px;
+  align-items: stretch;
+}
+.comic {
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 1.45;
+  position: relative;
+  border: 3px solid #131519;
+  border-radius: 0;
+  container-type: inline-size;
+}
+.comic[aria-pressed='true'] {
+  box-shadow: 0 0 0 3px #e09c23;
+}
+.comic.wide {
+  grid-column: span 2;
+  aspect-ratio: 3.2;
+}
+.comic .illustration {
+  filter: grayscale(0.88) contrast(1.35);
+}
+.comic span,
+.comic strong {
+  position: absolute;
+  max-width: 85%;
+  color: #14151a;
+  background: #fff;
+  padding: 6px 9px;
+  font-size: 13px;
+  border: 2px solid #171717;
+}
+.comic strong {
+  right: 5%;
+  top: 10%;
+  border-radius: 18px;
+}
+.comic span {
+  left: 4%;
+  bottom: 6%;
+}
+.frame {
+  width: 100%;
+  align-self: center;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  padding: 0;
+  border: 0;
+}
+.crop {
+  box-shadow: 0 0 0 999px #080b15a6;
+  position: absolute;
+  border: 2px solid var(--accent);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 33%,
+      #fff7 33%,
+      #fff7 calc(33% + 1px),
+      transparent calc(33% + 1px),
+      transparent 66%,
+      #fff7 66%,
+      #fff7 calc(66% + 1px),
+      transparent calc(66% + 1px)
+    ),
+    linear-gradient(
+      0deg,
+      transparent 33%,
+      #fff7 33%,
+      #fff7 calc(33% + 1px),
+      transparent calc(33% + 1px),
+      transparent 66%,
+      #fff7 66%,
+      #fff7 calc(66% + 1px),
+      transparent calc(66% + 1px)
+    );
+}
+.column {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-height: 280px;
+  background: #101218;
+  padding: 12px 8px;
+  border-radius: 10px;
+}
+.column > b {
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.column:nth-child(2) > b {
+  color: #b6c2ff;
+}
+.column:nth-child(3) > b {
+  color: var(--danger);
+}
+.asset .card {
+  border-radius: 8px 8px 0 0;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 10px;
+}
+.asset select {
+  border-radius: 0 0 8px 8px;
+  font-size: 12px;
+  padding: 6px;
+  color: var(--mute);
+}
+.lane {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 11px 14px;
+  gap: 7px;
+}
+.lane .strip,
+.lane span {
+  grid-column: span 2;
+}
+.strip {
+  background: repeating-linear-gradient(90deg, #484d5d 0 1px, transparent 1px 2.5%), #13151c;
+  height: 24px;
+  border-radius: 5px;
+  color: var(--danger);
+}
+.strip div {
+  height: 100%;
+  min-width: 3px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.lane span {
+  color: var(--mute);
+}
+[data-mode='board']:not(.focus) .layout {
+  grid-template-columns: minmax(0, 1fr) clamp(285px, 26vw, 395px);
+}
+[data-mode='board'] .library {
+  grid-column: 1/-1;
+  position: static;
+}
+[data-mode='board'] #list {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 12px;
+  gap: 6px;
+}
+[data-mode='board'] #list button {
+  flex: 0 0 206px;
+  margin: 0;
+  padding: 9px 12px;
+}
+[data-mode='board'] .library .bar {
+  min-height: 43px;
+}
+[data-mode='read'] .layout {
+  grid-template-columns: minmax(0, 1fr) clamp(285px, 28vw, 430px);
+  grid-template-rows: auto 1fr;
+}
+[data-mode='read'] .library {
+  grid-row: 2;
+  grid-column: 1;
+  position: static;
+}
+[data-mode='read'] .inspector {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+[data-mode='read'] #list {
+  max-height: 245px;
+}
+[data-mode='read'] #list button {
+  padding: 7px 10px;
+}
+[data-mode='read'] .item-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.item-label small {
+  font-weight: 400;
+}
+main.focus .layout {
+  grid-template-columns: minmax(0, 1120px);
+}
+@media (min-width: 1550px) {
+  .layout {
+    padding: 20px 30px;
+    gap: 20px;
+  }
+  .preview {
+    padding: 20px 20px 0;
+  }
+  .bar {
+    min-height: 58px;
+  }
+  body {
+    font-size: 15px;
+  }
+}
+@media (max-width: 1100px) {
+  .layout {
+    padding: 12px;
+    gap: 12px;
+  }
+  main[data-mode='cut']:not(.focus) .layout {
+    grid-template-columns: minmax(0, 1fr) 265px;
+    grid-template-rows: auto auto;
+  }
+  [data-mode='cut'] .library {
+    position: static;
+    grid-row: 2;
+    grid-column: 1;
+  }
+  [data-mode='cut'] .inspector {
+    grid-row: 1/3;
+    grid-column: 2;
+  }
+  [data-mode='cut'] #list button {
+    padding: 6px;
+  }
+  [data-mode='cut'] #list {
+    max-height: 225px;
+  }
+  #rows,
+  .fields,
+  .setting {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  header {
+    padding: 12px 15px;
+  }
+}
+@media (max-width: 800px) {
+  main:not(.focus) .layout {
+    display: flex !important;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+  .panel {
+    width: 100%;
+    max-height: none;
+    position: static;
+  }
+  .library {
+    order: 1;
+  }
+  .monitor {
+    order: 2;
+  }
+  .inspector {
+    order: 3;
+  }
+  main .library #list {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    min-height: 0;
+    padding: 6px 9px;
+  }
+  main .library #list button {
+    width: 180px;
+    flex: 0 0 180px;
+    margin: 0;
+    padding: 6px;
+  }
+  .library .bar {
+    min-height: 36px;
+  }
+  .item-label small,
+  .length,
+  #project {
+    display: none;
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  header h1 {
+    font-size: 17px;
+  }
+  header nav {
+    gap: 4px;
+  }
+  header button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .preview {
+    padding: 10px 10px 0;
+    gap: 10px;
+  }
+  .bar {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+  .metrics {
+    padding: 10px 12px;
+  }
+  .stats {
+    gap: 12px;
+  }
+  .row-tools {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+  .timebar {
+    margin-top: 0;
+  }
+  .bio {
+    padding: 15px;
+    gap: 11px;
+  }
+  .transport {
+    gap: 8px;
+  }
+}
+@media (max-width: 530px) {
+  header:has(#send:not([hidden])) nav {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  header:has(#send:not([hidden])) nav svg {
+    display: none;
+  }
+  .logo {
+    width: 34px;
+    height: 34px;
+  }
+  .transport button {
+    font-size: 0;
+    gap: 0;
+  }
+  .transport output,
+  .readout {
+    font-size: 11px;
+  }
+  .track {
+    height: 38px;
+  }
+  .stats {
+    gap: 10px;
+  }
+  .stats div {
+    gap: 4px;
+  }
+  .stats b {
+    font-size: 12px;
+  }
+  .stats small {
+    font-size: 11px;
+  }
+  .thread,
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+  .column {
+    min-height: 60px;
+  }
+  .thread .part + .part {
+    padding-left: 0;
+    border-left: none;
+  }
+  .sheet {
+    grid-template-columns: 1fr;
+  }
+  .sheet .illustration {
+    height: 200px;
+  }
+  .bio h3 {
+    font-size: 21px;
+  }
+  .compare,
+  .paper {
+    gap: 6px;
+  }
+  .compare .card {
+    gap: 6px;
+  }
+  .compare b,
+  .compare .part {
+    margin: 0 4px;
+  }
+  .comic strong,
+  .comic span {
+    font-size: 11px;
+    padding: 3px;
+    max-width: 93%;
+  }
+  .comic {
+    aspect-ratio: 1;
+  }
+  .comic.wide {
+    aspect-ratio: 2.3;
+  }
+  [data-view='lesson'] .stage {
+    aspect-ratio: 1.38;
+  }
+  [data-view='lesson'] .composition {
+    padding: 12% 7% 4%;
+  }
+  [data-view='lesson'] .composition button {
+    padding: 3px 8px;
+  }
+  .plate strong,
+  .copy strong {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reveal {
+    from {
+      opacity: 0.45;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .record,
+  .story-map,
+  .sheet,
+  .compare,
+  .paper {
+    animation: reveal 0.24s ease-out both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .orb,
+  .composition > .illustration {
+    transform: none;
+  }
+}
+.references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 15px 15px;
+}
+.references button {
+  font-size: 12px;
+}
+.references small {
+  width: 100%;
+}
+img.reference {
+  object-fit: cover;
+}
+.sheet img.reference {
+  min-height: 0;
+  max-height: 520px;
+}
+[data-view='mv'] .composition:before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 8% 0;
+  background: repeating-linear-gradient(90deg, transparent 0 5px, #9891ed90 5px 7px);
+  mask-image: linear-gradient(90deg, black, transparent 34%, transparent 66%, black);
+  clip-path: polygon(
+    0 35%,
+    3% 45%,
+    5% 34%,
+    9% 23%,
+    13% 42%,
+    16% 12%,
+    20% 41%,
+    23% 35%,
+    28% 47%,
+    31% 9%,
+    67% 13%,
+    72% 36%,
+    74% 23%,
+    78% 41%,
+    80% 30%,
+    83% 24%,
+    88% 37%,
+    91% 18%,
+    95% 44%,
+    97% 31%,
+    100% 42%,
+    100% 58%,
+    97% 69%,
+    95% 56%,
+    91% 82%,
+    88% 63%,
+    83% 76%,
+    80% 70%,
+    78% 59%,
+    74% 77%,
+    72% 64%,
+    67% 87%,
+    31% 91%,
+    28% 53%,
+    23% 65%,
+    20% 59%,
+    16% 88%,
+    13% 58%,
+    9% 77%,
+    5% 66%,
+    3% 55%,
+    0 65%
+  );
+  transform: scaleY(calc(0.6 + 0.4 * var(--phase, 0)));
+}
+[data-view='lesson'] .composition {
+  background:
+    linear-gradient(115deg, #132d28, #173531 65%, transparent),
+    repeating-linear-gradient(90deg, #89d2bd20 0 1px, transparent 1px 4cqw),
+    repeating-linear-gradient(#89d2bd20 0 1px, transparent 1px 4cqw), #23524e;
+}
+[data-view='lesson'] .composition:after {
+  content: '?';
+  position: absolute;
+  right: 6%;
+  top: 3%;
+  color: #b0ffde1a;
+  font: italic bold 35cqw Georgia;
+  pointer-events: none;
+}
+[data-view='ugc'] .composition:before,
+[data-view='ugc'] .composition:after {
+  content: '';
+  position: absolute;
+  left: 4%;
+  top: 49%;
+  border: 1.3cqw solid transparent;
+  border-left-color: var(--accent);
+}
+[data-view='ugc'] .composition:after {
+  right: 4%;
+  left: auto;
+  transform: rotate(180deg);
+}
+[data-view='title-motion'] .stage:before {
+  position: absolute;
+  inset: 6%;
+  border: 1px dashed currentColor;
+  opacity: 0.32;
+  content: '';
+  pointer-events: none;
+}
+@media (max-width: 530px) {
+  .light {
+    font-size: 10px;
+  }
+  .bio {
+    gap: 5px;
+  }
+  .monitor {
+    overflow: hidden;
+  }
+}
+</style></head><body><main id="app"></main><script>(() => {
+  // src/studio.ts
+  var tools = {
+    "code-film": ["动效编排", "镜头", "节奏预演", "cut", "#bba5ff", "M8 5L2 12l6 7M16 5l6 7-6 7M14 3l-4 18"],
+    product: [
+      "拍摄清单",
+      "卖点",
+      "灯光与机位",
+      "cut",
+      "#ffbf88",
+      "M4 7l8-4 8 4v10l-8 4-8-4ZM4 7l8 4 8-4M12 11v10"
+    ],
+    storyboard: ["分镜序列", "镜头", "分镜监视器", "cut", "#8dd9f0", "M3 4h18v16H3zM3 9h18M9 9v11M5 6h2m3 0h2"],
+    series: ["剧集目录", "集", "剧情脉络", "board", "#d5adff", "M3 6h6v5H3zM15 13h6v5h-6zM9 8h7v5M6 11v5h9"],
+    ugc: ["提词稿", "段落", "滚动排练", "read", "#a9e6b6", "M4 5h16v12H4zM8 21h8M12 17v4M8 9h8M8 13h5"],
+    campaign: [
+      "创意素材",
+      "组合",
+      "变体对照",
+      "board",
+      "#ffbc92",
+      "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"
+    ],
+    cast: [
+      "角色目录",
+      "角色",
+      "人物档案",
+      "read",
+      "#fbbca4",
+      "M7 8a5 5 0 1 0 10 0 5 5 0 1 0-10 0M3 21q1-7 9-7t9 7"
+    ],
+    comic: ["画格顺序", "画格", "分格排版", "board", "#ffe085", "M3 3h18v18H3zM3 10h18M14 10l-4 11"],
+    continuity: ["场次记录", "场记", "前后场对照", "board", "#ffbe86", "M3 4h7v16H3zM14 4h7v16h-7zM7 12h10"],
+    mv: ["段落编排", "乐段", "节拍监视器", "cut", "#acafff", "M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"],
+    subtitle: ["字幕列表", "字幕", "双语预览", "cut", "#9cd4ff", "M3 4h18v16H3zM6 12h3m3 0h6M6 16h7m3 0h2"],
+    lesson: [
+      "课程大纲",
+      "步骤",
+      "演示课件",
+      "read",
+      "#a1dec3",
+      "M2 8l10-5 10 5-10 5zM6 11v6l6 3 6-3v-6M22 8v8"
+    ],
+    trailer: [
+      "剪辑清单",
+      "片段",
+      "预告片段",
+      "cut",
+      "#ffac85",
+      "M3 4h18v16H3zM8 4v16M16 4v16M3 9h5m8 0h5M3 15h5m8 0h5"
+    ],
+    social: ["输出版本", "画幅", "安全取景", "board", "#a6dfff", "M6 2v16h16M2 6h16v16M10 10h4v4h-4z"],
+    assets: ["素材目录", "素材", "选片看板", "board", "#9ee3d4", "M3 5h6l2 3h10v12H3zM7 13h10M7 16h5"],
+    "title-motion": ["标题序列", "标题", "字效预演", "cut", "#e5cca3", "M3 8V4h18v4M12 4v16M8 20h8"],
+    blocking: [
+      "调度对象",
+      "标记",
+      "俯视场地",
+      "board",
+      "#98dec4",
+      "M3 3h18v18H3zM8 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16 14l-2 4h4z"
+    ],
+    retake: ["重拍清单", "区间", "区间核对", "board", "#f8ab9e", "M3 6v12m18-12v12M3 12h18M8 9h7v6H8z"]
+  };
+  function studio(id) {
+    const [list, unit, stage, mode, accent, path] = tools[id];
+    return { list, unit, stage, mode, accent, path };
+  }
+  function caption(id, row) {
+    const title = row[id === "comic" ? 1 : ["subtitle", "retake"].includes(id) ? 2 : 0];
+    return title?.trim() || "暂未填写";
+  }
+  function icon(path) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const line = document.createElementNS(svg.namespaceURI, "path");
+    line.setAttribute("d", path);
+    svg.append(line);
+    return svg;
+  }
+  function el(tag, text = "", css = "") {
+    const item = document.createElement(tag);
+    item.className = css;
+    item.textContent = text;
+    return item;
+  }
+  function button(label, click, path) {
+    const b = el("button", label);
+    if (path) b.prepend(icon(path));
+    b.onclick = click;
+    return b;
+  }
+  var pad = (n) => String(n).padStart(2, "0");
+  var svgButtons = {
+    sample: "M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z",
+    save: "M4 3h13l4 4v14H4zM8 3v6h8V3M8 21v-8h9v8",
+    send: "M4 4h8M4 4v16h16v-8M11 13L21 3M14 3h7v7",
+    add: "M12 4v16M4 12h16",
+    expand: "M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5",
+    up: "M5 15l7-7 7 7",
+    down: "M5 9l7 7 7-7",
+    copy: "M8 8h12v13H8zM4 16V3h11",
+    remove: "M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7",
+    settings: "M3 7h7m4 0h7M3 17h12m4 0h2M10 4h4v6h-4zM15 14h4v6h-4z",
+    play: "M7 4l12 8-12 8z",
+    pause: "M8 5v14M16 5v14"
+  };
+
+  // src/references.ts
+  function references(id, host, notify, repaint) {
+    const previews2 = /* @__PURE__ */ new Map();
+    const shared = [];
+    const key = (row) => id === "social" ? shared : row;
+    const input = el("input");
+    input.type = "file";
+    input.accept = "image/png,image/jpeg,image/webp";
+    input.hidden = true;
+    const choose = button("选参考图", () => input.click());
+    const clear = button("移除", () => {
+      if (current) {
+        discard(key(current));
+        repaint();
+      }
+    });
+    const label = el("small", "参考图仅用于本次预览，不上传，不存入草稿。");
+    host.append(input, choose, clear, label);
+    let current;
+    function discard(row) {
+      const url = previews2.get(row);
+      if (url) URL.revokeObjectURL(url);
+      previews2.delete(row);
+    }
+    input.onchange = async () => {
+      const row = current, file = input.files?.[0];
+      input.value = "";
+      if (!row || !file) return;
+      if (file.size > 12 * 1024 * 1024 || !["image/png", "image/jpeg", "image/webp"].includes(file.type))
+        return notify("请选择 12 MB 以内的 PNG、JPEG 或 WebP 图片。");
+      const url = URL.createObjectURL(file);
+      const test = new Image();
+      test.src = url;
+      try {
+        await test.decode();
+      } catch {
+        URL.revokeObjectURL(url);
+        notify("图片无法读取，请更换文件。");
+        return;
+      }
+      if (row !== current) {
+        URL.revokeObjectURL(url);
+        return;
+      }
+      discard(key(row));
+      previews2.set(key(row), url);
+      repaint();
+    };
+    return (rows, selected) => {
+      current = rows[selected];
+      for (const row of previews2.keys()) if (row !== shared && !rows.includes(row)) discard(row);
+      host.hidden = !current || ![
+        "code-film",
+        "product",
+        "storyboard",
+        "trailer",
+        "subtitle",
+        "social",
+        "campaign",
+        "cast",
+        "comic",
+        "continuity"
+      ].includes(id);
+      clear.hidden = !current || !previews2.has(key(current));
+      label.hidden = clear.hidden;
+      choose.textContent = clear.hidden ? "选参考图" : "更换参考图";
+      return (i) => {
+        const src = previews2.get(key(rows[i]));
+        if (!src) return;
+        const img = el("img", "", "illustration reference");
+        img.src = src;
+        img.alt = "本机参考图";
+        img.draggable = false;
+        return img;
+      };
+    };
+  }
+
+  // src/tools.ts
+  function stat(label, value, progress) {
+    return { label, value: String(value), progress };
+  }
+  var num = (s, fallback = 0) => Number.isFinite(Number(s)) && +s > 0 ? Math.min(+s, 1e6) : fallback;
+  var round = (n) => Number(n.toFixed(2));
+  var time = (n) => round(n) + "s";
+  function clock(n, ms = false) {
+    const v = Math.round(1e3 * Math.max(n, 0));
+    const pair = (x) => String(Math.floor(x)).padStart(2, "0");
+    return pair(v / 36e5) + ":" + pair(v / 6e4 % 60) + ":" + pair(v / 1e3 % 60) + (ms ? "," + String(v % 1e3).padStart(3, "0") : "");
+  }
+  var lines = (rows, fn) => rows.map(fn).join("\n");
+  function timed(rows, duration, describe) {
+    let total = 0;
+    const segments = rows.map((r, i) => ({ label: String(i + 1).padStart(2, "0"), weight: duration(r, i) }));
+    const output = lines(rows, (r, i) => {
+      const start = total;
+      total += segments[i].weight;
+      return time(start) + " → " + time(total) + "　" + describe(r, i);
+    });
+    return { total, segments, output };
+  }
+  var distinct = (values) => [...new Set(values.map((s) => s.trim()).filter(Boolean))];
+
+  // src/scenery.ts
+  function artwork(content, label, view = "0 0 800 450") {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", view);
+    s.setAttribute("role", "img");
+    s.setAttribute("aria-label", label);
+    s.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    s.classList.add("illustration");
+    s.innerHTML = content;
+    return s;
+  }
+  function gradient(name, colors, vertical = true) {
+    return '<linearGradient id="' + name + '" x2="' + (vertical ? 0 : 1) + '" y2="' + (vertical ? 1 : 0) + '">' + colors.map((c, i) => '<stop offset="' + i / (colors.length - 1) + '" stop-color="' + c + '"/>').join("") + "</linearGradient>";
+  }
+  function motionArt(index) {
+    const lines2 = Array.from({ length: 44 }, (_, i) => {
+      const h = i * 3.65;
+      return '<path d="M -40 ' + (240 + h) + " C 130 " + (190 - h * 0.15) + " 214 " + (480 - h) + " 407 " + (207 + h * 0.65) + " S 650 " + (110 + h * 1.6) + " 856 " + (43 + h * 0.9) + '" opacity="' + (0.22 + 0.77 * i / 44) + '"/>';
+    }).join("");
+    return artwork(
+      `<defs>${gradient("arc", ["#553d97", "#9282fc", "#ffd3ff", "#9affed", "#2a7bdb"], false)}
+ <radialGradient id="orb" cx="32%" cy="26%"><stop stop-color="#fff"/><stop offset=".29" stop-color="#ddd6ff"/><stop offset=".78" stop-color="#9080fa"/><stop offset="1" stop-color="#4d3cad"/></radialGradient>
+ <radialGradient id="glow"><stop stop-color="#765bff" stop-opacity=".52"/><stop offset="1" stop-color="#241843" stop-opacity="0"/></radialGradient>
+ <pattern width="24" height="24" id="dot" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#9893d4" opacity=".26"/></pattern></defs>
+ <rect width="800" height="450" fill="#101022"/><rect width="800" height="450" fill="url(#dot)"/>
+ <circle cx="438" cy="208" r="330" fill="url(#glow)"/>
+ <g stroke="#c8c5fd" fill="none" opacity=".2" stroke-dasharray="3 6"><path d="M0 217h800M427 0v450"/><circle cx="427" cy="217" r="135"/><circle cx="427" cy="217" r="152"/></g>
+ <g stroke="url(#arc)" stroke-width="1.6" fill="none" transform="translate(0 ${-index % 3 * 14})">${lines2}</g>
+ <g class="orb"><circle cx="426" cy="195" r="54" fill="url(#orb)"/><circle cx="426" cy="195" r="69" fill="none" stroke="#eae5ff" stroke-opacity=".5"/></g>
+ <g stroke="#e9e6ff" stroke-width="1.5"><path d="M93 93h14m-7-7v14m545 199h16m-8-8v16"/><circle cx="640" cy="157" r="5" fill="#d5fff5"/></g>`,
+      "动态曲线示意"
+    );
+  }
+  function bottle(index) {
+    const angle = [-14, 0, 11][index % 3];
+    return artwork(
+      `<defs>${gradient("back", ["#877162", "#ebc49e", "#ffdebe"])}
+ ${gradient("metal", ["#3b251d", "#805442", "#b9856a", "#98674d", "#56352a", "#331d18"], false)}
+ ${gradient("gold", ["#865438", "#ffd69d", "#875b3e", "#fbc693"], false)}
+ ${gradient("stone", ["#584335", "#a58065", "#eec399", "#bd9874"], false)}
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+ <rect width="800" height="450" fill="url(#back)"/><path d="M110 0h94L4 450H0V225ZM415 0h298L492 450H206Z" fill="#fff1d6" opacity=".26"/>
+ <ellipse cx="448" cy="430" rx="240" ry="28" fill="#453628" opacity=".3" filter="url(#shadow)"/>
+ <path d="M240 370h330v110H240z" fill="url(#stone)"/><ellipse cx="405" cy="370" rx="165" ry="35" fill="#f6d9ba"/>
+ <ellipse cx="400" cy="370" rx="85" ry="9" filter="url(#shadow)" fill="#442617"/>
+ <g transform="rotate(${angle} 400 350)">
+ <rect x="341" y="105" width="118" height="262" rx="29" fill="url(#metal)"/>
+ <rect x="343" y="62" width="114" height="65" rx="16" fill="url(#metal)"/>
+ <ellipse cx="400" cy="68" rx="53" ry="9" fill="#cb9679"/>
+ <rect x="342" y="115" width="116" height="6" rx="2" fill="url(#gold)"/>
+ <path d="M357 147v181" stroke="#ffd8b8" stroke-width="7" stroke-opacity=".2" stroke-linecap="round"/>
+ <g fill="none" stroke="#f6dac1" stroke-width="2"><circle cx="401" cy="239" r="12"/><path d="M384 249l16-22 16 22z"/></g></g>
+ <g fill="none" stroke="#fff8eb" stroke-opacity=".85"><path d="M230 80h-29v29m0 211v29h29m358-29v29h-29m0-269h29v29"/><path d="M450 158l71-48h139" stroke-dasharray="4 3"/><circle cx="450" cy="158" r="5"/></g>`,
+      "商品拍摄构图示意"
+    );
+  }
+  function landscape(index, night = false) {
+    const palette = night ? ["#111f39", "#535e85", "#ef9d87"] : ["#547a91", "#ebc6ae", "#f4dba8"];
+    const hills = Array.from({ length: 4 }, (_, k) => {
+      let path = "M0 470";
+      for (let x = 0; x <= 820; x += 10) {
+        const y = 180 + k * 46 + Math.sin(x * 0.011 + k * 4 + index) * 47 + Math.cos(x * 0.029 + k) * 14 + 6 * Math.cos(x * 0.23);
+        path += " L" + x + " " + Math.round(y);
+      }
+      return '<path d="' + path + 'V470Z" fill="' + ["#5e738c", "#3e596f", "#253f57", "#122436"][k] + '" opacity="' + (0.38 + k * 0.18) + '"/>';
+    }).join("");
+    const city = Array.from({ length: 29 }, (_, i) => {
+      const x = i * 29, y = Math.round(125 + 90 * (1 + Math.sin(i * 13)));
+      return '<rect x="' + x + '" y="' + y + '" width="27" height="350" fill="#162038"/><path stroke="#89dcfc" stroke-opacity=".6" stroke-width="4" stroke-dasharray="3 11" d="M' + (x + 10) + " " + (y + 10) + 'v130"/>';
+    }).join("");
+    return artwork(
+      `<defs>${gradient("sky", palette)}${gradient("lake", night ? ["#6d6784", "#162232"] : ["#afb6b6", "#2e5164"])}</defs>
+ <rect width="800" height="450" fill="url(#sky)"/><circle cx="${520 - index % 3 * 105}" cy="136" r="59" fill="#fff2ce" opacity=".92"/>${hills}
+ ${night ? city : ""}
+ <rect y="304" width="800" height="150" fill="url(#lake)"/>
+ <g fill="none" stroke="#ffe7cb" stroke-width="1.2" opacity=".55">${Array.from({ length: 27 }, (_, j) => '<path d="M' + (480 - index % 3 * 105 + Math.sin(j * 24) * 30) + " " + (305 + j * 5) + "h" + (30 + 20 * Math.sin(j * 17)) + '"/>').join("")}</g>
+ <path d="M0 372l174-24 121 102H0zM800 315l-110 46-118 89h228z" fill="#112031"/>
+ <g fill="#0d1c2b" transform="translate(${index % 3 * 54} 0)"><path d="M258 303h109l-28 14h-61zM305 235v69h-4zM298 246l-29 49h29zM309 258v37h40z"/></g>
+ <path stroke="#232a39" fill="none" stroke-width="3" d="M151 107q12-2 19 9 4-14 19-12m16-23q10 0 13 7 3-10 13-9"/>`,
+      "取景参考示意"
+    );
+  }
+  function avatar(n) {
+    const tones = [
+      ["#f9cda7", "#252f47", "#3c5776"],
+      ["#d8e7d3", "#dadaca", "#90593d"],
+      ["#cabfeb", "#452831", "#673f73"]
+    ][n % 3];
+    return artwork(
+      `<rect width="360" height="400" fill="${tones[0]}"/><circle cx="180" cy="188" r="138" fill="none" stroke="white" stroke-width="2" opacity=".5"/><path d="M10 190h340M180 25v350" stroke="white" stroke-dasharray="4 8"/>
+ <path d="M38 415Q41 302 142 287h76q105 22 109 128" fill="${tones[2]}"/>
+ <path d="M142 223v75l38 38 38-38v-75" fill="#c58462"/><ellipse cx="180" cy="184" rx="86" ry="108" fill="#f1b992"/>
+ <path fill="${tones[1]}" d="M95 200q-27-6-15-86l-14 7 26-48 55-13 39-33 7 16q96-7 82 109l-13 47-13-36-19-51-19 32-44-21-53 34z"/>
+ <path d="M122 183q12-9 29-3M206 179q18-7 33 3M175 216l-6 10h12m-18 20q15 10 35-1" stroke="#573b37" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <g fill="#292138"><circle cx="140" cy="196" r="6"/><circle cx="219" cy="196" r="6"/></g>
+ <path d="M141 284l39 52-41 30-27-64zm78 0-39 52 41 30 27-64z" fill="#ffffff" opacity=".58"/>
+ ${n % 2 ? '<path d="M119 188h42v26h-42zM200 188h42v26h-42zM161 196h39" stroke="#453431" stroke-width="4" fill="none"/>' : ""}`,
+      "角色示意图",
+      "0 0 360 400"
+    );
+  }
+  function pack() {
+    return artwork(
+      `<defs>${gradient("bg", ["#e7bd90", "#9a674a"])}${gradient("bag", ["#b9bb96", "#878969", "#4e5343"], false)}</defs>
+ <rect width="800" height="450" fill="url(#bg)"/><circle cx="542" cy="168" r="174" fill="#ffdaaa"/><path d="M0 350L800 250V450H0Z" fill="#ca9660"/>
+ <ellipse cx="565" cy="364" rx="185" ry="23" fill="#492f2544"/><g transform="rotate(-7 550 240)">
+ <path d="M510 164c-18-150 108-150 92 0m-68 0c0-88 50-88 52 0" stroke="#444434" stroke-width="14" fill="none"/>
+ <path d="M424 110h232l49 252H396Z" fill="url(#bag)"/><path d="M426 111l-30 251h309l-49-251-23 33H450Z" stroke="#656950" stroke-width="6" fill="none"/>
+ <path d="M442 203h202v101q-108 31-202 0Z" fill="#999c74" stroke="#e4d8a4" stroke-width="2" stroke-dasharray="6 4"/>
+ <path d="M471 110v250m142-250v250" stroke="#53553e" stroke-width="16"/><rect x="509" y="221" width="62" height="30" rx="3" fill="#ece1be"/>
+ <path d="M519 242l13-14 8 10 8-7 14 11" fill="none" stroke="#726648" stroke-width="3"/></g>`,
+      "广告构图示例"
+    );
+  }
+  function room(shadow, left) {
+    return artwork(
+      `<rect width="800" height="450" fill="${shadow ? "#354968" : "#b87755"}"/>
+ <rect x="118" y="0" width="346" height="267" fill="#5d3932"/><rect x="133" width="316" height="251" fill="${shadow ? "#6e8baa" : "#ffdda8"}"/><path d="M290 0v260M125 113h330" stroke="#59372e" stroke-width="13"/>
+ <path d="M142 268l313-5 284 187H432Z" fill="#fff" opacity=".17"/>
+ <path d="M628 0v80" stroke="#391f20" stroke-width="7"/><path d="M575 140q12-116 109 0" fill="#35313a"/>
+ <path d="M130 310h551l95 140H25Z" fill="#744437"/><path d="M512 308v60h47v-60z" fill="#cfb699"/>
+ <g transform="translate(${left ? 152 : 531} 382) skewX(-18)"><rect width="124" height="45" fill="#ffeac6"/><path d="M0 0l62 27L124 0" stroke="#af8062" stroke-width="3" fill="none"/></g>`,
+      "场记布景参考"
+    );
+  }
+  function skyline() {
+    const towers = Array.from({ length: 18 }, (_, i) => {
+      const x = i * 51 - 40, y = 45 + Math.round(196 * Math.sin(i * 7.1) ** 2);
+      return '<path d="M' + x + " 350V" + y + 'l43-16v370Z" fill="#1e203f" stroke="#614a78" stroke-width="2"/><path stroke="#ff9977" stroke-width="3" stroke-dasharray="5 11" d="M' + (x + 9) + " " + (y + 5) + 'v213m21-180v132"/>';
+    }).join("");
+    return artwork(
+      `<defs>${gradient("sunset", ["#544599", "#ff736e", "#ffd49b"])}</defs><rect width="800" height="450" fill="url(#sunset)"/><circle cx="445" cy="182" r="114" fill="#fff0bd"/>${towers}
+ <path d="M0 50l180 180h80l101 120H0ZM800 70L644 180v58L429 350h371" fill="#14142e"/>
+ <path d="M0 320h800v130H0Z" fill="#252c48"/><path d="M410 320L270 450M450 320l163 130M0 402l310-82M800 407l-251-87" stroke-width="4" stroke="#fb8c75"/>
+ <path d="M38 119l97 84v39l-97-54zM746 139l-77 71v28l77-52z" fill="#f77f77"/>`,
+      "游戏预告概念分镜"
+    );
+  }
+
+  // src/boards.ts
+  function drawBoard({ id, root, rows, values, selected, select, change, reference }) {
+    const row = rows[selected];
+    const card = (i, css = "card") => {
+      const b = button("", () => select(i));
+      b.className = css;
+      b.setAttribute("aria-pressed", String(i === selected));
+      return b;
+    };
+    function section(title, body) {
+      const d = el("div", "", "part");
+      d.append(el("small", title), el("strong", body || "待填写"));
+      return d;
+    }
+    switch (id) {
+      case "series": {
+        const map = el("div", "", "story-map");
+        rows.forEach(([conflict, turn, hook, link], i) => {
+          const b = card(i);
+          const top = el("span", "", "tag");
+          top.append(el("b", "EP. " + pad(i + 1)), el("span", link ? "回收第 " + link + " 集" : "新线索"));
+          const chain = el("div", "", "thread");
+          chain.append(section("冲突", conflict), section("转折", turn), section("悬念", hook));
+          b.append(top, chain);
+          map.append(b);
+        });
+        root.append(map);
+        break;
+      }
+      case "campaign": {
+        const options = [0, 1, 2].map((i) => distinct(rows.map((r) => r[i])));
+        const ad = el("div", "", "ad");
+        const content = el("div", "", "copy");
+        content.append(el("small", values[0] || "广告预览"), el("strong"), el("p"), el("span"));
+        ad.append(reference(selected) ?? pack(), content);
+        const controls = el("div", "", "remix");
+        const render = (j, v) => {
+          content.children[j + 1].textContent = v || "待填写";
+        };
+        options.forEach((set, i) => {
+          const group = el("div", "", "options");
+          group.append(el("small", ["开场", "证据", "行动"][i]));
+          set.forEach((v, k) => {
+            const b = button(pad(k + 1), () => {
+              group.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+              render(i, v);
+            });
+            b.title = v;
+            b.setAttribute("aria-pressed", String(v === row[i].trim()));
+            group.append(b);
+          });
+          render(i, row[i]);
+          controls.append(group);
+        });
+        root.append(ad, controls);
+        break;
+      }
+      case "cast": {
+        const sheet = el("div", "", "sheet"), notes = el("div", "", "bio");
+        notes.append(
+          el("small", "CHARACTER   /   " + pad(selected + 1)),
+          el("h3", row[0] || "未命名角色"),
+          section("外观", row[1]),
+          section("性格", row[2]),
+          section("随身道具", row[3])
+        );
+        sheet.append(reference(selected) ?? avatar(selected), notes);
+        root.append(sheet);
+        const people = el("div", "", "people");
+        rows.forEach((r, i) => {
+          const b = card(i);
+          b.append(reference(i) ?? avatar(i), el("b", r[0] || "角色 " + pad(i + 1)));
+          people.append(b);
+        });
+        root.append(people);
+        break;
+      }
+      case "comic": {
+        const pages = el("div", "", "people");
+        for (const page of new Set(rows.map((r) => r[0]))) {
+          const b = button("第 " + (page || "?") + " 页", () => select(rows.findIndex((r) => r[0] === page)));
+          b.setAttribute("aria-pressed", String(page === row[0]));
+          pages.append(b);
+        }
+        const paper = el("div", "", "paper");
+        rows.forEach(([page, shot, speech, width], i) => {
+          if (page !== row[0]) return;
+          const panel = card(i, width.includes("宽") ? "comic wide" : "comic");
+          panel.append(
+            reference(i) ?? (i % 3 === 1 ? avatar(i) : landscape(i, i % 3 === 2)),
+            el("span", shot || "空画格")
+          );
+          if (speech) panel.append(el("strong", speech));
+          paper.append(panel);
+        });
+        root.append(pages, paper);
+        break;
+      }
+      case "continuity": {
+        const prev = rows.slice(0, selected).map((r) => r[0].trim()).lastIndexOf(row[0].trim());
+        const next = rows.findIndex((r, i) => i > selected && r[0].trim() === row[0].trim());
+        const pair = prev >= 0 ? [prev, selected] : [selected, next];
+        const grid = el("div", "", "compare");
+        for (const i of pair) {
+          if (i < 0) {
+            grid.append(el("p", "暂无同场记录，新增同名场景可对照。"));
+            continue;
+          }
+          const b = card(i);
+          b.append(
+            reference(i) ?? room(rows[i][1].includes("夜"), rows[i][2].includes("左")),
+            el("b", "#" + pad(i + 1) + "　" + rows[i][0])
+          );
+          for (let j = 1; j < 4; j++) {
+            const line = section(["", "光线", "道具", "服化"][j], rows[i][j]);
+            if (pair[1] >= 0 && rows[pair[0]][j].trim() !== rows[pair[1]][j].trim())
+              line.classList.add("changed");
+            b.append(line);
+          }
+          grid.append(b);
+        }
+        root.append(grid, el("small", "橙色标记表示同一场景的记录存在差异。"));
+        break;
+      }
+      case "social": {
+        let position2 = function() {
+          Object.assign(crop.style, {
+            left: clamp(coord(2) - cw * 50, 100 * (1 - cw)) + "%",
+            top: clamp(coord(3) - ch * 50, 100 * (1 - ch)) + "%",
+            width: 100 * cw + "%",
+            height: 100 * ch + "%"
+          });
+        };
+        var position = position2;
+        const w = num(values[0], 1920), h = num(values[1], 1080);
+        const rw = num(row[1], 1), rh = num(row[2], 1);
+        const cw = Math.min(1, rw / rh * h / w), ch = Math.min(1, rh / rw * w / h);
+        const frame = el("button", "", "frame"), crop = el("div", "", "crop");
+        frame.setAttribute("aria-label", "调整取景焦点，也可使用方向键");
+        const clamp = (p, max = 100) => Math.max(0, Math.min(max, p));
+        const coord = (i) => clamp(Number.isFinite(+values[i]) ? +values[i] : 50);
+        frame.style.aspectRatio = String(w / h);
+        frame.style.maxWidth = String(390 * w / h) + "px";
+        position2();
+        const update = (e) => {
+          const box = frame.getBoundingClientRect();
+          values[2] = String(Math.round(clamp((e.clientX - box.left) / box.width * 100)));
+          values[3] = String(Math.round(clamp((e.clientY - box.top) / box.height * 100)));
+          position2();
+        };
+        frame.onpointerdown = (e) => {
+          frame.setPointerCapture(e.pointerId);
+          update(e);
+        };
+        frame.onpointermove = (e) => {
+          if (frame.hasPointerCapture(e.pointerId)) update(e);
+        };
+        frame.onpointerup = frame.onpointercancel = () => change();
+        frame.onkeydown = (e) => {
+          if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+          e.preventDefault();
+          const j = ["ArrowLeft", "ArrowRight"].includes(e.key) ? 2 : 3;
+          values[j] = String(clamp(coord(j) + (["ArrowLeft", "ArrowUp"].includes(e.key) ? -1 : 1)));
+          change();
+          root.querySelector(".frame")?.focus();
+        };
+        frame.append(reference(0) ?? landscape(0), crop);
+        const versions = el("div", "", "people");
+        rows.forEach(([name, x, y], i) => {
+          const b = card(i);
+          b.append(el("strong", name || "未命名"), el("small", x + " × " + y));
+          versions.append(b);
+        });
+        root.append(
+          frame,
+          el("small", "拖动取景框调整焦点   ·   " + Math.round(cw * w) + " × " + Math.round(ch * h) + " px"),
+          versions
+        );
+        break;
+      }
+      case "assets": {
+        const kanban = el("div", "", "kanban");
+        for (const state of ["待选", "入选", "补拍"]) {
+          const col = el("div", "", "column");
+          col.append(el("b", state + "  " + rows.filter((r) => r[2] === state).length));
+          rows.forEach((r, i) => {
+            if (r[2] !== state) return;
+            const b = card(i);
+            b.append(el("small", r[1] || "未知类型"), el("strong", r[0] || "未命名"), el("span", r[3]));
+            const s = el("select");
+            s.setAttribute("aria-label", "移动素材 " + pad(i + 1));
+            for (const key of ["待选", "入选", "补拍"]) s.append(new Option(key, key, false, state === key));
+            s.onchange = () => {
+              r[2] = s.value;
+              change(i);
+            };
+            const block = el("div", "", "asset");
+            block.append(b, s);
+            col.append(block);
+          });
+          kanban.append(col);
+        }
+        root.append(kanban);
+        break;
+      }
+      case "retake": {
+        const track = el("div", "", "ranges"), duration = num(values[1], 60);
+        const scale = el("div", "", "scale");
+        for (let i = 0; i <= 4; i++) scale.append(el("small", time(duration * i / 4)));
+        track.append(scale);
+        rows.forEach(([a, b, issue, action], i) => {
+          const lane = card(i, "lane");
+          const strip = el("div", "", "strip"), block = el("div");
+          if (a.trim() && +a >= 0 && +b > +a && +b <= duration) {
+            block.style.marginLeft = 100 * (+a / duration) + "%";
+            block.style.width = 100 * ((+b - +a) / duration) + "%";
+            strip.append(block);
+          } else strip.textContent = "请检查入点和出点";
+          lane.append(
+            el("strong", pad(i + 1) + "    " + issue),
+            el("small", a + " – " + b + " s"),
+            strip,
+            el("span", action)
+          );
+          track.append(lane);
+        });
+        root.append(track);
+        break;
+      }
+    }
+  }
+
+  // src/preview.ts
+  function previews(id, root, rows, values, spans, selected, select, change, reference) {
+    root.replaceChildren();
+    if (id === "blocking" || id === "title-motion") return;
+    if (!spans.length && id !== "subtitle") {
+      drawBoard({ id, root, rows, values, selected, select, change, reference });
+      return;
+    }
+    const timed2 = id === "subtitle" ? rows.map((r) => ({
+      start: Math.max(0, (+r[0] || 0) + (+values[0] || 0)),
+      end: Math.max(0, (+r[1] || 0) + (+values[0] || 0))
+    })) : null;
+    let elapsed = 0;
+    const clips = rows.map((r, i) => {
+      const start = timed2?.[i].start ?? elapsed, end = timed2?.[i].end ?? start + spans[i].weight;
+      elapsed = Math.max(elapsed, end);
+      return { start, end };
+    });
+    const total = Number.isFinite(elapsed) ? elapsed : 0;
+    const stage = el("div", "", "stage");
+    const timebar = el("div", "", "timebar"), transport = el("div", "", "transport");
+    const cursor = el("output"), scrub = el("input"), play = el("button"), readout = el("span", clock(total, true).slice(3, -1).replace(",", "."), "readout");
+    scrub.type = "range";
+    scrub.setAttribute("aria-label", "预演进度");
+    scrub.min = "0";
+    scrub.max = String(total);
+    scrub.step = ".01";
+    scrub.value = String(clips[selected].start);
+    const comp = el("div", "", "composition");
+    const plate = el("div", "", "plate");
+    const counter = el("span", "", "counter");
+    stage.append(comp, plate, counter);
+    transport.append(play, cursor, scrub, readout);
+    const track = el("div", "", "track"), needle = el("div", "", "needle");
+    const tape = el("div", "", "tape");
+    tape.append(track, needle);
+    timebar.append(
+      el("small", id === "mv" ? "节拍序列" : id === "subtitle" ? "字幕轨道" : "时间轴"),
+      el("small", time(total))
+    );
+    const pieces = clips.map(({ start, end }, i) => {
+      const cell = button("", () => select(i));
+      cell.title = caption(id, rows[i]) + " · " + time(start) + " – " + time(end);
+      cell.setAttribute("aria-label", "定位 " + pad(i + 1) + " " + cell.title);
+      cell.append(el("b", pad(i + 1)), el("span", caption(id, rows[i])));
+      cell.style.left = 100 * start / (total || 1) + "%";
+      cell.style.width = 100 * Math.max(0, end - start) / (total || 1) + "%";
+      track.append(cell);
+      return cell;
+    });
+    let active = -1, playing = false, startTime = 0, frame = 0;
+    const toggle = (on) => {
+      cancelAnimationFrame(frame);
+      playing = on;
+      play.replaceChildren(
+        icon(playing ? svgButtons.pause : svgButtons.play),
+        playing ? "暂停预演" : "播放预演"
+      );
+    };
+    function draw(preferred) {
+      const t = +scrub.value;
+      const found = clips.findIndex((c) => t >= c.start && t < c.end);
+      const i = preferred ?? (found < 0 ? t >= total ? clips.length - 1 : -1 : found);
+      const pos = t / (total || 1) * 100;
+      cursor.textContent = clock(t, true).slice(3, -1).replace(",", ".");
+      scrub.style.setProperty("--progress", pos + "%");
+      needle.style.left = pos + "%";
+      if (i !== active || !comp.childNodes.length) {
+        active = i;
+        pieces.forEach((p, k) => p.setAttribute("aria-pressed", String(i === k)));
+        comp.replaceChildren();
+        plate.replaceChildren();
+        counter.textContent = i < 0 ? "字幕间隔" : pad(i + 1) + "  /  " + pad(rows.length);
+        if (i < 0) {
+          comp.append(landscape(0, true));
+          return;
+        }
+        const r = rows[i];
+        const line = (title, sub) => plate.append(el("strong", title || "待填写"), el("span", sub));
+        switch (id) {
+          case "code-film": {
+            comp.append(reference(i) ?? motionArt(i));
+            line(r[0], r[1]);
+            const border = el("div", "", "safe");
+            const [w, h] = values[1].split(":").map(Number);
+            if (w && h) border.style.aspectRatio = String(w / h);
+            comp.append(border);
+            break;
+          }
+          case "product":
+            comp.append(reference(i) ?? bottle(i));
+            line(r[0], r[1]);
+            comp.append(el("div", r[2], "light"));
+            break;
+          case "storyboard":
+            comp.append(reference(i) ?? landscape(i));
+            comp.append(el("div", [r[1], r[2]].filter(Boolean).join("  /  "), "light"));
+            line(
+              r[0],
+              Math.round(clips[i].start * num(values[1], 24)) + " – " + (Math.round(clips[i].end * num(values[1], 24)) - 1) + " 帧"
+            );
+            break;
+          case "ugc":
+            comp.append(
+              el("p", rows[i - 1]?.[0] || "准备开始"),
+              el("strong", r[0] || "输入台词"),
+              el("p", rows[i + 1]?.[0] || "口播结束")
+            );
+            plate.append(el("span", r[1] + "  ·  停顿 " + num(r[2]) + " 秒"));
+            break;
+          case "mv": {
+            comp.append(
+              el("small", "♩ " + values[1] + " BPM"),
+              el("strong", r[0]),
+              el("p", r[1] + "  ·  " + r[2])
+            );
+            const dots = el("div", "", "beats");
+            for (let n = 0; n < Math.min(32, Math.ceil(num(values[2], 4))); n++) dots.append(el("i"));
+            comp.append(dots);
+            break;
+          }
+          case "subtitle":
+            comp.append(reference(i) ?? landscape(i, true));
+            line(r[2], r[3]);
+            break;
+          case "lesson": {
+            const show = () => {
+              answer.hidden = !answer.hidden;
+              check.textContent = answer.hidden ? "查看验收问题" : "收起问题";
+            };
+            const check = button("查看验收问题", show);
+            const answer = el("p", r[2] || "尚未填写验收问题");
+            answer.hidden = true;
+            comp.append(el("small", "STEP  " + pad(i + 1)), el("strong", r[0]), el("p", r[1]), check, answer);
+            break;
+          }
+          case "trailer":
+            comp.append(reference(i) ?? skyline());
+            line(r[0], r[3]);
+            comp.append(el("div", r[1] + "s  →  " + r[2] + "s", "light"));
+            break;
+        }
+      }
+      if (id === "mv") {
+        const beats = comp.querySelectorAll("i");
+        const beat = Math.floor(t * num(values[1], 120) / 60) % beats.length;
+        beats.forEach((b, n) => b.classList.toggle("hit", n === beat));
+      }
+      if (i >= 0) {
+        const progress = Math.max(0, Math.min(1, (t - clips[i].start) / (clips[i].end - clips[i].start || 1)));
+        stage.style.setProperty("--phase", String(progress));
+      }
+    }
+    function tick() {
+      if (!playing || !stage.isConnected) return;
+      const t = (performance.now() - startTime) / 1e3;
+      scrub.value = String(Math.min(total, t));
+      draw();
+      if (t >= total) toggle(false);
+      else frame = requestAnimationFrame(tick);
+    }
+    play.onclick = () => {
+      toggle(!playing);
+      if (!playing) return;
+      if (+scrub.value >= total) scrub.value = "0";
+      startTime = performance.now() - +scrub.value * 1e3;
+      tick();
+    };
+    play.disabled = scrub.disabled = total <= 0;
+    scrub.oninput = () => {
+      toggle(false);
+      draw();
+    };
+    toggle(false);
+    root.append(stage, transport, timebar, tape);
+    draw(selected);
+  }
+
+  // src/desk.ts
+  function confirmation(text, done) {
+    const dialog = el("dialog"), nav = el("nav");
+    dialog.append(el("p", text), nav);
+    nav.append(
+      button("取消", () => dialog.close()),
+      button("继续", () => {
+        dialog.close();
+        done();
+      })
+    );
+    dialog.onclose = () => dialog.remove();
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  function mount(info, desk) {
+    const omni = window.omni;
+    let rows = [], values = [], nodes = [], busy = false;
+    const app = document.querySelector("main");
+    let selected = 0;
+    const ui = studio(info.id);
+    app.dataset.mode = ui.mode;
+    app.dataset.view = info.id;
+    app.style.setProperty("--accent", ui.accent);
+    app.innerHTML = `<header><div class="logo"></div><div class="identity"><h1></h1><div class="kicker"></div></div>
+  <small id="project"></small>
+  <nav><button id="sample">载入示例</button><button id="blank">清空</button><button id="save">保存草稿</button><button class="primary" id="send">写入画布</button></nav></header>
+  <div class="layout">
+  <section class="library panel">
+    <div class="bar"><h2 id="directory"></h2><span class="number"></span><button id="add"></button></div>
+    <div id="list"></div>
+    <details id="materials"><summary>从画布选取素材</summary>
+    <div class="guide"><input type="search" aria-label="查找节点" placeholder="搜索文字或名称"><select id="filter" aria-label="节点类型"><option value="">全部类型</option></select><button id="reload">刷新节点</button></div>
+    <small id="count"></small><div id="nodes"></div></details>
+  </section>
+  <section class="monitor panel">
+    <div class="bar"><h2 id="stage-name"></h2><small id="state"></small><button id="focus" aria-label="专注预览" aria-pressed="false" title="专注预览"></button></div>
+    <div class="preview"></div>
+    <div class="metrics"><div class="stats"></div><div class="tabs"></div></div>
+    <details class="result"><summary>输出内容</summary><pre tabindex="0"></pre></details>
+  </section>
+  <aside class="panel inspector">
+    <div class="bar"><h2>参数调整</h2><span class="position"></span></div>
+    <div id="rows"></div><div class="references"></div><div class="setting">项目设置</div><div class="fields"></div>
+  </aside></div>
+  <footer><span id="hint"></span><span role="status" id="status"></span></footer>`;
+    const get = (q) => app.querySelector(q);
+    let messageTimer;
+    const status = (s) => {
+      clearTimeout(messageTimer);
+      if (s)
+        messageTimer = window.setTimeout(() => {
+          get("#status").textContent = "";
+        }, 5100);
+      get("#status").textContent = s;
+    };
+    get("h1").textContent = info.name;
+    get(".kicker").textContent = info.category + "  /  OmniBoard";
+    get(".logo").append(icon(ui.path));
+    get("#directory").textContent = ui.list;
+    get("#stage-name").textContent = ui.stage;
+    get(".setting").prepend(icon(svgButtons.settings));
+    get("#add").textContent = "添加" + ui.unit;
+    get("#add").prepend(icon(svgButtons.add));
+    get("#focus").append(icon(svgButtons.expand));
+    function focusMode(active) {
+      app.classList.toggle("focus", active);
+      get("#focus").setAttribute("aria-pressed", String(active));
+      get("#focus").title = active ? "退出专注预览" : "专注预览";
+    }
+    get("#focus").onclick = () => focusMode(!app.classList.contains("focus"));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !document.querySelector("dialog[open]")) focusMode(false);
+    });
+    const syncReferences = references(info.id, get(".references"), status, () => update(false));
+    get("#sample").prepend(icon(svgButtons.sample));
+    get("#save").prepend(icon(svgButtons.save));
+    get("#blank").onclick = () => confirmation("清空当前内容，从空白开始？已保存的本机草稿不会改变。", () => {
+      reset(false);
+      update();
+    });
+    get("#hint").textContent = omni ? "草稿需手动保存，仅保存在本机当前项目。" : "独立预览 · 请在桌面画布中导入此视图以保存草稿和使用节点。";
+    const send = get("#send"), save = get("#save");
+    const canFilm = desk.film && !!omni?.canvas.addCodeFilm;
+    if (desk.film) {
+      send.textContent = canFilm ? "创建代码视频 ↗" : "写入成片脚本 ↗";
+      get("#hint").textContent = canFilm ? "仅创建代码视频草稿。到画布节点确认生成和渲染。" : "此宿主支持脚本文本交接。可将脚本连接到画布的代码视频节点，再生成成片。";
+    }
+    send.prepend(icon(svgButtons.send));
+    if (!omni) {
+      save.hidden = send.hidden = true;
+      get("#hint").textContent = info.description + "  ·  导入桌面画布后可保存草稿并写入节点。";
+    }
+    function lock(state) {
+      busy = state;
+      send.disabled = save.disabled = state || !omni;
+    }
+    function output() {
+      return desk.calculate(rows, values);
+    }
+    function select(index) {
+      if (index < 0 || index >= rows.length) return;
+      selected = index;
+      render(false);
+      get("#list").querySelector("[aria-current=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    function update(dirty = true) {
+      if (dirty) {
+        get("#state").textContent = "未保存";
+        status("");
+      }
+      const { stats, segments = [], output: text, invalid } = output();
+      get(".stats").replaceChildren(
+        ...stats.map((x) => {
+          const box = el("div");
+          box.append(el("small", x.label), el("b", x.value));
+          return box;
+        })
+      );
+      get(".result").classList.toggle("invalid", Boolean(invalid));
+      get(".result summary").textContent = invalid ? "检查输出问题" : "输出内容";
+      if (info.id === "code-film") get("pre").setAttribute("aria-label", "成片脚本");
+      get("pre").textContent = text;
+      get(".number").textContent = String(rows.length);
+      get(".position").textContent = rows.length ? ui.unit + "  " + pad(selected + 1) : "暂无内容";
+      const list = get("#list");
+      list.replaceChildren(
+        ...rows.map((row, i) => {
+          const title = caption(info.id, row);
+          const item = button("", () => select(i));
+          item.setAttribute("aria-current", String(i === selected));
+          item.title = title;
+          const label = el("span", "", "item-label");
+          const details = info.id === "subtitle" || info.id === "retake" ? row[0] + " – " + row[1] + " s" : info.id === "comic" ? "第 " + row[0] + " 页" : row[1];
+          label.append(el("b", title), el("small", details || ui.unit + " " + pad(i + 1)));
+          item.append(el("span", pad(i + 1), "index"), label);
+          if (segments[i]) item.append(el("small", Number(segments[i].weight.toFixed(2)) + "s", "length"));
+          return item;
+        })
+      );
+      const reference = syncReferences(rows, selected);
+      const root = get(".preview");
+      if (!rows.length) {
+        root.replaceChildren(button("添加第一个" + ui.unit, () => get("#add").click(), svgButtons.add));
+        return;
+      }
+      const change = (i = selected) => {
+        selected = i;
+        render();
+      };
+      previews(info.id, root, rows, values, segments, selected, select, change, reference);
+      desk.illustrate?.(root, rows, values, change, selected);
+    }
+    function field(text, data, index, area) {
+      const label = el("label", text);
+      const choices = desk.choices?.[text];
+      if (choices) {
+        const select2 = el("select");
+        for (const name of choices) select2.append(new Option(name, name));
+        select2.value = choices.includes(data[index]) ? data[index] : choices[0];
+        data[index] = select2.value;
+        select2.onchange = () => {
+          data[index] = select2.value;
+          update();
+        };
+        label.append(select2);
+        return label;
+      }
+      const el2 = area ? el("textarea") : el("input");
+      el2.value = data[index] || "";
+      if (el2 instanceof HTMLInputElement && ["标题颜色", "背景色"].includes(text)) el2.type = "color";
+      el2.placeholder = "填写" + text.split("（")[0];
+      if (/秒|小节|宽度|高度|纵深|帧率|BPM|%|页码|语速/.test(text)) el2.inputMode = "decimal";
+      el2.maxLength = area ? 3500 : 350;
+      el2.oninput = () => {
+        data[index] = el2.value;
+        update();
+      };
+      label.append(el2);
+      return label;
+    }
+    function render(dirty = true) {
+      selected = Math.max(0, Math.min(rows.length - 1, selected));
+      get(".fields").replaceChildren(...desk.inputs.map((label, i2) => field(label, values, i2, false)));
+      const i = selected, row = rows[i], area = get("#rows");
+      area.replaceChildren();
+      if (row) {
+        const card = el("div", "", "record"), nav = el("div", "", "row-tools"), cells = el("div", "", "cells");
+        const move = (to) => {
+          rows.splice(to, 0, ...rows.splice(i, 1));
+          selected = to;
+          render();
+        };
+        const up = button("上移", () => move(i - 1), svgButtons.up), down = button("下移", () => move(i + 1), svgButtons.down);
+        up.disabled = i === 0;
+        down.disabled = i === rows.length - 1;
+        nav.append(
+          up,
+          down,
+          button("复制", () => insert([...row], i + 1), svgButtons.copy),
+          button(
+            "删除",
+            () => {
+              const remove = () => {
+                rows.splice(i, 1);
+                render();
+              };
+              if (row.some(Boolean)) confirmation("删除" + ui.unit + " " + pad(i + 1) + "？", remove);
+              else remove();
+            },
+            svgButtons.remove
+          )
+        );
+        desk.columns.forEach((label, j) => {
+          const compact = /秒|宽度|高度|小节|页码|%|集悬念|景别|运镜|场景名|类型|名称|角色名|移动|版式|段落/.test(label);
+          const input = field(label, row, j, !compact);
+          if (compact) input.classList.add("compact");
+          cells.append(input);
+        });
+        card.append(cells, nav);
+        area.append(card);
+      }
+      update(dirty);
+    }
+    function insert(row, i = rows.length) {
+      if (rows.length >= 120) {
+        status("单次最多编辑 120 行，请分批处理。");
+        return;
+      }
+      selected = i;
+      rows.splice(i, 0, row);
+      render();
+    }
+    function reset(sample) {
+      selected = 0;
+      rows = sample ? structuredClone(desk.samples) : [desk.columns.map(() => "")];
+      values = desk.inputs.map((_, i) => desk.defaults?.[i] ?? "");
+      render(sample);
+    }
+    get("#sample").onclick = () => confirmation("用示例替换当前编辑内容？保存前不会改动本机草稿。", () => reset(true));
+    get("#add").onclick = () => {
+      insert(desk.columns.map(() => ""));
+      get("#rows").querySelector("textarea,input")?.focus();
+      get("#list").lastElementChild?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    };
+    const films = el("section", "", "films");
+    if (desk.film && omni) {
+      get("#materials").before(films);
+      get("#materials summary").textContent = "从画布读取文稿与参考素材";
+    }
+    function showFilms() {
+      if (!desk.film || !omni) return;
+      const clips = nodes.filter((n) => n.kind === "codeVideo");
+      if (!clips.length) {
+        films.replaceChildren();
+        return;
+      }
+      const bar = el("div", "", "bar");
+      bar.append(
+        el("small", "画布中的代码视频 · " + clips.length),
+        button("刷新作品", () => void sync())
+      );
+      const strip = el("div", "", "tabs");
+      for (const clip of clips) {
+        const focus = button((clip.label || "未命名影片") + " ↗", () => {
+          void omni.canvas.focus(clip.id).catch(() => status("节点已变更，请刷新"));
+        });
+        focus.title = "在画布中打开，继续生成、预览或渲染";
+        strip.append(focus);
+      }
+      films.replaceChildren(bar, strip);
+    }
+    const search = get("input[type=search]"), filter = get("#filter");
+    function showNodes() {
+      const found = nodes.filter(
+        (node) => (!filter.value || node.kind === filter.value) && (node.label + " " + node.text).toLowerCase().includes(search.value.trim().toLowerCase())
+      );
+      get("#count").textContent = "匹配 " + found.length + " 项 · 点击名称加入，↗ 定位原节点";
+      const list = get("#nodes");
+      list.replaceChildren();
+      function page(from) {
+        const batch = found.slice(from, from + 50);
+        for (const node of batch) {
+          const nav = el("div", "", "guide");
+          const add = button("[" + node.kind + "] " + (node.label || node.text || node.id).slice(0, 70), () => {
+            const content = (node.text || node.label || node.kind).trim();
+            const source = content.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+            const incoming = info.id === "assets" ? [[node.label || node.kind, node.kind, "待选", ""]] : desk.start ? desk.start(source) : [[content, ...desk.columns.slice(1).map(() => "")]];
+            const keep = rows.filter((r) => r.some(Boolean));
+            if (keep.length + incoming.length > 120 || incoming.some((r) => r.some((s) => s.length > 3500))) {
+              status("节点内容过长，请先在画布分段。");
+              return;
+            }
+            selected = keep.length;
+            rows = [...keep, ...incoming];
+            render();
+            status("已加入 " + incoming.length + " 行");
+          });
+          add.style.flex = "1";
+          const locate = button(
+            "↗",
+            () => void omni?.canvas.focus(node.id).catch(() => status("节点已变更，请刷新"))
+          );
+          locate.style.width = "40px";
+          locate.setAttribute("aria-label", "定位 " + node.label);
+          nav.append(add, locate);
+          list.append(nav);
+        }
+        if (from + 50 < found.length) {
+          const next = button("加载更多", () => {
+            next.remove();
+            page(from + 50);
+          });
+          list.append(next);
+        }
+      }
+      page(0);
+    }
+    async function sync() {
+      if (!omni) return;
+      get("#count").textContent = "读取中…";
+      try {
+        const next = [];
+        while (true) {
+          const data = await omni.canvas.list({ offset: next.length, limit: 100 });
+          next.push(...data.nodes);
+          if (!data.nodes.length || next.length >= data.total) break;
+        }
+        nodes = next;
+        showFilms();
+        filter.replaceChildren(
+          new Option("全部类型", ""),
+          ...Array.from(new Set(nodes.map((n) => n.kind)), (kind) => new Option(kind, kind))
+        );
+        showNodes();
+      } catch {
+        get("#count").textContent = "读取失败，请刷新节点。";
+      }
+    }
+    search.oninput = filter.onchange = showNodes;
+    get("#reload").onclick = sync;
+    get("#materials").ontoggle = () => {
+      if (get("#materials").open && !nodes.length) void sync();
+    };
+    async function write(asFilm) {
+      if (!omni || busy) return;
+      const resultText = output();
+      if (resultText.invalid) {
+        status("请先修正预览中的问题。");
+        return;
+      }
+      const text = resultText.output.trim();
+      if (!rows.some((row) => row.some((v) => v.trim())) || !text) {
+        status("请先填写内容");
+        return;
+      }
+      if (text.length > (asFilm ? 8e3 : 2e4)) {
+        status("输出太长，请分段写入");
+        return;
+      }
+      lock(true);
+      try {
+        const title = (["subtitle", "social"].includes(info.id) ? info.name : values[0] || info.name).slice(
+          0,
+          80
+        );
+        const result = asFilm ? await omni.canvas.addCodeFilm({
+          title,
+          brief: text,
+          aspect: values[1],
+          seconds: Math.ceil(desk.calculate(rows, values).segments.reduce((n, x) => n + x.weight, 0))
+        }) : await omni.canvas.addText({ title, text });
+        status(asFilm ? "已创建代码视频草稿" : "已添加文本节点");
+        const jump = button(
+          "定位新节点 ↗",
+          () => void omni.canvas.focus(result.id).catch(() => status("请刷新后定位节点"))
+        );
+        get(".tabs").querySelector(".jump")?.remove();
+        jump.className = "jump";
+        get(".tabs").append(jump);
+      } catch {
+        status("写入取消或未完成，编辑内容已保留。");
+      } finally {
+        lock(false);
+      }
+    }
+    send.onclick = () => {
+      if (canFilm) {
+        const duration = output().segments.reduce((n, x) => n + x.weight, 0);
+        if (!["16:9", "9:16", "1:1", "4:5"].includes(values[1]) || duration < 5 || duration > 600) {
+          status("请选择 16:9、9:16、1:1 或 4:5，片长须为 5–600 秒。");
+          return;
+        }
+      }
+      void write(Boolean(canFilm));
+    };
+    if (canFilm) get(".tabs").append(button("另存为文本节点", () => void write(false)));
+    if (!omni && desk.file)
+      get(".tabs").append(
+        button("下载 " + desk.file, () => {
+          if (output().invalid) {
+            status("请先修正预览中的问题。");
+            return;
+          }
+          const a = el("a");
+          a.href = URL.createObjectURL(new Blob([output().output], { type: "text/plain;charset=utf-8" }));
+          a.download = desk.file;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 3e4);
+        })
+      );
+    const serialize = () => JSON.stringify({ rows, values });
+    save.onclick = async () => {
+      if (!omni || busy) return;
+      const draft = serialize();
+      if (draft.length > 1e5) {
+        status("草稿超过本机容量，请拆分。");
+        return;
+      }
+      lock(true);
+      try {
+        await omni.state.set(draft);
+        if (draft === serialize()) get("#state").textContent = "已保存";
+      } catch {
+        status("保存未完成，请重试。");
+      } finally {
+        lock(false);
+      }
+    };
+    async function init() {
+      reset(true);
+      get("#state").textContent = "示例数据";
+      if (!omni) {
+        lock(false);
+        get("#materials").hidden = true;
+        get("#state").textContent = "示例数据";
+        return;
+      }
+      app.inert = true;
+      lock(true);
+      try {
+        get("#project").textContent = (await omni.project.get()).name;
+        const data = await omni.state.get();
+        if (data) {
+          const d = JSON.parse(data);
+          const strings = (r, n) => Array.isArray(r) && r.length === n && r.every((s) => typeof s === "string");
+          if (!strings(d.values, desk.inputs.length) || !Array.isArray(d.rows) || d.rows.length > 120 || !d.rows.every((r) => strings(r, desk.columns.length)))
+            throw Error();
+          rows = d.rows;
+          values = d.values;
+          render(false);
+          get("#state").textContent = "已恢复";
+        }
+      } catch {
+        status("无法恢复草稿，请检查连接。保存会覆盖原稿。");
+      } finally {
+        app.inert = false;
+        lock(false);
+      }
+      if (desk.film) void sync();
+    }
+    void init();
+  }
+
+  // views/product.ts
+  var product_default = {
+    inputs: ["商品名", "目标人群", "外观必须保持"],
+    defaults: ["", "", ""],
+    columns: ["卖点 / 特征", "商品动作", "机位与光线", "秒数"],
+    samples: [
+      ["哑光壶身", "慢转半圈", "侧逆光，微距", "3"],
+      ["单手开盖", "拇指打开杯盖", "俯拍，柔光", "4"],
+      ["便于随身携带", "放入通勤包", "中景跟拍", "4"]
+    ],
+    calculate(rows, [name, audience, lock]) {
+      const seq = timed(
+        rows,
+        (r) => num(r[3], 3),
+        ([feature, action, camera], i) => "镜头 " + (i + 1) + " · " + feature + "｜演示 " + action + "｜摄影 " + camera
+      );
+      return {
+        ...seq,
+        stats: [
+          stat("卖点", distinct(rows.map((r) => r[0])).length),
+          stat("时长", time(seq.total)),
+          stat("缺动作或机位", rows.filter((r) => !r[1] || !r[2]).length)
+        ],
+        output: [name || "商品展示", "受众 " + audience, "连续性 " + lock, seq.output].join("\n")
+      };
+    }
+  };
+
+  // <stdin>
+  mount({ "id": "product", "name": "商品摄影棚", "category": "电商广告", "description": "把卖点拆成可拍的商品动作、机位和细节特写，排出展示顺序。", "tags": ["电商", "产品展示", "运镜"] }, product_default);
+})();
+</script></body></html>
