@@ -1,0 +1,886 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MV 节拍板</title><style>* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: dark;
+  --ink: #f6f6f3;
+  --paper: #151619;
+  --panel: #202126;
+  --edge: #36383f;
+  --muted: #b6b8c4;
+  --accent: #ccfa78;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    14px/1.55 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+}
+body,
+h1,
+p,
+h2 {
+  margin: 0;
+}
+main {
+  width: min(1600px, 100%);
+  margin: auto;
+  padding: clamp(16px, 3vw, 52px);
+}
+header,
+nav,
+.row-tools,
+.bar,
+.stats,
+.timeline,
+.guide,
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header,
+.bar {
+  justify-content: space-between;
+}
+header {
+  margin-bottom: 24px;
+}
+h1 {
+  font-size: clamp(24px, 3vw, 38px);
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+small,
+p,
+label,
+.num {
+  color: var(--muted);
+  font-size: 13px;
+}
+small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.kicker,
+.num {
+  font:
+    600 12px/1.5 Consolas,
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: #17181c;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  padding: 9px 11px;
+  max-width: 100%;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+button:hover {
+  background: #35373e;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+button.primary {
+  color: #18220a;
+  border-color: var(--accent);
+  background: var(--accent);
+  font-weight: 650;
+}
+button.primary:hover {
+  filter: brightness(1.1);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(310px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  padding: 18px;
+  min-width: 0;
+}
+.fields,
+.cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 10px;
+}
+.fields {
+  margin: 16px 0;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  color: var(--ink);
+}
+label > * {
+  margin-top: 5px;
+}
+textarea {
+  resize: vertical;
+  display: block;
+  min-height: 86px;
+}
+.record {
+  padding: 14px 0;
+  border-top: 1px solid var(--edge);
+}
+.row-tools {
+  margin-bottom: 6px;
+  gap: 6px;
+}
+.row-tools button {
+  font-size: 12px;
+  padding: 3px 9px;
+}
+.num {
+  margin-right: auto;
+}
+#add {
+  width: 100%;
+  border-style: dashed;
+}
+.stats {
+  align-items: stretch;
+  margin: 12px 0;
+}
+.stats > div {
+  flex: 1 0 75px;
+  background: #18191e;
+  padding: 10px;
+  border-radius: 10px;
+}
+.stats b {
+  display: block;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+aside {
+  position: sticky;
+  top: 12px;
+}
+.timeline {
+  flex-wrap: nowrap;
+  gap: 3px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.timeline span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  font: 12px/25px monospace;
+  color: #151619;
+  border-radius: 4px;
+  text-align: center;
+  background: var(--accent);
+}
+.timeline span:nth-child(even) {
+  background: #a9a7ff;
+}
+pre {
+  font: 14px/1.75 inherit;
+  font-family: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 40vh;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  background: #17181c;
+  border-radius: 8px;
+  user-select: text;
+}
+#status {
+  min-height: 23px;
+  margin: 9px 0;
+  color: var(--accent);
+}
+#nodes {
+  margin: 10px 0;
+  max-height: 250px;
+  overflow: auto;
+}
+#nodes button {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  margin-bottom: 6px;
+}
+summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+details {
+  margin: 16px 0;
+}
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  overflow: hidden;
+  align-items: center;
+}
+.frame {
+  position: relative;
+  background: #353f52;
+  outline: 1px solid #666b7b;
+  margin: 6px auto;
+  width: 94%;
+  max-height: 230px;
+  overflow: hidden;
+}
+.crop {
+  position: absolute;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 500px #080916a6;
+}
+.comic {
+  border: 1px solid #a6a8bc;
+  flex: 1 0 30%;
+  padding: 9px;
+  overflow-wrap: anywhere;
+  background: #f5f3e9;
+  color: #202025;
+  min-height: 75px;
+}
+.comic.wide {
+  flex-basis: 100%;
+}
+.stage {
+  width: 100%;
+  padding: 20px;
+  background: #111215;
+  min-height: 125px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  border-radius: 9px;
+}
+.stage small {
+  color: var(--accent);
+}
+.tabs {
+  margin-top: 12px;
+}
+.tabs button {
+  flex: auto;
+}
+dialog {
+  width: min(410px, 92vw);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--panel);
+}
+dialog::backdrop {
+  background: #0009;
+}
+dialog nav {
+  margin-top: 16px;
+}
+.guide input {
+  flex: 2 1 120px;
+}
+.guide select {
+  flex: 1 1 90px;
+}
+@media (max-width: 890px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    position: static;
+  }
+  .panel {
+    padding: 13px;
+  }
+  .fields,
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stage {
+    font-size: 18px;
+  }
+}
+@media (max-width: 500px) {
+  .cells {
+    grid-template-columns: 1fr;
+  }
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bar h2 {
+    font-size: 16px;
+  }
+  main {
+    padding: 10px;
+  }
+  nav {
+    gap: 6px;
+  }
+  button {
+    font-size: 13px;
+  }
+}
+</style></head><body><main id="app"></main><script>(() => {
+  // src/tools.ts
+  function stat(label, value, progress) {
+    return { label, value: String(value), progress };
+  }
+  var num = (s, fallback = 0) => Number.isFinite(Number(s)) && +s > 0 ? Math.min(+s, 1e6) : fallback;
+  var round = (n) => Number(n.toFixed(2));
+  var time = (n) => round(n) + "s";
+  var lines = (rows, fn) => rows.map(fn).join("\n");
+  function timed(rows, duration, describe) {
+    let total = 0;
+    const segments = rows.map((r, i) => ({ label: String(i + 1).padStart(2, "0"), weight: duration(r, i) }));
+    const output = lines(rows, (r, i) => {
+      const start = total;
+      total += segments[i].weight;
+      return time(start) + " → " + time(total) + "　" + describe(r, i);
+    });
+    return { total, segments, output };
+  }
+
+  // src/preview.ts
+  function previews(id, root, rows, values, spans) {
+    root.replaceChildren();
+    if (id === "social") {
+      const w = num(values[0], 1920), h = num(values[1], 1080);
+      for (const [name, rw, rh] of rows) {
+        const area = document.createElement("div");
+        area.style.flex = "1 1 125px";
+        const frame = document.createElement("div");
+        frame.className = "frame";
+        frame.style.aspectRatio = String(w / h);
+        const crop = document.createElement("div");
+        crop.className = "crop";
+        const ratio = num(rw, 1) / num(rh, 1) / (w / h);
+        const cw = Math.min(1, ratio), ch = Math.min(1, 1 / ratio);
+        const point = (s) => Math.min(100, Math.max(0, Number.isFinite(+s) ? +s : 50));
+        const start2 = (size, p) => Math.min(100 * (1 - size), Math.max(0, point(p) - size * 50));
+        Object.assign(crop.style, {
+          width: cw * 100 + "%",
+          height: ch * 100 + "%",
+          left: start2(cw, values[2]) + "%",
+          top: start2(ch, values[3]) + "%"
+        });
+        frame.append(crop);
+        area.append(name, frame);
+        root.append(area);
+      }
+    }
+    if (id === "comic") {
+      let last = "";
+      for (const [page, shot, speech, style] of rows) {
+        if (page !== last) {
+          const title = document.createElement("small");
+          title.style.width = "100%";
+          title.textContent = "第 " + page + " 页";
+          root.append(title);
+          last = page;
+        }
+        const item = document.createElement("div");
+        item.className = "comic" + (style.includes("宽") ? " wide" : "");
+        item.textContent = shot + (speech ? " 「" + speech + "」" : "");
+        root.append(item);
+      }
+    }
+    if (!["code-film", "ugc", "mv", "storyboard", "lesson"].includes(id) || !spans.length) return;
+    const stage = document.createElement("div");
+    stage.className = "stage";
+    const play = document.createElement("button");
+    const progress = document.createElement("input");
+    const total = spans.reduce((s, x) => s + x.weight, 0);
+    progress.type = "range";
+    progress.min = "0";
+    progress.max = String(total);
+    progress.step = "0.05";
+    progress.value = "0";
+    progress.setAttribute("aria-label", "预演进度");
+    let start = 0, playing = false;
+    function draw() {
+      let cursor = 0;
+      const t = +progress.value;
+      let i = spans.findIndex((s) => (cursor += s.weight) > t);
+      if (i < 0) i = spans.length - 1;
+      const label = document.createElement("small");
+      label.textContent = "镜头 " + (i + 1) + "　" + t.toFixed(1) + "s / " + total.toFixed(1) + "s";
+      const row = rows[i];
+      stage.replaceChildren(label, id === "ugc" ? row[0] : row.slice(0, -1).filter(Boolean).join(" · "));
+      play.textContent = playing ? "暂停预演" : "播放预演";
+    }
+    function tick() {
+      if (!playing || !stage.isConnected) return;
+      const at = (performance.now() - start) / 1e3;
+      progress.value = String(Math.min(at, total));
+      if (at >= total) playing = false;
+      draw();
+      if (playing) requestAnimationFrame(tick);
+    }
+    play.onclick = () => {
+      playing = !playing;
+      if (+progress.value >= total) progress.value = "0";
+      start = performance.now() - +progress.value * 1e3;
+      if (playing) tick();
+      else draw();
+    };
+    progress.oninput = () => {
+      playing = false;
+      draw();
+    };
+    root.append(stage, progress, play);
+    draw();
+  }
+
+  // src/desk.ts
+  function element(tag, text = "", css = "") {
+    const item = document.createElement(tag);
+    item.className = css;
+    item.textContent = text;
+    return item;
+  }
+  function button(label, click) {
+    const b = element("button", label);
+    b.onclick = click;
+    return b;
+  }
+  function confirmation(text, done) {
+    const dialog = element("dialog"), nav = element("nav");
+    dialog.append(element("p", text), nav);
+    nav.append(
+      button("取消", () => dialog.close()),
+      button("继续", () => {
+        dialog.close();
+        done();
+      })
+    );
+    dialog.onclose = () => dialog.remove();
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  function mount(info, desk) {
+    const omni = window.omni;
+    let rows = [], values = [], nodes = [], busy = false;
+    const app = document.querySelector("main");
+    app.innerHTML = `<header><div><div class="kicker"></div><h1></h1><p></p></div><nav><button id="sample">载入示例</button><button id="save">保存草稿</button><button class="primary" id="send">写入画布 ↗</button></nav></header>
+  <div class="layout"><div class="panel"><div class="bar"><h2>创作设置</h2><small id="project"></small></div>
+  <div class="fields"></div><details id="materials"><summary>从画布选取素材</summary>
+  <div class="guide"><input type="search" aria-label="查找节点" placeholder="搜索文字或名称"><select id="filter" aria-label="节点类型"><option value="">全部类型</option></select><button id="reload">刷新节点</button></div>
+  <small id="count"></small><div id="nodes"></div></details>
+  <div id="rows"></div><button id="add">＋ 添加一行</button></div>
+  <aside class="panel"><div class="bar"><h2>工作台预览</h2><small id="state"></small></div><div class="stats"></div>
+  <div class="timeline"></div><div class="preview"></div><div class="tabs"></div><p role="status" id="status"></p>
+  <pre tabindex="0"></pre><small id="hint"></small></aside></div>`;
+    const get = (q) => app.querySelector(q);
+    const status = (s) => {
+      get("#status").textContent = s;
+    };
+    get("h1").textContent = info.name;
+    get("header p").textContent = info.description;
+    get(".kicker").textContent = "OMNIBOARD  /  " + info.category;
+    get("#hint").textContent = omni ? "草稿需手动保存，仅保存在本机当前项目。" : "独立预览 · 请在桌面画布中导入此视图以保存草稿和使用节点。";
+    const send = get("#send"), save = get("#save");
+    const canFilm = desk.film && !!omni?.canvas.addCodeFilm;
+    if (desk.film) {
+      send.textContent = canFilm ? "创建代码视频 ↗" : "写入成片脚本 ↗";
+      get("#hint").textContent = canFilm ? "仅创建代码视频草稿。到画布节点确认生成和渲染。" : "此宿主支持脚本文本交接。可将脚本连接到画布的代码视频节点，再生成成片。";
+    }
+    function lock(state) {
+      busy = state;
+      send.disabled = save.disabled = state || !omni;
+    }
+    function output() {
+      return desk.calculate(rows, values);
+    }
+    function update(dirty = true) {
+      if (dirty) {
+        get("#state").textContent = "未保存";
+        status("");
+      }
+      const { stats, segments = [], output: text } = output();
+      get(".stats").replaceChildren(
+        ...stats.map((x) => {
+          const box = element("div");
+          box.append(element("small", x.label), element("b", x.value));
+          return box;
+        })
+      );
+      get(".timeline").replaceChildren(
+        ...segments.map((x) => {
+          const bar = element("span", x.label);
+          bar.style.flex = String(x.weight);
+          bar.title = x.label + " · " + x.weight.toFixed(2) + "s";
+          return bar;
+        })
+      );
+      if (info.id === "code-film") get("pre").setAttribute("aria-label", "成片脚本");
+      get("pre").textContent = text;
+      previews(info.id, get(".preview"), rows, values, segments);
+      desk.illustrate?.(get(".preview"), rows, values, () => render());
+    }
+    function field(text, data, index, area) {
+      const label = element("label", text);
+      const choices = desk.choices?.[text];
+      if (choices) {
+        const select = element("select");
+        for (const name of choices) select.append(new Option(name, name));
+        select.value = choices.includes(data[index]) ? data[index] : choices[0];
+        data[index] = select.value;
+        select.onchange = () => {
+          data[index] = select.value;
+          update();
+        };
+        label.append(select);
+        return label;
+      }
+      const el = area ? element("textarea") : element("input");
+      el.value = data[index] || "";
+      el.maxLength = area ? 3500 : 350;
+      el.oninput = () => {
+        data[index] = el.value;
+        update();
+      };
+      label.append(el);
+      return label;
+    }
+    function render(dirty = true) {
+      get(".fields").replaceChildren(...desk.inputs.map((label, i) => field(label, values, i, false)));
+      get("#rows").replaceChildren(
+        ...rows.map((row, i) => {
+          const card = element("div", "", "record"), nav = element("div", "", "row-tools"), cells = element("div", "", "cells");
+          const move = (to) => {
+            rows.splice(to, 0, ...rows.splice(i, 1));
+            render();
+          };
+          const up = button("上移", () => move(i - 1)), down = button("下移", () => move(i + 1));
+          up.disabled = i === 0;
+          down.disabled = i === rows.length - 1;
+          nav.append(
+            element("span", String(i + 1).padStart(2, "0"), "num"),
+            up,
+            down,
+            button("复制", () => {
+              insert([...row], i + 1);
+            }),
+            button("删除", () => {
+              const remove = () => {
+                rows.splice(i, 1);
+                render();
+              };
+              if (row.some(Boolean)) confirmation("删除这一行？", remove);
+              else remove();
+            })
+          );
+          cells.append(
+            ...desk.columns.map(
+              (label, j) => field(
+                label,
+                row,
+                j,
+                !label.includes("秒") && !label.includes("宽度") && !label.includes("高度") && !label.includes("小节") && !label.includes("页码")
+              )
+            )
+          );
+          card.append(nav, cells);
+          return card;
+        })
+      );
+      update(dirty);
+    }
+    function insert(row, i = rows.length) {
+      if (rows.length >= 120) {
+        status("单次最多编辑 120 行，请分批处理。");
+        return;
+      }
+      rows.splice(i, 0, row);
+      render();
+    }
+    function reset(sample) {
+      rows = sample ? structuredClone(desk.samples) : [desk.columns.map(() => "")];
+      values = desk.inputs.map((_, i) => desk.defaults?.[i] ?? "");
+      render(sample);
+    }
+    get("#sample").onclick = () => confirmation("用示例替换当前编辑内容？保存前不会改动本机草稿。", () => reset(true));
+    get("#add").onclick = () => {
+      insert(desk.columns.map(() => ""));
+      get("#rows").lastElementChild?.querySelector("textarea,input")?.scrollIntoView({ block: "nearest" });
+    };
+    const films = element("section", "", "films");
+    if (desk.film && omni) {
+      get(".fields").before(films);
+      get("#materials summary").textContent = "从画布读取文稿与参考素材";
+    }
+    function showFilms() {
+      if (!desk.film || !omni) return;
+      const clips = nodes.filter((n) => n.kind === "codeVideo");
+      const bar = element("div", "", "bar");
+      bar.append(
+        element("small", "画布中的代码视频 · " + clips.length),
+        button("刷新作品", () => void sync())
+      );
+      const strip = element("div", "", "tabs");
+      for (const clip of clips) {
+        const focus = button((clip.label || "未命名影片") + " ↗", () => {
+          void omni.canvas.focus(clip.id).catch(() => status("节点已变更，请刷新"));
+        });
+        focus.title = "在画布中打开，继续生成、预览或渲染";
+        strip.append(focus);
+      }
+      films.replaceChildren(bar, strip);
+    }
+    const search = get("input[type=search]"), filter = get("#filter");
+    function showNodes() {
+      const found = nodes.filter(
+        (node) => (!filter.value || node.kind === filter.value) && (node.label + " " + node.text).toLowerCase().includes(search.value.trim().toLowerCase())
+      );
+      get("#count").textContent = "匹配 " + found.length + " 项 · 点击名称加入，↗ 定位原节点";
+      const list = get("#nodes");
+      list.replaceChildren();
+      function page(from) {
+        const batch = found.slice(from, from + 50);
+        for (const node of batch) {
+          const nav = element("div", "", "guide");
+          const add = button("[" + node.kind + "] " + (node.label || node.text || node.id).slice(0, 70), () => {
+            const content = (node.text || node.label || node.kind).trim();
+            const source = content.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+            const incoming = info.id === "assets" ? [[node.label || node.kind, node.kind, "待选", ""]] : desk.start ? desk.start(source) : [[content, ...desk.columns.slice(1).map(() => "")]];
+            const keep = rows.filter((r) => r.some(Boolean));
+            if (keep.length + incoming.length > 120 || incoming.some((r) => r.some((s) => s.length > 3500))) {
+              status("节点内容过长，请先在画布分段。");
+              return;
+            }
+            rows = [...keep, ...incoming];
+            render();
+            status("已加入 " + incoming.length + " 行");
+          });
+          add.style.flex = "1";
+          const locate = button(
+            "↗",
+            () => void omni?.canvas.focus(node.id).catch(() => status("节点已变更，请刷新"))
+          );
+          locate.style.width = "40px";
+          locate.setAttribute("aria-label", "定位 " + node.label);
+          nav.append(add, locate);
+          list.append(nav);
+        }
+        if (from + 50 < found.length) {
+          const next = button("加载更多", () => {
+            next.remove();
+            page(from + 50);
+          });
+          list.append(next);
+        }
+      }
+      page(0);
+    }
+    async function sync() {
+      if (!omni) return;
+      get("#count").textContent = "读取中…";
+      try {
+        const next = [];
+        while (true) {
+          const data = await omni.canvas.list({ offset: next.length, limit: 100 });
+          next.push(...data.nodes);
+          if (!data.nodes.length || next.length >= data.total) break;
+        }
+        nodes = next;
+        showFilms();
+        filter.replaceChildren(
+          new Option("全部类型", ""),
+          ...Array.from(new Set(nodes.map((n) => n.kind)), (kind) => new Option(kind, kind))
+        );
+        showNodes();
+      } catch {
+        get("#count").textContent = "读取失败，请刷新节点。";
+      }
+    }
+    search.oninput = filter.onchange = showNodes;
+    get("#reload").onclick = sync;
+    get("#materials").ontoggle = () => {
+      if (get("#materials").open && !nodes.length) void sync();
+    };
+    async function write(asFilm) {
+      if (!omni || busy) return;
+      const resultText = output();
+      if (resultText.invalid) {
+        status("请先修正预览中的问题。");
+        return;
+      }
+      const text = resultText.output.trim();
+      if (!rows.some((row) => row.some((v) => v.trim())) || !text) {
+        status("请先填写内容");
+        return;
+      }
+      if (text.length > (asFilm ? 8e3 : 2e4)) {
+        status("输出太长，请分段写入");
+        return;
+      }
+      lock(true);
+      try {
+        const title = (["subtitle", "social"].includes(info.id) ? info.name : values[0] || info.name).slice(
+          0,
+          80
+        );
+        const result = asFilm ? await omni.canvas.addCodeFilm({
+          title,
+          brief: text,
+          aspect: values[1],
+          seconds: Math.ceil(desk.calculate(rows, values).segments.reduce((n, x) => n + x.weight, 0))
+        }) : await omni.canvas.addText({ title, text });
+        status(asFilm ? "已创建代码视频草稿" : "已添加文本节点");
+        const jump = button(
+          "定位新节点 ↗",
+          () => void omni.canvas.focus(result.id).catch(() => status("请刷新后定位节点"))
+        );
+        get(".tabs").querySelector(".jump")?.remove();
+        jump.className = "jump";
+        get(".tabs").append(jump);
+      } catch {
+        status("写入取消或未完成，编辑内容已保留。");
+      } finally {
+        lock(false);
+      }
+    }
+    send.onclick = () => {
+      if (canFilm) {
+        const duration = output().segments.reduce((n, x) => n + x.weight, 0);
+        if (!["16:9", "9:16", "1:1", "4:5"].includes(values[1]) || duration < 5 || duration > 600) {
+          status("请选择 16:9、9:16、1:1 或 4:5，片长须为 5–600 秒。");
+          return;
+        }
+      }
+      void write(Boolean(canFilm));
+    };
+    if (canFilm) get(".tabs").append(button("另存为文本节点", () => void write(false)));
+    if (!omni && desk.file)
+      get(".tabs").append(
+        button("下载 " + desk.file, () => {
+          if (output().invalid) {
+            status("请先修正预览中的问题。");
+            return;
+          }
+          const a = element("a");
+          a.href = URL.createObjectURL(new Blob([output().output], { type: "text/plain;charset=utf-8" }));
+          a.download = desk.file;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 3e4);
+        })
+      );
+    const serialize = () => JSON.stringify({ rows, values });
+    save.onclick = async () => {
+      if (!omni || busy) return;
+      const draft = serialize();
+      if (draft.length > 1e5) {
+        status("草稿超过本机容量，请拆分。");
+        return;
+      }
+      lock(true);
+      try {
+        await omni.state.set(draft);
+        if (draft === serialize()) get("#state").textContent = "已保存";
+      } catch {
+        status("保存未完成，请重试。");
+      } finally {
+        lock(false);
+      }
+    };
+    async function init() {
+      reset(!omni);
+      if (!omni) {
+        lock(false);
+        get("#materials").hidden = true;
+        get("#state").textContent = "示例数据";
+        return;
+      }
+      app.inert = true;
+      lock(true);
+      try {
+        get("#project").textContent = (await omni.project.get()).name;
+        const data = await omni.state.get();
+        if (data) {
+          const d = JSON.parse(data);
+          const strings = (r, n) => Array.isArray(r) && r.length === n && r.every((s) => typeof s === "string");
+          if (!strings(d.values, desk.inputs.length) || !Array.isArray(d.rows) || d.rows.length > 120 || !d.rows.every((r) => strings(r, desk.columns.length)))
+            throw Error();
+          rows = d.rows;
+          values = d.values;
+          render(false);
+          get("#state").textContent = "已恢复";
+        }
+      } catch {
+        status("无法恢复草稿，请检查连接。保存会覆盖原稿。");
+      } finally {
+        app.inert = false;
+        lock(false);
+      }
+      if (desk.film) void sync();
+      if (info.id === "assets") get("#materials").open = true;
+    }
+    void init();
+  }
+
+  // views/mv.ts
+  var mv_default = {
+    inputs: ["项目名", "BPM", "每小节拍数"],
+    defaults: ["", "120", "4"],
+    columns: ["段落", "表演与叙事", "转场", "小节数"],
+    samples: [
+      ["开场", "空舞台，一束逆光", "淡入", "4"],
+      ["主段", "人物进入光区", "硬切", "8"],
+      ["收尾", "镜头抬升", "叠化", "4"]
+    ],
+    calculate(rows, [title, bpm, meter]) {
+      const beat = 60 / num(bpm, 120), bar = beat * num(meter, 4);
+      const seq = timed(
+        rows,
+        (r) => num(r[3], 1) * bar,
+        ([name, scene, cut, bars]) => name + " · " + num(bars, 1) + " 小节　" + scene + " / " + cut
+      );
+      return {
+        ...seq,
+        stats: [stat("每拍", time(beat)), stat("每小节", time(bar)), stat("总时长", time(seq.total))],
+        output: [title, bpm + " BPM", seq.output].join("\n")
+      };
+    }
+  };
+
+  // <stdin>
+  mount({ "id": "mv", "name": "MV 节拍板", "category": "音乐视频", "description": "输入 BPM 和小节数，将表演、叙事和转场落到具体时间点。", "tags": ["音乐", "卡点", "节奏"] }, mv_default);
+})();
+</script></body></html>

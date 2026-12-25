@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "code-film",
+      "name": "代码成片",
+      "category": "代码成片",
+      "description": "把创意编排成定时镜头，预演节奏，送到画布继续制作。",
+      "tags": [
+        "动效",
+        "时间轴",
+        "代码视频"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26845,
+      "sha256": "f3c47466c1681ace20e342ddb19627c233d5c46ea6e1b0b343eb547a192269f4",
+      "file": "packages/code-film-f3c47466c1681ace20e342ddb19627c233d5c46ea6e1b0b343eb547a192269f4.txt"
+    },
+    {
+      "id": "product",
+      "name": "商品摄影棚",
+      "category": "电商广告",
+      "description": "把卖点拆成可拍的商品动作、机位和细节特写，排出展示顺序。",
+      "tags": [
+        "电商",
+        "产品展示",
+        "运镜"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26917,
+      "sha256": "9ad4e0e651bee2dfcc2ce9cb8806eee3cf8bf712e7aa9c1b0fcec062ec721a7a",
+      "file": "packages/product-9ad4e0e651bee2dfcc2ce9cb8806eee3cf8bf712e7aa9c1b0fcec062ec721a7a.txt"
+    },
+    {
+      "id": "storyboard",
+      "name": "分镜导演台",
+      "category": "影视短剧",
+      "description": "从剧本分行起镜，标注景别和运镜，计算每一镜的入点与出点。",
+      "tags": [
+        "影视",
+        "镜头表",
+        "分镜"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26864,
+      "sha256": "1389caf544ab5b76a066f753c7a714e02e35cc71fdede5dc86eab5c05919d335",
+      "file": "packages/storyboard-1389caf544ab5b76a066f753c7a714e02e35cc71fdede5dc86eab5c05919d335.txt"
+    },
+    {
+      "id": "series",
+      "name": "短剧编剧室",
+      "category": "影视短剧",
+      "description": "串起每集冲突、转折和结尾悬念，追踪上一集留下的问题。",
+      "tags": [
+        "多集",
+        "编剧",
+        "剧情"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26393,
+      "sha256": "2a8d110999e0ece15763c2b7776da0272599ecec0f3c5e3356a3a8b5bbd0c028",
+      "file": "packages/series-2a8d110999e0ece15763c2b7776da0272599ecec0f3c5e3356a3a8b5bbd0c028.txt"
+    },
+    {
+      "id": "ugc",
+      "name": "口播提词器",
+      "category": "电商广告",
+      "description": "把真人口播和产品演示对齐，按语速估时，滚动排练台词。",
+      "tags": [
+        "UGC",
+        "自媒体",
+        "带货"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26913,
+      "sha256": "e922dbfdb85420c55ff4259a46654ccd207fa8f38878730eee4ec47ceaabb8ee",
+      "file": "packages/ugc-e922dbfdb85420c55ff4259a46654ccd207fa8f38878730eee4ec47ceaabb8ee.txt"
+    },
+    {
+      "id": "campaign",
+      "name": "广告变体实验室",
+      "category": "电商广告",
+      "description": "组合开场、产品证据和行动文案，输出去重的广告测试清单。",
+      "tags": [
+        "品牌",
+        "投放",
+        "A/B"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26467,
+      "sha256": "644d3f5a6375153eddb9cac60f0e3eb6a998f1e20a24e3daefd0c903f683c372",
+      "file": "packages/campaign-644d3f5a6375153eddb9cac60f0e3eb6a998f1e20a24e3daefd0c903f683c372.txt"
+    },
+    {
+      "id": "cast",
+      "name": "角色设定集",
+      "category": "动画漫剧",
+      "description": "给角色建立造型、性格和标志道具档案，输出多角度设定说明。",
+      "tags": [
+        "角色",
+        "IP",
+        "三视图"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26397,
+      "sha256": "382de9809042e513f9d6be69e4133796bdf9e0eb539c7e92d4056786cab8a7d8",
+      "file": "packages/cast-382de9809042e513f9d6be69e4133796bdf9e0eb539c7e92d4056786cab8a7d8.txt"
+    },
+    {
+      "id": "comic",
+      "name": "漫画排版台",
+      "category": "动画漫剧",
+      "description": "按页编排画格、对白与构图，预览分格版式并检查对白密度。",
+      "tags": [
+        "漫剧",
+        "分格",
+        "对白"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26382,
+      "sha256": "fbb3e84bd402313e1818a7523cdc1810f2a21f9ac38524a77788e975a7e8b1a4",
+      "file": "packages/comic-fbb3e84bd402313e1818a7523cdc1810f2a21f9ac38524a77788e975a7e8b1a4.txt"
+    },
+    {
+      "id": "continuity",
+      "name": "场记与接戏",
+      "category": "影视短剧",
+      "description": "按场次记录空间、光线和道具，找出同场景前后变化的细节。",
+      "tags": [
+        "场景",
+        "道具",
+        "连续性"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26437,
+      "sha256": "e1ed92e17b7e9d955863a6ea61ba466e054493e4cb1f231718fccc025d06083a",
+      "file": "packages/continuity-e1ed92e17b7e9d955863a6ea61ba466e054493e4cb1f231718fccc025d06083a.txt"
+    },
+    {
+      "id": "mv",
+      "name": "MV 节拍板",
+      "category": "音乐视频",
+      "description": "输入 BPM 和小节数，将表演、叙事和转场落到具体时间点。",
+      "tags": [
+        "音乐",
+        "卡点",
+        "节奏"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26621,
+      "sha256": "699ca3cc945f9319089adf3cca0a7cbd50f5c67e2a0472e576360219029dacc7",
+      "file": "packages/mv-699ca3cc945f9319089adf3cca0a7cbd50f5c67e2a0472e576360219029dacc7.txt"
+    },
+    {
+      "id": "subtitle",
+      "name": "字幕校对台",
+      "category": "剪辑交付",
+      "description": "编排双语字幕，检查重叠与阅读速度，生成标准 SRT 文本。",
+      "tags": [
+        "本地化",
+        "翻译",
+        "SRT"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 27013,
+      "sha256": "7d3a8d786932ada6da3c20aa859cbe88a5bd7d1d2f96adaf59e77c8b4b4db0ab",
+      "file": "packages/subtitle-7d3a8d786932ada6da3c20aa859cbe88a5bd7d1d2f96adaf59e77c8b4b4db0ab.txt"
+    },
+    {
+      "id": "lesson",
+      "name": "教学演示台",
+      "category": "知识内容",
+      "description": "规划讲解步骤、演示动作与验收问题，整理课程章节时间码。",
+      "tags": [
+        "教学",
+        "科普",
+        "讲解"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 27054,
+      "sha256": "4d2251d280c7f86472baccabe9b6d676e94f056ef2d44f9eee2b61e9ecd76b6f",
+      "file": "packages/lesson-4d2251d280c7f86472baccabe9b6d676e94f056ef2d44f9eee2b61e9ecd76b6f.txt"
+    },
+    {
+      "id": "trailer",
+      "name": "游戏预告剪辑台",
+      "category": "游戏宣发",
+      "description": "从玩法、实机和录屏片段挑选高光，校验裁切区间与预告总时长。",
+      "tags": [
+        "游戏",
+        "预告片",
+        "素材"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26758,
+      "sha256": "d585320d8d18434dec25d3f1417568db2e762767b7a0f31d0a66d2eb33227520",
+      "file": "packages/trailer-d585320d8d18434dec25d3f1417568db2e762767b7a0f31d0a66d2eb33227520.txt"
+    },
+    {
+      "id": "social",
+      "name": "多画幅适配",
+      "category": "剪辑交付",
+      "description": "计算横竖屏居中裁切与焦点偏移，预览各平台的取景范围。",
+      "tags": [
+        "社交媒体",
+        "裁切",
+        "竖屏"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26589,
+      "sha256": "cbae4c6adaf7b572327aedae6d06ab660e8f9e1a35bdeb74e165d769146ecb00",
+      "file": "packages/social-cbae4c6adaf7b572327aedae6d06ab660e8f9e1a35bdeb74e165d769146ecb00.txt"
+    },
+    {
+      "id": "assets",
+      "name": "素材清点台",
+      "category": "剪辑交付",
+      "description": "按节点类型筛选画布素材，定位原节点，标记选片结果与缺口。",
+      "tags": [
+        "素材",
+        "检索",
+        "选片"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 26492,
+      "sha256": "2a2950ad387ec6a6013a261a10d7371ea79bed203228a7633d3a482a74dc9a3f",
+      "file": "packages/assets-2a2950ad387ec6a6013a261a10d7371ea79bed203228a7633d3a482a74dc9a3f.txt"
+    },
+    {
+      "id": "title-motion",
+      "name": "片头字效台",
+      "category": "代码成片",
+      "description": "设置标题、字距和进场节奏，预演逐字亮相或整体滑入。",
+      "tags": [
+        "片头",
+        "动效",
+        "标题"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 28280,
+      "sha256": "0ab495d1feef565258d5313beec9544f45e865750b09306eeb53ef90f848a9cc",
+      "file": "packages/title-motion-0ab495d1feef565258d5313beec9544f45e865750b09306eeb53ef90f848a9cc.txt"
+    },
+    {
+      "id": "blocking",
+      "name": "机位走位图",
+      "category": "影视短剧",
+      "description": "在俯视图上摆放演员和摄影机，标记视线、机位和距离。",
+      "tags": [
+        "机位",
+        "调度",
+        "预演"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 29187,
+      "sha256": "53219ac81c0a6f2998cb0d408f2312553f8a5f0a96f887e5525fbf56d93f6391",
+      "file": "packages/blocking-53219ac81c0a6f2998cb0d408f2312553f8a5f0a96f887e5525fbf56d93f6391.txt"
+    },
+    {
+      "id": "retake",
+      "name": "重拍区间表",
+      "category": "剪辑交付",
+      "description": "按毫秒标记需要重拍的片段，合并交叠区间，核算净替换时长。",
+      "tags": [
+        "重拍",
+        "剪辑",
+        "时间码"
+      ],
+      "author": "OmniBoard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": true,
+      "bytes": 27213,
+      "sha256": "82b275281f76993032f8a273d505227f2108c3d522fe711af3adae5d80875f8e",
+      "file": "packages/retake-82b275281f76993032f8a273d505227f2108c3d522fe711af3adae5d80875f8e.txt"
+    },
+    {
+      "id": "scene-notes",
+      "name": "场景速记",
+      "category": "影视短剧",
+      "description": "社区投稿示例。在当前画布中确认添加场记，取消时保留原稿。",
+      "tags": [
+        "笔记"
+      ],
+      "author": "开发示例",
+      "version": "1.0.0",
+      "license": "MIT",
+      "official": false,
+      "bytes": 1064,
+      "sha256": "e5ecd1878a410ecfbe529e2ef036c1174daa798f2ebbf0fc7e0b49e1fd53a24e",
+      "file": "packages/scene-notes-e5ecd1878a410ecfbe529e2ef036c1174daa798f2ebbf0fc7e0b49e1fd53a24e.txt"
+    }
+  ]
+}

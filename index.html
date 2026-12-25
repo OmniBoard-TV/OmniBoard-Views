@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="探索、下载和分享 OmniBoard 桌面画布的开源视图。代码成片、电商、分镜、短剧和剪辑工具。"
+    />
+    <title>OmniBoard Views · 画布视图社区</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a href="#library" class="skip">跳到视图库</a>
+    <header>
+      <nav>
+        <a class="brand" href="./"
+          ><img alt="" src="mark.svg" width="35" height="35" /> OmniBoard <em>Views</em></a
+        >
+        <a class="how" href="#guide">安装指南</a
+        ><a href="https://github.com/aimerfeng/OmniBoard-Views" target="_blank" rel="noopener">GitHub ↗</a>
+        <button type="button" class="publish">＋ 投稿视图</button>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <div class="mono eyebrow">OMNIBOARD &nbsp; / &nbsp; OPEN VIEWS</div>
+          <h1>画布视图社区</h1>
+          <p>为你的创作场景，挑一个顺手的工作台。<br />下载开源视图，在本地画布里使用、修改和分享。</p>
+          <a href="#library" class="action">浏览视图 <span>↓</span></a>
+        </div>
+        <a class="feature" href="#code-film" aria-label="查看首发视图 代码成片"
+          ><div id="art"></div>
+          <span class="mono">01 / FEATURED</span><strong>代码成片　↗</strong></a
+        >
+      </section>
+      <section id="library">
+        <div class="bar">
+          <h2>探索视图 <small id="total"></small></h2>
+          <label class="search"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            ><input type="search" placeholder="搜索名称、标签或场景" aria-label="搜索视图" id="query"
+          /></label>
+          <button id="saved" aria-pressed="false">♡ 收藏</button>
+        </div>
+        <div class="filters" id="filters" aria-label="按场景筛选"></div>
+        <div id="results" aria-live="polite">正在加载目录…</div>
+        <div class="grid" id="grid"></div>
+      </section>
+      <section id="guide">
+        <h2>把视图放进画布</h2>
+        <ol>
+          <li>在详情页下载 HTML 文件，保留原文件名和后缀。</li>
+          <li>
+            打开 <a href="https://omniboard.tv/" target="_blank" rel="noopener">OmniBoard 桌面版</a> 0.6.8
+            或更新版本，进入项目，点击顶部「＋」→「导入视图」。
+          </li>
+          <li>核对源码和权限，信任后保存。已保存的视图可以在项目内再次打开。</li>
+        </ol>
+        <p>视图能读取当前画布的文字和节点信息。写入前需要你确认，请只导入可信来源的文件。</p>
+      </section>
+    </main>
+    <footer>
+      OmniBoard Views <a href="https://github.com/aimerfeng/OmniBoard-Views/issues">问题反馈 ↗</a>
+    </footer>
+    <dialog id="detail" aria-labelledby="title">
+      <div class="dialog-head">
+        <div id="detail-art"></div>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <section>
+        <span id="byline"></span>
+        <h2 id="title"></h2>
+        <p id="desc"></p>
+        <div id="tags"></div>
+        <div class="actions">
+          <button id="download" class="action">下载视图 ↓</button><button id="demo">试用示例</button
+          ><a id="src" target="_blank" rel="noopener">源码 ↗</a><a id="install" href="#guide">如何安装</a>
+        </div>
+        <p id="message" role="status"></p>
+        <div id="stage"></div>
+        <details id="source">
+          <summary>查看完整 HTML 源码</summary>
+          <pre id="code"></pre>
+        </details>
+        <details>
+          <summary>版本、权限和校验值</summary>
+          <p id="permissions"></p>
+          <code id="digest"></code>
+        </details>
+      </section>
+    </dialog>
+  <dialog id="submit-view" aria-labelledby="submit-title">
+  <section>
+    <button class="dismiss" aria-label="关闭投稿">×</button>
+    <h2 id="submit-title">投稿视图</h2>
+    <p>先在本机生成投稿信息，再把视图和信息文件一起提交给社区审核。请移除密钥、项目资料和私人笔记。</p>
+    <form>
+      <label>视图文件<input name="html" type="file" accept=".html" required /></label>
+      <label
+        >唯一标识<input name="id" pattern="[a-z][a-z0-9\-]{1,47}" placeholder="例如 scene-notes" required
+      /></label>
+      <label>作者名<input name="author" maxlength="32" required /></label>
+      <label>创作场景<input name="category" maxlength="32" placeholder="影视短剧" required /></label>
+      <label>简介<input name="description" maxlength="140" required /></label>
+      <label>标签<input name="tags" placeholder="用逗号分隔" required /></label>
+      <label
+        >开源许可<select name="license">
+          <option>MIT</option>
+          <option>Apache-2.0</option>
+          <option>BSD-3-Clause</option>
+        </select></label
+      >
+      <button class="action">生成投稿信息 ↓</button>
+    </form>
+    <p role="status"></p>
+    <a
+      target="_blank"
+      rel="noopener"
+      href="https://github.com/aimerfeng/OmniBoard-Views/blob/main/CONTRIBUTING.md"
+      >阅读投稿指南 ↗</a
+    >
+  </section>
+</dialog>
+</body>
+</html>
