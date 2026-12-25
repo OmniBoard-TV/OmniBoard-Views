@@ -164,7 +164,48 @@
     document.querySelectorAll('a[href^="https://github.com/"]').forEach((a) => a.hidden = true);
     byId("src").hidden = true;
   }
-  byId("art").innerHTML = art(0);
+  function showPreview(container, item, full = false) {
+    const img = make("img");
+    const file = item.sha256 + (full ? ".jpg" : "-cover.jpg");
+    const fallback = () => {
+      container.innerHTML = art(all.indexOf(item));
+    };
+    const url = archive ? archive.previews[file] : "previews/" + file;
+    if (!url || !/^[a-f0-9]{64}$/.test(item.sha256)) return fallback();
+    img.alt = item.name + (full ? " · 完整界面" : " · 工作区");
+    img.decoding = "async";
+    if (!full) img.loading = "lazy";
+    img.onerror = () => {
+      if (container.contains(img)) fallback();
+    };
+    img.src = url;
+    container.replaceChildren(img);
+  }
+  function setupShowcase() {
+    const area = byId("switches");
+    const feature = document.querySelector(".feature");
+    const title = byId("feature-title");
+    const entries = ["code-film", "product", "storyboard", "cast"].map((id) => all.find((i) => i.id === id)).filter((item) => !!item);
+    function select(item) {
+      feature.href = title.href = "#" + item.id;
+      feature.setAttribute("aria-label", "查看" + item.name);
+      title.textContent = item.name + " ↗";
+      showPreview(byId("art"), item, true);
+      for (const b of area.querySelectorAll("button"))
+        b.setAttribute("aria-pressed", String(b.dataset.id === item.id));
+    }
+    area.replaceChildren(
+      ...entries.map((item) => {
+        const b = make("button");
+        b.dataset.id = item.id;
+        b.title = item.name;
+        b.setAttribute("aria-label", "展示" + item.name);
+        b.onclick = () => select(item);
+        return b;
+      })
+    );
+    if (entries.length) select(entries[0]);
+  }
   function render() {
     const q = query.value.trim().toLowerCase();
     const filtered = all.filter(
@@ -199,7 +240,7 @@
     grid.replaceChildren(
       ...filtered.map((item) => {
         const card = make("article"), link = make("a"), cover = make("div", "", "art"), copy = make("div", "", "copy");
-        cover.innerHTML = art(all.indexOf(item));
+        showPreview(cover, item);
         link.href = "#" + item.id;
         const line = make("div", "", "card-label");
         line.append(
@@ -220,7 +261,16 @@
           }
           render();
         };
-        card.append(link, star);
+        const actions = make("div", "", "card-tools");
+        const more = make("a", "查看详情 ↗");
+        more.href = link.href;
+        const download = make("button", "下载 ↓");
+        download.setAttribute("aria-label", "下载" + item.name);
+        const feedback = make("span");
+        feedback.setAttribute("role", "status");
+        download.onclick = () => void downloadItem(item, download, feedback);
+        actions.append(more, feedback, download);
+        card.append(link, star, actions);
         return card;
       })
     );
@@ -241,6 +291,24 @@
     if (digest !== item.sha256 || data.byteLength !== item.bytes) throw Error();
     return data;
   }
+  async function downloadItem(item, button, message, active = () => true) {
+    button.disabled = true;
+    message.textContent = "校验中…";
+    try {
+      const data = await verified(item);
+      if (!active()) return;
+      const link = make("a");
+      link.download = item.name + ".html";
+      link.href = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 3e4);
+      message.textContent = message.id === "message" ? "已校验，请在桌面项目顶部点「＋」→「导入视图」。" : "已校验";
+    } catch {
+      if (active()) message.textContent = "下载失败，请重试";
+    } finally {
+      if (active()) button.disabled = false;
+    }
+  }
   function route() {
     const item = all.find((x) => x.id === location.hash.slice(1));
     if (!item) {
@@ -249,7 +317,7 @@
     }
     byId("title").textContent = item.name;
     byId("desc").textContent = item.description;
-    byId("detail-art").innerHTML = art(all.indexOf(item));
+    showPreview(byId("detail-art"), item, true);
     byId("byline").textContent = [
       item.official ? "官方" : "社区",
       item.author,
@@ -295,7 +363,7 @@
         frame.title = item.name + " · 示例试用";
         frame.sandbox.add("allow-scripts");
         frame.referrerPolicy = "no-referrer";
-        frame.srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">` + new TextDecoder().decode(bytes);
+        frame.srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">` + new TextDecoder().decode(bytes);
         stage.replaceChildren(frame);
         dialog.classList.add("testing");
         demo.textContent = "结束试用";
@@ -305,28 +373,13 @@
     };
     button.disabled = false;
     button.textContent = "下载视图 ↓　" + Math.ceil(item.bytes / 1024) + " KB";
-    button.onclick = async () => {
-      button.disabled = true;
-      message.textContent = "正在校验文件…";
-      try {
-        const data = await verified(item);
-        if (!current()) return;
-        const link = make("a");
-        link.download = item.name + ".html";
-        link.href = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 3e4);
-        message.textContent = "已校验。请在桌面项目顶部「＋」中选择「导入视图」。";
-      } catch {
-        message.textContent = "下载或校验失败，请刷新后重试。";
-      } finally {
-        button.disabled = false;
-      }
-    };
+    button.onclick = () => void downloadItem(item, button, message, current);
     if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
   }
   byId("close").onclick = () => dialog.close();
   dialog.onclose = () => {
+    if (dialog.open) return;
     byId("stage").replaceChildren();
     dialog.classList.remove("testing");
     if (all.some((i) => "#" + i.id === location.hash))
@@ -343,8 +396,12 @@
     try {
       const data = archive?.catalog ?? await (await fetch("catalog.json", { cache: "no-cache" })).json();
       all = data.items;
+      setupShowcase();
       render();
       route();
+      if (["#desktop", "#library", "#guide"].includes(location.hash)) {
+        byId(location.hash.slice(1)).scrollIntoView();
+      }
     } catch {
       const retry = make("button", "重新加载");
       retry.onclick = load;
