@@ -212,7 +212,10 @@ try {
       assert.equal(await v.locator('img.reference').count(), 0)
     }
     if (item.id === 'blocking') {
-      const { x, y, width, height } = await v.locator('canvas').boundingBox()
+      const board = v.locator('canvas')
+      // Let the responsive stage settle after resizing before measuring drag coordinates.
+      await board.click({ trial: true })
+      const { x, y, width, height } = await board.boundingBox()
       await v.mouse.move(x + width * 0.25, y + height * 0.34)
       await v.mouse.down()
       await v.mouse.move(x + width * 0.6, y + height * 0.5, { steps: 5 })

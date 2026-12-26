@@ -4,6 +4,7 @@ import blocking from '../../views/blocking.ts'
 
 export default async function (page) {
   const canvas = page.locator('.preview canvas')
+  await canvas.click({ trial: true })
   const { x, y, width, height } = await canvas.boundingBox()
   const move = (a, b) => page.mouse.move(x + width * a, y + height * b, { steps: 4 })
   const field = (name) => page.locator('.record').getByLabel(name)
