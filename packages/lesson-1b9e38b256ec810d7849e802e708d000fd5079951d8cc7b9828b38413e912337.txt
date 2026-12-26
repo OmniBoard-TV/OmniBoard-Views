@@ -1,0 +1,5040 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>教学演示台</title><style>* {
+  box-sizing: border-box;
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #414346 transparent;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  color-scheme: dark;
+  background: #101113;
+  color: #f3f2f0;
+  font:
+    14px/1.55 'Segoe UI',
+    'Microsoft YaHei UI',
+    'PingFang SC',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  --line: #2c2d31;
+  --side: #18191c;
+  --muted: #a6a8af;
+  --dim: #848891;
+  --gold: #f8c475;
+}
+body,
+h1,
+h2,
+h3,
+p,
+pre {
+  margin: 0;
+}
+body {
+  overflow-wrap: anywhere;
+}
+button,
+input,
+textarea,
+select {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+button,
+summary {
+  cursor: pointer;
+  user-select: none;
+}
+button {
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 11px;
+  line-height: 1.4;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+button:enabled:hover,
+summary:hover {
+  background-color: #ffffff0d;
+  color: white;
+}
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+button[aria-pressed='true'] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent, var(--gold));
+  outline-offset: -2px;
+}
+small {
+  font-size: 12px;
+  color: var(--muted);
+}
+button.primary,
+.transport button,
+dialog button:last-child {
+  background: var(--accent, var(--gold));
+  color: #191a1c;
+  font-weight: 650;
+  padding: 9px 15px;
+}
+button.primary:hover,
+.transport button:enabled:hover,
+dialog button:last-child:hover {
+  background: #ffe1ae;
+  color: #131416;
+}
+svg:not(.illustration) {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+main {
+  --rail: clamp(206px, 17vw, 300px);
+  --tools: clamp(268px, 22.8vw, 390px);
+  --pad: clamp(14px, 1.55vw, 30px);
+  --tint: color-mix(in srgb, var(--accent) 9%, #18191b);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  min-height: 460px;
+}
+header,
+footer,
+nav,
+.bar,
+.stats,
+.metrics,
+.row-tools,
+.tabs,
+.setting,
+.references,
+.timebar,
+.transport,
+.people,
+.scale,
+#controls,
+.floor-tools,
+.swatches,
+.guide {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header {
+  height: 60px;
+  padding: 0 var(--pad);
+  border-bottom: 1px solid var(--line);
+  background: #17181a;
+  gap: 13px;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.logo svg {
+  width: 25px;
+  height: 25px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+h1 {
+  font-size: 19px;
+  letter-spacing: 0.03em;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.kicker,
+#project {
+  color: var(--muted);
+  font-size: 13px;
+  border-left: 1px solid #424346;
+  padding-left: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#project:empty,
+.identity:has(+ #project:not(:empty)) .kicker {
+  display: none;
+}
+#state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+#state:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+header nav {
+  gap: 3px;
+  color: #cdcdd1;
+}
+header nav button {
+  padding-inline: 10px;
+}
+#save {
+  border: 1px solid #44464b;
+  margin: 0 5px;
+}
+#blank {
+  color: var(--muted);
+}
+.layout {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr) var(--tools);
+  grid-template-areas: 'rail screen tools';
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.panel {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.library,
+.inspector {
+  background: var(--side);
+}
+.library {
+  grid-area: rail;
+  padding: 0 12px 18px;
+  border-right: 1px solid var(--line);
+}
+.monitor {
+  grid-area: screen;
+  padding: 0 var(--pad) 18px;
+  position: relative;
+}
+.inspector {
+  grid-area: tools;
+  padding: 0 17px 20px;
+  border-left: 1px solid var(--line);
+}
+.bar {
+  min-height: 56px;
+  gap: 8px;
+}
+h2,
+.setting {
+  font-size: 14px;
+  font-weight: 600;
+}
+.library > .bar {
+  padding: 0 4px;
+}
+.library > .bar,
+.inspector > .bar {
+  position: sticky;
+  top: 0;
+  background: var(--side);
+  z-index: 3;
+}
+.number,
+.length,
+.position,
+.index,
+.readout,
+output,
+.counter,
+.slate,
+.scale {
+  font:
+    12px/1.4 Consolas,
+    monospace;
+  color: var(--muted);
+}
+.position {
+  margin-left: auto;
+}
+#add {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--accent);
+  padding: 5px;
+}
+#list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#list > button {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 9px;
+  text-align: left;
+  padding: 12px 9px;
+  white-space: normal;
+  border: 1px solid transparent;
+  border-radius: 7px;
+}
+#list > button[aria-current='true'],
+.card[aria-pressed='true'],
+.people button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: var(--tint);
+  color: var(--accent);
+}
+#list > button[aria-current='true'] .index {
+  color: var(--accent);
+}
+#list button:has(.thumb) {
+  padding: 7px 7px 10px;
+}
+.thumb {
+  grid-column: 1/-1;
+  width: 100%;
+  aspect-ratio: 16/8.6;
+  border-radius: 4px;
+}
+.item-label b,
+.item-label small {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.item-label b {
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.item-label small {
+  margin-top: 3px;
+  font-weight: 400;
+}
+.inspector > .bar {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 15px;
+}
+.cells,
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: #bbbcc1;
+  grid-column: 1/-1;
+  align-content: start;
+}
+label.compact:has(+ label.compact),
+label.compact + label.compact {
+  grid-column: span 1;
+}
+input:not([type='range']),
+textarea,
+select {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 8px 10px;
+  border: 1px solid #36373c;
+  background: #111215;
+  color: #f1f1f2;
+  border-radius: 6px;
+}
+input[type='color'] {
+  height: 40px;
+  cursor: pointer;
+}
+input[type='range'] {
+  accent-color: var(--accent);
+  cursor: pointer;
+  min-width: 0;
+}
+textarea {
+  resize: vertical;
+  min-height: 54px;
+  height: 62px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #81848a;
+}
+.row-tools {
+  margin: 12px 0 16px;
+  gap: 2px;
+  justify-content: space-between;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.row-tools button {
+  font-size: 12px;
+  padding: 6px 4px;
+  gap: 4px;
+}
+.row-tools svg {
+  width: 14px;
+  height: 14px;
+}
+.row-tools button:last-child:hover {
+  color: #ff9f93;
+}
+.references {
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.references.receiving button:first-of-type {
+  outline: 2px dashed var(--accent);
+  color: var(--accent);
+  background: var(--tint);
+}
+.references button,
+.tabs button,
+.films button,
+.guide button,
+#edit,
+.swatches + button {
+  border: 1px solid #424449;
+  background: #232529;
+}
+.references button:first-of-type {
+  flex: 1;
+}
+.references small {
+  flex-basis: 100%;
+}
+.setting {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 13px;
+  color: #e7e7e8;
+}
+.monitor > .bar {
+  min-height: 62px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block: 10px;
+}
+#stage-name {
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+#controls {
+  flex: 1;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#controls input {
+  width: 95px;
+}
+#controls select {
+  width: auto;
+  padding: 4px 7px;
+  font-size: 13px;
+}
+#focus {
+  padding: 7px;
+  color: var(--muted);
+}
+.preview {
+  --phase: 0;
+  position: relative;
+}
+.metrics {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 17px 0 12px;
+}
+.tabs,
+.stats {
+  flex-wrap: wrap;
+}
+.tabs:empty {
+  display: none;
+}
+.stats {
+  gap: 0;
+}
+.stats div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-right: 15px;
+}
+.stats div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 15px;
+}
+.stats b {
+  font:
+    600 14px/1.3 Consolas,
+    monospace;
+}
+.stats small {
+  font-size: 13px;
+}
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+}
+summary {
+  padding: 12px 0;
+  color: #b9bbc2;
+  font-size: 13px;
+}
+.result.invalid summary {
+  color: #ffad94;
+}
+pre {
+  padding: 14px;
+  border-radius: 6px;
+  background: #1b1d20;
+  white-space: pre-wrap;
+  font:
+    13px/1.75 Consolas,
+    monospace;
+  max-height: 39vh;
+  overflow: auto;
+}
+footer {
+  justify-content: space-between;
+  min-height: 31px;
+  gap: 16px;
+  padding: 5px var(--pad);
+  font-size: 12px;
+  background: #161719;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+#hint {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#status {
+  color: var(--accent);
+  font-weight: 600;
+  flex-shrink: 0;
+  max-width: 65%;
+}
+#materials {
+  margin-top: 16px;
+}
+.guide,
+.films .bar {
+  flex-wrap: wrap;
+}
+#filter {
+  flex: 1;
+}
+#nodes nav {
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+}
+#nodes button,
+.films button {
+  white-space: normal;
+  text-align: left;
+  justify-content: start;
+}
+.films {
+  margin-top: 14px;
+}
+dialog {
+  border: 1px solid #46484c;
+  border-radius: 13px;
+  background: #202124;
+  color: #fff;
+  max-width: min(92vw, 420px);
+  padding: 24px;
+  box-shadow: 0 15px 80px #0006;
+}
+dialog nav {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+dialog::backdrop {
+  background: #08090bc4;
+}
+.still,
+.empty-image {
+  overflow: hidden;
+  position: relative;
+  display: block;
+  container-type: size;
+  pointer-events: none;
+  background: #17191c;
+}
+.still:before {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: max(100cqh, 56.28cqw);
+  width: max(100cqw, 177.78cqh);
+  background-image: var(--sheet);
+  background-size: calc(101.9% * var(--cells)) calc(101.9% * var(--cells));
+  background-position: var(--sx) var(--sy);
+}
+.empty-image {
+  display: grid;
+  place-items: center;
+  color: var(--dim);
+  font-size: 13px;
+}
+img.illustration {
+  object-fit: cover;
+  pointer-events: none;
+}
+.drawer .layout {
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-areas: 'rail screen';
+}
+.drawer .inspector {
+  grid-area: unset;
+  display: none;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(350px, 100%);
+  box-shadow: -16px 0 64px #0008;
+  z-index: 5;
+}
+.drawer.editing .inspector {
+  display: block;
+}
+#close-edit {
+  font-size: 22px;
+}
+.revisions {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+  flex: none;
+}
+.revisions button {
+  padding: 7px;
+  color: #d9dce3;
+}
+header .logo {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+header .logo svg {
+  width: 21px;
+  height: 21px;
+}
+header .identity,
+header nav,
+header #state {
+  flex: none;
+}
+header nav #report.primary {
+  margin-left: 8px;
+}
+header nav button.primary {
+  padding: 8px 12px;
+}
+#project {
+  max-width: 16vw;
+}
+#blank:hover {
+  color: #ffac9e;
+}
+header #export-draft,
+#save {
+  color: #efeff2;
+  border: 1px solid #414349;
+  border-radius: 7px;
+}
+button.primary:enabled:hover,
+.transport button:enabled:hover,
+dialog nav button:last-child:enabled:hover {
+  background: color-mix(in srgb, var(--accent, var(--gold)), white 28%);
+  color: #111316;
+}
+button:enabled:active {
+  filter: brightness(0.88);
+}
+#state[data-changed] {
+  color: #fed393;
+}
+#state[data-changed]::before {
+  background: currentColor;
+}
+.inspector :is(input:not([type='range']), select, textarea):hover {
+  border-color: #565a63;
+}
+.inspector :is(input:not([type='range']), select, textarea):focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.library > .bar h2 {
+  white-space: nowrap;
+}
+.empty-desk {
+  padding: 40px 8px;
+  display: grid;
+  gap: 12px;
+  place-items: center;
+  margin: auto;
+  text-align: center;
+}
+.empty-desk > svg {
+  width: 46px;
+  height: 46px;
+  color: var(--accent);
+}
+.empty-desk strong {
+  font-size: 17px;
+}
+.empty-desk button:first-of-type {
+  background: var(--tint);
+  color: var(--accent);
+}
+dialog.handoff {
+  width: 740px;
+  max-width: 95vw;
+  padding: 20px 24px;
+  background: #1b1d21;
+}
+.handoff > .bar {
+  justify-content: space-between;
+  min-height: 32px;
+  margin-bottom: 4px;
+}
+.handoff .bar button {
+  background: transparent;
+  color: var(--muted);
+  padding: 8px;
+}
+.handoff .bar button:hover {
+  color: white;
+  background: #ffffff0f;
+}
+.handoff textarea {
+  margin-top: 16px;
+  resize: none;
+  height: min(47dvh, 550px);
+  line-height: 1.85;
+  font-family: Consolas, 'Microsoft YaHei UI', monospace;
+  padding: 14px;
+}
+.handoff nav {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.handoff nav small {
+  margin-right: auto;
+}
+@media (max-width: 1050px) {
+  header nav button svg {
+    display: none;
+  }
+  header {
+    gap: 8px;
+  }
+  header .kicker,
+  header #project {
+    display: none;
+  }
+  header nav {
+    gap: 2px;
+  }
+}
+@media (max-width: 895px) {
+  header nav button.primary,
+  header nav button {
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+  header nav #report.primary {
+    margin-left: 2px;
+  }
+  header .logo {
+    width: 28px;
+    height: 28px;
+  }
+  .revisions {
+    padding-left: 4px;
+  }
+  .revisions button {
+    padding: 5px;
+  }
+}
+@media (max-width: 760px) {
+  header nav button {
+    flex: 1;
+  }
+  header .revisions {
+    margin-left: auto;
+  }
+  header #state {
+    margin-left: 0;
+  }
+  header nav {
+    gap: 5px;
+  }
+  header .identity {
+    flex: 0 1 auto;
+  }
+  header h1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  header #blank {
+    margin: 0;
+  }
+  header #save {
+    margin: 0;
+  }
+  header .revisions {
+    border: none;
+    padding-left: 0;
+  }
+  header .revisions button {
+    padding: 6px;
+  }
+}
+@media (max-width: 390px) {
+  header nav button,
+  header nav button.primary {
+    padding-inline: 4px;
+  }
+}
+
+.stage,
+.ad,
+.frame,
+.retake-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #090a0c;
+  border-radius: 8px;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.stage {
+  max-height: 55vh;
+}
+.composition,
+.composition > .illustration,
+.frame > .illustration,
+.retake-frame > .illustration,
+.ad > .illustration,
+.take > .illustration {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  display: block;
+}
+.composition > .illustration,
+.frame > .illustration,
+.retake-frame > .illustration,
+.ad > .illustration {
+  z-index: -1;
+}
+.plate,
+.copy {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12% 5% 5%;
+  background: linear-gradient(transparent, #040509cd);
+  pointer-events: none;
+  color: #fff;
+}
+.plate strong,
+.copy strong,
+.retake-frame strong {
+  font-size: clamp(21px, 2vw, 38px);
+  line-height: 1.35;
+  font-weight: 650;
+  text-wrap: balance;
+  letter-spacing: 0.03em;
+}
+.plate span {
+  color: #f0eeec;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.counter,
+.light,
+.slate,
+.retake-frame > span:not(.illustration) {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 10px;
+  background: #08090bc2;
+  color: #fcfcfc;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.light {
+  left: auto;
+  right: 16px;
+  max-width: 60%;
+  font-size: 12px;
+}
+.guides .composition:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(100% - 1px), #ffffff57 0) 0 0/33.333% 100%,
+    linear-gradient(transparent calc(100% - 1px), #ffffff57 0) 0 0/100% 33.333%;
+}
+[data-view='code-film'] .guides .composition:after {
+  display: none;
+}
+.guides .safe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 88%;
+  max-width: 92%;
+  border: 1px dashed #f6f1e65c;
+  box-shadow: 0 0 0 1600px #06081042;
+}
+.transport {
+  margin: 14px 0;
+  gap: 12px;
+}
+.transport button {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.transport input {
+  flex: 1;
+  height: 18px;
+}
+.transport output {
+  color: var(--accent);
+}
+.timebar,
+.scale {
+  justify-content: space-between;
+}
+.timebar {
+  margin: 10px 0 7px;
+}
+.timebar small {
+  letter-spacing: 0.03em;
+  font-size: 12px;
+}
+.tape {
+  position: relative;
+  padding-top: 10px;
+  background: repeating-linear-gradient(90deg, #42454a 0 1px, transparent 1px 2%) no-repeat 0 0/100% 6px;
+  --lane: 46px;
+}
+.track {
+  overflow: clip;
+  position: relative;
+  height: var(--lane);
+}
+.track button {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+  height: 100%;
+  border-radius: 5px;
+  background: #23252a;
+  border-right: 2px solid #111214;
+  font-size: 12px;
+  color: #dcdee3;
+  gap: 8px;
+}
+.track button b {
+  font:
+    12px Consolas,
+    monospace;
+  z-index: 1;
+}
+.track button span:not(.illustration) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 1;
+}
+.track button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.track .illustration {
+  width: 72px;
+  height: 100%;
+  flex: none;
+  margin-left: -10px;
+}
+.needle {
+  position: absolute;
+  top: 0;
+  bottom: -3px;
+  width: 2px;
+  background: var(--accent);
+  pointer-events: none;
+  box-shadow: 0 0 5px #0009;
+  z-index: 2;
+}
+.needle:before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--accent);
+}
+[data-view='code-film'] .stage {
+  background: #0e1020;
+}
+[data-view='code-film'] .plate {
+  padding-bottom: 6%;
+}
+[data-view='code-film'] .composition svg {
+  transform: scale(calc(1 + var(--phase) * 0.12));
+}
+[data-view='code-film'] .tape {
+  --lane: 54px;
+}
+[data-view='product'] .stage {
+  max-height: 59vh;
+}
+[data-view='product'] .composition .illustration {
+  filter: brightness(var(--exposure, 100%));
+  transform-origin: var(--mx, 50%) var(--my, 50%);
+  transition: transform 0.2s;
+}
+.magnify .composition .illustration {
+  transform: scale(1.85);
+}
+.magnify .stage {
+  cursor: zoom-out;
+}
+[data-view='product'] .plate {
+  padding-top: 10%;
+  padding-bottom: 4%;
+}
+[data-view='product'] .plate strong {
+  font-size: 23px;
+}
+[data-view='product'] .tape {
+  --lane: 64px;
+}
+[data-view='storyboard'] .stage {
+  aspect-ratio: 2.17;
+}
+.clean :is(.plate, .light, .counter) {
+  display: none;
+}
+[data-view='storyboard'] .tape,
+[data-view='trailer'] .tape {
+  --lane: 64px;
+}
+[data-view='trailer'] .stage {
+  border-radius: 2px;
+  aspect-ratio: 2.3;
+}
+[data-view='trailer'] .plate strong {
+  font-size: clamp(26px, 3vw, 58px);
+  font-style: italic;
+  letter-spacing: 0.1em;
+}
+[data-view='trailer'] .track button:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #e6b897 0 3px, #2e2932 3px 6px);
+}
+[data-view='subtitle'] .plate {
+  align-items: center;
+  text-align: center;
+  padding-bottom: 4%;
+  text-shadow: 0 1px 4px #000;
+}
+[data-view='subtitle'] .plate strong {
+  font-size: clamp(20px, 1.8vw, 32px);
+}
+[data-language='原文'] .plate span,
+[data-language='译文'] .plate strong {
+  display: none;
+}
+[data-language='译文'] .plate span {
+  font-size: 22px;
+}
+[data-view='subtitle'] #list button {
+  border-radius: 2px;
+  border-bottom-color: #36383d;
+}
+[data-view='subtitle'] .tape {
+  --lane: 37px;
+}
+[data-view='subtitle'] .stage {
+  aspect-ratio: 2.12;
+}
+[data-view='subtitle'] .tabs button {
+  color: var(--accent);
+}
+[data-view='mv'] .composition {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  padding: 7%;
+  isolation: isolate;
+}
+[data-view='mv'] .composition {
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 5%;
+  text-shadow: 0 2px 8px #000;
+}
+[data-view='mv'] .composition .illustration {
+  filter: brightness(0.69);
+}
+[data-view='mv'] .composition strong {
+  font-size: 36px;
+  letter-spacing: 0.25em;
+  color: white;
+}
+[data-view='mv'] .composition small {
+  font:
+    600 14px Consolas,
+    monospace;
+  letter-spacing: 0.1em;
+  color: #fff;
+}
+[data-view='mv'] .plate,
+[data-view='lesson'] .plate {
+  display: none;
+}
+.beats {
+  display: flex;
+  gap: 7px;
+  margin-top: 9px;
+}
+.beats i {
+  width: 20px;
+  height: 6px;
+  border-radius: 4px;
+  background: #dedbff66;
+}
+.beats i.hit {
+  background: white;
+  box-shadow: 0 0 12px #fff;
+}
+.rhythm {
+  display: flex;
+  align-items: stretch;
+  height: 24px;
+  gap: 2px;
+  background: linear-gradient(90deg, #c1b9ff 0 var(--pos, 0%), #313540 var(--pos, 0%));
+}
+.rhythm button {
+  flex: 1;
+  border-radius: 0;
+  border-inline: 1px solid #101113;
+  padding: 0;
+}
+.rhythm button.first {
+  background: #deb9ff66;
+}
+[data-view='lesson'] .stage {
+  background: linear-gradient(135deg, #16382f, #112421);
+  aspect-ratio: 1.7;
+}
+[data-view='lesson'] .composition {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8%;
+  gap: 12px;
+}
+[data-view='lesson'] .composition small {
+  color: #a5e6ce;
+  font:
+    15px Consolas,
+    monospace;
+  letter-spacing: 0.2em;
+}
+[data-view='lesson'] .composition strong {
+  font-size: clamp(32px, 3vw, 60px);
+  font-weight: 600;
+}
+[data-view='lesson'] .composition p {
+  font-size: 17px;
+  color: #d7e7e1;
+}
+[data-view='lesson'] .composition button {
+  border: 1px solid #96b4a8;
+  margin-top: 18px;
+}
+[data-view='lesson'] .counter {
+  left: auto;
+  right: 15px;
+}
+.annotation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.annotate .annotation {
+  touch-action: none;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+[data-view='title-motion'] .stage {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font:
+    600 clamp(31px, 4vw, 78px)/1.45 'Songti SC',
+    'STSong',
+    'SimSun',
+    serif;
+  padding: 6%;
+  background-image: radial-gradient(ellipse at 58% 0, #d0ae7742, transparent 75%);
+}
+[data-view='title-motion'] .stage:before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border: 1px solid currentColor;
+  opacity: 0.38;
+}
+.swatches {
+  display: inline-flex;
+  margin: 18px 12px 0 0;
+  flex-wrap: wrap;
+}
+.swatches button {
+  padding: 11px 20px;
+}
+.swatches button[aria-pressed='true'] {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.transport input[type='range'] {
+  appearance: none;
+  background: linear-gradient(to right, var(--accent) 0 var(--progress, 0%), #41454e var(--progress, 0%) 100%)
+    no-repeat center/100% 4px;
+}
+.transport input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.transport input[type='range']:active::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.compare {
+  display: grid;
+  gap: 10px;
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.take,
+.waiting {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.68;
+  background: #23252a;
+  overflow: hidden;
+  border-radius: 7px;
+  padding: 0;
+  text-align: left;
+  isolation: isolate;
+}
+.take .illustration {
+  pointer-events: none;
+}
+.slate {
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.ring {
+  position: absolute;
+  width: 29%;
+  aspect-ratio: 1.86;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  border: 2px solid #ffcf76;
+  border-radius: 50%;
+  box-shadow: 0 0 7px #17110f4d;
+}
+.waiting {
+  padding: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.difference {
+  margin-right: auto;
+  color: var(--accent);
+  padding-left: 12px;
+  border-left: 1px solid #4a4a48;
+  font-size: 16px;
+}
+.compare.wipe {
+  display: block;
+  max-width: min(100%, 88vh);
+  margin: auto;
+}
+.wipe .take {
+  width: 100%;
+  aspect-ratio: 16/9;
+  pointer-events: none;
+}
+.wipe .take:nth-child(2) {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--split));
+}
+.wipe .take:nth-child(2) .slate {
+  left: auto;
+  right: 14px;
+}
+.wipe:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--split);
+  bottom: 30px;
+  border-left: 2px solid white;
+  pointer-events: none;
+}
+.wipe input {
+  display: block;
+  height: 26px;
+  margin: 4px 0 0;
+  width: 100%;
+}
+.matches {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 17px;
+}
+.match-line {
+  display: grid;
+  grid-template-columns: minmax(88px, 14%) 1fr 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  background: #18191c;
+}
+.match-line + .match-line {
+  border-top: 1px solid var(--line);
+}
+.match-line > span {
+  font-size: 15px;
+  color: #dbdcdf;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.match-line:has(.changed) {
+  background: var(--tint);
+}
+.match-line input:not([type='range']) {
+  border: none;
+  border-left: 1px solid #484847;
+  background: transparent;
+  border-radius: 0;
+  font-size: 15px;
+  padding-left: 18px;
+}
+.match-line input:not([type='range']):is(:hover, :focus-visible) {
+  background: #1011157d;
+}
+.match-line input.changed:not([type='range']) {
+  color: var(--accent);
+  font-weight: 600;
+}
+.alert-dot {
+  border-radius: 100%;
+  width: 19px;
+  height: 19px;
+  text-align: center;
+  background: var(--accent);
+  color: #211c18;
+}
+[data-view='continuity'] .thumb {
+  aspect-ratio: 1.82;
+}
+[data-view='continuity'] .item-label small {
+  display: none;
+}
+[data-view='continuity'] #list button {
+  padding: 5px 5px 9px;
+}
+[data-view='continuity'] #list .item-label b {
+  font-size: 15px;
+}
+[data-view='continuity'] .index {
+  margin-left: 6px;
+}
+[data-view='continuity'] .monitor > .bar {
+  min-height: 74px;
+}
+[data-view='continuity'] #stage-name {
+  font-size: 23px;
+}
+.card {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  justify-content: start;
+  white-space: normal;
+  text-align: left;
+  border: 1px solid #303135;
+  background: #1b1c20;
+  padding: 0;
+  overflow: hidden;
+}
+.part {
+  display: grid;
+  gap: 5px;
+  padding: 13px 16px;
+}
+.part strong {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #e9e9e9;
+}
+.part small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.story-map,
+.lineup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 17px;
+}
+.episode {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.episode .card {
+  width: 100%;
+  gap: 0;
+}
+.episode-cover {
+  position: relative;
+  isolation: isolate;
+}
+.episode-cover .illustration {
+  aspect-ratio: 2.45;
+  width: 100%;
+  display: block;
+}
+.episode-cover b {
+  position: absolute;
+  bottom: 10px;
+  left: 15px;
+  font:
+    600 24px/1.4 Consolas,
+    monospace;
+  letter-spacing: 0.06em;
+  color: white;
+  text-shadow: 0 2px 5px #000;
+}
+.episode .part + .part {
+  border-top: 1px solid #ffffff0e;
+}
+.episode .part {
+  grid-template-columns: 45px 1fr;
+  align-items: baseline;
+}
+.episode button:not(.card) {
+  margin-top: 9px;
+  color: var(--accent);
+}
+.pending {
+  padding: 14px;
+  display: inline-block;
+  color: #ffcf90;
+}
+.ad {
+  aspect-ratio: 1.85;
+}
+.copy {
+  justify-content: center;
+  padding: 6%;
+  align-items: start;
+  top: 0;
+  background: linear-gradient(90deg, #100c09d4, transparent 78%);
+  color: white;
+}
+.copy small {
+  color: #ece3ca;
+  letter-spacing: 0.15em;
+}
+.copy strong {
+  width: 52%;
+  font-size: clamp(24px, 2.6vw, 48px);
+  font-weight: 620;
+  margin: 9px 0;
+}
+.copy span {
+  padding: 6px 15px;
+  background: #f8efe1;
+  color: #31281f;
+  border-radius: 4px;
+  margin-top: 16px;
+}
+.sheet {
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  overflow: hidden;
+  background: linear-gradient(135deg, #392e2a, #19191c);
+  border-radius: 9px;
+}
+.sheet > .illustration {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  max-height: 60vh;
+}
+.sheet .still:before {
+  transform: translate(-57%, -50%);
+}
+.sheet .still[data-frame='7']:before {
+  transform: translate(-50%, -50%);
+}
+.bio {
+  padding: clamp(17px, 2.2vw, 42px);
+}
+.bio > small {
+  color: var(--accent);
+  font:
+    13px Consolas,
+    monospace;
+  letter-spacing: 0.1em;
+}
+.bio h3 {
+  font-size: 38px;
+  letter-spacing: 0.12em;
+  margin: 8px 0 18px;
+}
+.bio .part {
+  padding: 12px 0;
+  border-top: 1px solid #ffffff1f;
+}
+.people {
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.people button {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+}
+.people button .illustration {
+  width: 45px;
+  height: 42px;
+  display: block;
+  border-radius: 3px;
+}
+.lineup button > .illustration {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.14;
+}
+.lineup button strong {
+  font-size: 22px;
+  margin: 13px 15px 0;
+}
+.lineup button span:not(.illustration) {
+  margin: 0 15px 18px;
+  color: var(--muted);
+}
+.paper {
+  background: #f3efe6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 13px;
+  width: min(100%, 750px);
+  margin: auto;
+}
+.comic {
+  position: relative;
+  border: 2px solid #111;
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 0;
+}
+.comic.wide {
+  grid-column: 1/-1;
+  aspect-ratio: 3.4;
+}
+.comic .illustration {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.comic span:not(.illustration) {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  background: #f5f3e9;
+  color: #101112;
+  padding: 4px 10px;
+  border: 1px solid;
+}
+.comic strong {
+  position: absolute;
+  right: 7%;
+  top: 7%;
+  max-width: 83%;
+  white-space: normal;
+  padding: 10px 13px;
+  background: white;
+  border: 2px solid #141417;
+  border-radius: 50%;
+  color: #171819;
+}
+.comic[aria-pressed='true'] {
+  outline: 3px solid #d7912f;
+  outline-offset: 1px;
+}
+.paper.silent strong {
+  display: none;
+}
+.frame {
+  margin: 0 auto 14px;
+  display: block;
+  padding: 0;
+  touch-action: none;
+  cursor: crosshair;
+  border-radius: 4px;
+}
+.crop {
+  position: absolute;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 3000px #050810ab;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 33%,
+      #ffffff77 33.2%,
+      transparent 33.5%,
+      transparent 66%,
+      #ffffff77 66.2%,
+      transparent 66.5%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 33%,
+      #ffffff77 33.2%,
+      transparent 33.5%,
+      transparent 66%,
+      #ffffff77 66.2%,
+      transparent 66.5%
+    );
+}
+[data-view='social'] .people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+}
+[data-view='social'] .people button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.output-frame {
+  height: 95px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.rendition {
+  position: relative;
+  overflow: hidden;
+  height: 93px;
+  max-width: 100%;
+}
+.people button .rendition .illustration {
+  max-width: none;
+  border-radius: 0;
+}
+.floor-tools {
+  justify-content: center;
+  margin-bottom: 12px;
+}
+[data-view='blocking'] canvas {
+  display: block;
+  max-width: 100%;
+  margin: auto auto 12px;
+  border-radius: 6px;
+}
+[data-view='blocking'] .preview {
+  text-align: center;
+}
+
+[data-view='subtitle'] {
+  --rail: clamp(242px, 22vw, 365px);
+}
+[data-view='subtitle'] .layout {
+  grid-template-areas: 'rail screen' 'rail tools';
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-rows: max-content max-content;
+  overflow: auto;
+}
+[data-view='subtitle'] .library {
+  grid-row: 1/3;
+  position: sticky;
+  top: 0;
+  max-height: calc(100vh - 91px);
+}
+[data-view='subtitle'] #list button .thumb {
+  display: none;
+}
+[data-view='subtitle'] .stage {
+  max-width: 850px;
+  margin: auto;
+  max-height: 40vh;
+}
+[data-view='subtitle'] .inspector {
+  padding: 0 var(--pad);
+  border-top: 1px solid var(--line);
+}
+[data-view='subtitle'] .cells {
+  grid-template-columns: 1fr 1fr 2fr 2fr;
+}
+[data-view='subtitle'] .cells label,
+[data-view='subtitle'] .fields label {
+  grid-column: span 1;
+}
+[data-view='subtitle'] .cells textarea {
+  height: 58px;
+}
+[data-view='subtitle'] .cells input {
+  height: 58px;
+}
+[data-view='subtitle'] .monitor {
+  overflow: visible;
+}
+.ribbon .layout {
+  grid-template-columns: minmax(0, 1fr) var(--tools);
+  grid-template-areas: 'screen tools' 'rail tools';
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+:is(
+    [data-view='storyboard'],
+    [data-view='mv'],
+    [data-view='ugc'],
+    [data-view='trailer'],
+    [data-view='blocking']
+  )
+  .layout {
+  grid-template-areas: 'rail tools' 'screen tools';
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.ribbon .library {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 102px;
+  padding: 10px var(--pad);
+  border-block: 1px solid var(--line);
+  position: relative;
+}
+.ribbon .library > .bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+  flex: none;
+  align-content: center;
+}
+.ribbon #list {
+  flex: 1;
+  flex-direction: row;
+  overflow: auto;
+}
+.library:has(> .bar) #list:empty {
+  display: none;
+}
+.ribbon #list button {
+  width: clamp(154px, 16vw, 275px);
+  flex: none;
+  padding: 7px 9px;
+  gap: 6px;
+}
+:is([data-view='product'], [data-view='storyboard'], [data-view='cast'], [data-view='trailer'])
+  #list
+  button:has(.thumb) {
+  grid-template-columns: 64px 1fr auto;
+  width: clamp(180px, 19vw, 320px);
+}
+:is([data-view='product'], [data-view='storyboard'], [data-view='cast'], [data-view='trailer']) #list .thumb {
+  grid-column: auto;
+  aspect-ratio: 1.14;
+}
+:is([data-view='product'], [data-view='storyboard'], [data-view='cast'], [data-view='trailer']) #list .index {
+  position: absolute;
+  left: 12px;
+  bottom: 11px;
+  color: white;
+  background: #0009;
+  padding: 1px 3px;
+  border-radius: 3px;
+}
+:is([data-view='product'], [data-view='storyboard'], [data-view='cast'], [data-view='trailer']) .stage {
+  max-height: 46vh;
+}
+[data-view='product'] .stage {
+  max-height: 48vh;
+}
+:is([data-view='mv'], [data-view='ugc'], [data-view='title-motion']) .stage {
+  max-height: 47vh;
+}
+[data-view='campaign'] .ad {
+  max-height: 46vh;
+}
+[data-view='assets'] .layout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas: 'screen' 'rail';
+}
+[data-view='assets'] .library {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px var(--pad);
+  border-top: 1px solid var(--line);
+}
+[data-view='assets'] #list {
+  flex-direction: row;
+  overflow: auto;
+}
+[data-view='assets'] #list button {
+  width: 180px;
+  flex: none;
+}
+[data-view='blocking'] .library .bar #add,
+.library .bar:has(.number) #add {
+  grid-column: 1/-1;
+}
+[data-view='blocking'] .index {
+  color: #96d6cf;
+}
+[data-view='social'] .frame {
+  max-height: 44vh;
+  max-width: 100%;
+}
+[data-view='series'] .library .thumb {
+  aspect-ratio: 2.35;
+}
+[data-view='lesson'] .index,
+[data-view='title-motion'] .index {
+  font:
+    25px Georgia,
+    serif;
+}
+[data-view='lesson'] .layout {
+  grid-template-columns: var(--rail) minmax(0, 1fr) var(--tools);
+}
+[data-view='retake'] .layout {
+  grid-template-areas: 'tools screen rail';
+  grid-template-columns: var(--tools) minmax(0, 1fr) var(--rail);
+}
+[data-view='retake'] .inspector {
+  border-right: 1px solid var(--line);
+}
+[data-view='retake'] .library {
+  border-left: 1px solid var(--line);
+}
+[data-view='retake'] .thumb {
+  aspect-ratio: 2.7;
+}
+[data-view='trailer'] .layout {
+  grid-template-columns: var(--tools) minmax(0, 1fr);
+  grid-template-areas: 'tools rail' 'tools screen';
+}
+[data-view='trailer'] .inspector {
+  border-right: 1px solid var(--line);
+}
+[data-view='cast'] .layout {
+  grid-template-columns: var(--tools) minmax(0, 1fr);
+  grid-template-areas: 'tools screen' 'tools rail';
+}
+[data-view='cast'] .people {
+  justify-content: center;
+}
+[data-view='title-motion'] .fields label:has([type='color']) {
+  grid-column: span 1;
+}
+[data-view='ugc'] .inspector .cells label:first-child textarea {
+  font-size: 18px;
+  height: 120px;
+}
+[data-view='mv'] .rhythm {
+  margin-block: 6px;
+}
+#materials:not([hidden]) {
+  font-size: 13px;
+}
+.layout:has(.library[style]) #materials {
+  margin: 0;
+}
+main.ribbon .library {
+  position: static;
+}
+main.ribbon #materials {
+  border: none;
+  margin: 0;
+}
+main.ribbon #materials[open] {
+  position: absolute;
+  right: 7%;
+  top: 3%;
+  width: min(420px, 80vw);
+  z-index: 8;
+  padding: 15px 18px;
+  border: 1px solid #43444a;
+  border-radius: 12px;
+  max-height: 86%;
+  overflow: auto;
+  background: #1c1e22;
+  box-shadow: 0 14px 75px #000b;
+}
+main.ribbon #materials summary {
+  white-space: nowrap;
+}
+main.focus .layout {
+  display: block;
+  overflow: auto;
+}
+main.focus .monitor {
+  max-width: 1550px;
+  margin: auto;
+  overflow: visible;
+}
+main.focus .stage,
+main.focus .ad {
+  max-height: 69vh;
+  max-width: 1200px;
+  margin: auto;
+}
+@media (max-width: 1130px) {
+  main {
+    --rail: 183px;
+    --tools: 250px;
+    --pad: 14px;
+  }
+  .library {
+    padding-inline: 8px;
+  }
+  .inspector {
+    padding-inline: 12px;
+  }
+  .kicker {
+    display: none;
+  }
+  .row-tools button {
+    font-size: 11px;
+  }
+  .match-line {
+    padding: 8px;
+    gap: 4px;
+  }
+  .match-line input:not([type='range']) {
+    padding-left: 9px;
+    font-size: 13px;
+  }
+  .match-line > span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 940px) {
+  main {
+    --tools: 230px;
+    --rail: 145px;
+  }
+  #project {
+    display: none;
+  }
+  h1 {
+    font-size: 17px;
+  }
+  header {
+    gap: 6px;
+  }
+  header nav button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .library .bar {
+    flex-wrap: wrap;
+    padding-block: 9px;
+  }
+  .library .bar h2 {
+    font-size: 13px;
+  }
+  .label,
+  small {
+    font-size: 11px;
+  }
+  .drawer .layout {
+    grid-template-columns: 166px 1fr;
+  }
+  .compare {
+    gap: 6px;
+  }
+  .slate {
+    top: 6px;
+    left: 6px;
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  #controls button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  #stage-name {
+    font-size: 16px;
+  }
+  [data-view='continuity'] #stage-name {
+    font-size: 19px;
+  }
+  [data-view='continuity'] .difference {
+    font-size: 13px;
+  }
+  [data-view='continuity'] .monitor > .bar {
+    min-height: 60px;
+  }
+  .match-line > span svg {
+    display: none;
+  }
+  .stats {
+    gap: 5px;
+  }
+  .stats div {
+    padding-right: 7px;
+  }
+  .stats div + div {
+    padding-left: 7px;
+  }
+  .transport {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .stats b {
+    font-size: 13px;
+  }
+  [data-view='subtitle'] .cells {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  [data-view='subtitle'] .cells input {
+    height: auto;
+  }
+  .plate strong {
+    font-size: 19px;
+  }
+  .plate span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  main {
+    height: auto;
+    min-height: 100dvh;
+    display: block;
+    --pad: 14px;
+  }
+  main[data-view] .layout {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  header nav {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  #blank {
+    margin-right: auto;
+  }
+  main[data-view] .library {
+    display: block;
+    order: 0;
+    width: 100%;
+    padding: 0 12px 9px;
+    max-height: none;
+    min-height: auto;
+    position: relative;
+    overflow: visible;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  main[data-view] .library > .bar {
+    position: static;
+    display: flex;
+    min-height: 40px;
+    gap: 10px;
+    padding-block: 6px;
+  }
+  main[data-view] .library #list {
+    display: flex;
+    flex-direction: row;
+    overflow: auto;
+    padding-bottom: 2px;
+  }
+  main[data-view] .library #list button {
+    flex: 0 0 168px;
+    padding: 8px;
+    gap: 4px;
+  }
+  main[data-view] #list button:has(.thumb) {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+  }
+  main[data-view] #list button .thumb {
+    grid-column: 1;
+    width: 44px;
+    aspect-ratio: 1;
+  }
+  main[data-view] #list button:has(.thumb) .index {
+    display: none;
+  }
+  .item-label b {
+    font-size: 13px;
+  }
+  .monitor {
+    order: 1;
+    padding-bottom: 6px;
+    overflow: visible;
+    width: 100%;
+  }
+  .inspector {
+    order: 2;
+    border: 0;
+    border-top: 1px solid var(--line);
+    width: 100%;
+    padding: 0 14px 17px;
+  }
+  .inspector > .bar {
+    position: static;
+  }
+  .drawer .inspector {
+    position: fixed;
+    top: 0;
+    max-height: 100dvh;
+  }
+  main.ribbon #materials[open] {
+    position: static;
+    width: 100%;
+    margin: 8px 0;
+  }
+  main .monitor > .bar {
+    padding-block: 12px;
+    gap: 6px;
+  }
+  #controls {
+    flex: auto;
+  }
+  .metrics {
+    padding: 9px 0;
+  }
+  [data-view='subtitle'] .stage,
+  [data-view='storyboard'] .stage,
+  [data-view='trailer'] .stage,
+  .stage {
+    aspect-ratio: 1.64;
+    max-height: none;
+  }
+  [data-view='ugc'] .composition strong {
+    font-size: min(7vw, var(--prompt-size, 28px));
+  }
+  [data-view='lesson'] .composition p {
+    font-size: 13px;
+  }
+  [data-view='lesson'] .composition strong {
+    font-size: 22px;
+  }
+  [data-view='mv'] .composition strong {
+    font-size: 24px;
+  }
+  .copy {
+    padding: 4%;
+  }
+  .copy strong {
+    font-size: 18px;
+    margin: 4px 0;
+  }
+  .copy p {
+    font-size: 12px;
+  }
+  .copy span {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+  .ad {
+    aspect-ratio: 1.5;
+  }
+  .sheet {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sheet > .illustration {
+    min-height: 230px;
+  }
+  .bio {
+    padding: 13px;
+  }
+  .bio h3 {
+    font-size: 24px;
+    margin: 0;
+  }
+  .part {
+    padding: 6px 0;
+  }
+  .part strong {
+    font-size: 13px;
+  }
+  .compare .take {
+    aspect-ratio: 1.45;
+  }
+  .slate {
+    padding: 4px;
+    max-width: 90%;
+    font-size: 10px;
+  }
+  .match-line {
+    grid-template-columns: 50px 1fr 1fr 12px;
+  }
+  .match-line > span {
+    font-size: 12px;
+  }
+  .match-line input:not([type='range']) {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .alert-dot {
+    width: 13px;
+    height: 13px;
+    font-size: 10px;
+  }
+  .plate {
+    padding-bottom: 4%;
+  }
+  .plate strong {
+    font-size: 17px;
+  }
+  .track .illustration {
+    width: 30px;
+  }
+  .count,
+  .length,
+  .timebar {
+    font-size: 11px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  #status {
+    max-width: 100%;
+  }
+  .swatches button {
+    padding: 8px 12px;
+  }
+  .paper {
+    padding: 6px;
+    gap: 4px;
+  }
+  .comic strong {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .comic span:not(.illustration) {
+    font-size: 10px;
+    bottom: 3px;
+    left: 5px;
+    padding: 3px;
+  }
+}
+main.focus[data-view] .library,
+main.focus[data-view] .inspector {
+  display: none;
+}
+@media (min-width: 761px) and (max-height: 690px) {
+  header {
+    height: 48px;
+  }
+  main.ribbon .library {
+    min-height: 74px;
+    padding-block: 5px;
+  }
+  .ribbon #list button {
+    padding-block: 4px;
+  }
+  main[data-view] .monitor > .bar {
+    min-height: 48px;
+    padding-block: 6px;
+  }
+  main.ribbon .stage {
+    max-height: min(44vh, calc(100dvh - 272px));
+  }
+  main[data-view='continuity'] .compare:not(.wipe) {
+    max-width: min(100%, 151vh);
+    margin-inline: auto;
+  }
+  .matches {
+    margin-top: 9px;
+  }
+  .match-line {
+    padding: 3px 10px;
+  }
+  .match-line input:not([type='range']) {
+    padding-block: 6px;
+  }
+  .transport {
+    margin-block: 8px;
+  }
+  main.focus[data-view] .stage {
+    max-height: 65vh;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  input,
+  select,
+  textarea {
+    transition:
+      background-color 0.16s,
+      color 0.16s,
+      border-color 0.16s;
+  }
+  .inspector,
+  .compare,
+  .sheet,
+  .paper,
+  .story-map,
+  .ad,
+  .stage {
+    animation: reveal 0.2s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.65;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+[data-view='lesson'] {
+  & .stage {
+    container-type: size;
+    background-color: #eef5eb;
+    background-image:
+      linear-gradient(#63887412 1px, transparent 1px), linear-gradient(90deg, #63887412 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #123932;
+    min-height: 285px;
+  }
+  & .stage .composition {
+    display: flex;
+    align-items: stretch;
+    justify-content: start;
+    padding: 3.7cqh 5cqw;
+    gap: 1.6cqh;
+    overflow: auto;
+  }
+  & .stage .counter {
+    display: none;
+  }
+  & .lesson-top,
+  & .lesson-nav,
+  & .lesson-sim,
+  & .lesson-review-title,
+  & .lesson-review-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  & .lesson-top {
+    color: #386b5d;
+    font-size: clamp(11px, 3cqh, 18px);
+    font-weight: 600;
+  }
+  & .lesson-top span:first-child {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  & .lesson-top span:last-child {
+    white-space: nowrap;
+    flex: none;
+    font-family: Consolas, monospace;
+  }
+  & .composition h3 {
+    font-size: clamp(21px, 7cqh, 55px);
+    line-height: 1.26;
+    letter-spacing: 0.03em;
+  }
+  & .lesson-model,
+  & .lesson-plain {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 122px;
+  }
+  & .lesson-model svg {
+    width: 100%;
+    height: 0;
+    flex: 1;
+    stroke: none;
+  }
+  & .lesson-sim {
+    font-size: clamp(12px, 3.1cqh, 20px);
+    width: min(100%, 112cqh);
+    font-weight: 600;
+    color: #336456;
+  }
+  & .lesson-sim input {
+    flex: 1;
+    accent-color: #057965;
+    min-width: 42px;
+    margin: 0;
+  }
+  & .lesson-sim output {
+    font: inherit;
+  }
+  & .lesson-plain {
+    gap: 1.8cqh;
+    text-align: center;
+    font-size: clamp(15px, 4cqh, 32px);
+    min-height: max-content;
+  }
+  & .lesson-plain > span {
+    font: italic 11cqh Georgia;
+    color: #328469;
+  }
+  & .composition .lesson-cue {
+    display: flex;
+    gap: 2cqw;
+    align-items: baseline;
+    background: #163f39;
+    border-radius: 8px;
+    padding: 2.6cqh 3cqw;
+    margin-top: 1.2cqh;
+    flex: none;
+  }
+  & .lesson-cue b {
+    font-size: clamp(11px, 3cqh, 19px);
+    color: #92ebc8;
+    white-space: nowrap;
+    flex: none;
+  }
+  & .composition .lesson-cue p {
+    color: #fffdf1;
+    font-size: clamp(14px, 4cqh, 35px);
+    font-weight: 530;
+    line-height: 1.48;
+    white-space: pre-line;
+  }
+  & .composition .lesson-cue .lesson-key {
+    color: #afeacc;
+    margin-top: 0.4em;
+  }
+  & .lesson-cue.lesson-asking b {
+    color: #ffcd91;
+  }
+  & .lesson-cue button {
+    margin: 0;
+    color: white;
+  }
+  & .composition > img.reference {
+    position: static;
+    object-fit: contain;
+    flex: 1;
+    min-height: 120px;
+    height: 0;
+  }
+  & .lesson-nav {
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  & .lesson-nav button:not(.primary) {
+    border: 1px solid #414549;
+  }
+  & .lesson-count {
+    margin-right: auto;
+    color: var(--muted);
+    font:
+      13px Consolas,
+      monospace;
+  }
+  & .lesson-start {
+    color: var(--accent);
+    background: var(--tint);
+  }
+  & .lesson-reviewing > :not(.lesson-review),
+  &.lesson-live
+    :is(header, footer, .library, .inspector, .transport, .timebar, .tape, .metrics, .result, #focus) {
+    display: none !important;
+  }
+  & .lesson-reviewing .lesson-review {
+    display: block;
+  }
+  & .lesson-review-title {
+    padding: 14px 0;
+    color: var(--accent);
+  }
+  & .lesson-review-row {
+    border-top: 1px solid var(--line);
+    padding: 13px 0;
+    white-space: pre-wrap;
+  }
+  & .lesson-review-row button {
+    color: var(--accent);
+    white-space: normal;
+    text-align: left;
+    padding-inline: 0;
+  }
+  & .lesson-review-row > button {
+    flex: none;
+    padding: 8px 12px;
+    background: var(--tint);
+  }
+  & .lesson-review-row details {
+    border: none;
+    margin: 0;
+    color: var(--muted);
+  }
+  & .lesson-review-row summary {
+    padding: 4px 0;
+  }
+  & .lesson-help {
+    margin-left: auto;
+    color: var(--muted);
+  }
+  & .cells label {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  & .cells textarea {
+    min-height: 42px;
+    height: 74px;
+  }
+  & .cells label:first-child textarea {
+    height: 42px;
+    font-weight: 600;
+  }
+  & .setting {
+    padding-block: 10px;
+  }
+  & .references {
+    margin-bottom: 12px;
+  }
+  & .references button {
+    color: var(--accent);
+  }
+  & .timebar {
+    display: none;
+  }
+  & .transport {
+    margin-block: 10px;
+  }
+  & .tape {
+    --lane: 38px;
+  }
+  &.lesson-live,
+  &.lesson-live .layout {
+    display: block;
+    height: 100dvh;
+    overflow: auto;
+  }
+  &.lesson-live .monitor {
+    margin: auto;
+    max-width: 1440px;
+  }
+  &.lesson-live .stage {
+    height: calc(100dvh - 150px);
+    max-height: none;
+  }
+  &.lesson-live .lesson-nav {
+    justify-content: center;
+    gap: 14px;
+  }
+  &.lesson-live .lesson-count {
+    margin-right: 0;
+  }
+  &.lesson-live .lesson-nav button {
+    font-size: 16px;
+    padding: 10px 18px;
+  }
+  & .annotation {
+    z-index: 1;
+  }
+  @media (max-height: 690px) and (min-width: 761px) {
+    & .stage {
+      min-height: 250px;
+      max-height: 50vh;
+    }
+    & .lesson-nav {
+      margin-top: 6px;
+    }
+    & .metrics {
+      padding-block: 7px;
+    }
+    & .transport {
+      margin-block: 6px;
+    }
+    & .tape {
+      --lane: 32px;
+    }
+  }
+  @media (max-width: 940px) {
+    & .monitor > .bar #stage-name {
+      display: none;
+    }
+    & .lesson-sim span {
+      display: none;
+    }
+    & #controls {
+      justify-content: flex-start;
+      gap: 3px;
+    }
+    & .lesson-nav {
+      gap: 5px;
+    }
+    & .lesson-nav button,
+    &.lesson-live .lesson-nav button {
+      font-size: 12px;
+      padding: 7px;
+    }
+    &.lesson-live .lesson-nav {
+      gap: 5px;
+    }
+    & #controls button {
+      padding-inline: 5px;
+    }
+    & .lesson-count {
+      font-size: 11px;
+    }
+    & .stage {
+      min-height: 300px;
+    }
+    & .lesson-model svg {
+      min-height: 110px;
+    }
+    & .lesson-top span:last-child {
+      font-size: 10px;
+    }
+  }
+  @media (max-width: 760px) {
+    &.lesson-live .stage {
+      height: min(75dvh, 115vw);
+    }
+    & .lesson-start svg {
+      display: none;
+    }
+    & .lesson-live .composition {
+      overflow: auto;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .lesson-copy {
+      animation: reveal 0.2s ease-out;
+    }
+  }
+}
+[data-view='lesson'] {
+  & .lesson-sim output {
+    color: #235b4a;
+  }
+  & .lesson-model svg {
+    touch-action: none;
+  }
+  & .lesson-error {
+    color: #ffbd94;
+    background: #542d2755;
+    white-space: normal;
+    text-align: left;
+    margin-bottom: 8px;
+  }
+  & [aria-invalid='true'] {
+    border-color: #ffbd94;
+  }
+  &.lesson-live .lesson-error {
+    display: none;
+  }
+  @media (min-width: 761px) and (max-height: 690px) {
+    & .stage {
+      max-height: max(248px, calc(100dvh - 324px));
+      min-height: 248px;
+    }
+    & .lesson-model {
+      min-height: 102px;
+    }
+    & .lesson-model svg {
+      min-height: 84px;
+    }
+  }
+}
+
+</style></head><body><main id="app"></main><script>(() => {
+  // src/studio.ts
+  var tools = {
+    "code-film": ["动效编排", "镜头", "节奏预演", "cut", "#bba5ff", "M8 5L2 12l6 7M16 5l6 7-6 7M14 3l-4 18"],
+    product: [
+      "拍摄清单",
+      "卖点",
+      "灯光与机位",
+      "cut",
+      "#ffbf88",
+      "M4 7l8-4 8 4v10l-8 4-8-4ZM4 7l8 4 8-4M12 11v10"
+    ],
+    storyboard: ["分镜序列", "镜头", "分镜监视器", "cut", "#8dd9f0", "M3 4h18v16H3zM3 9h18M9 9v11M5 6h2m3 0h2"],
+    series: ["剧集目录", "集", "剧情脉络", "board", "#d5adff", "M3 6h6v5H3zM15 13h6v5h-6zM9 8h7v5M6 11v5h9"],
+    ugc: ["提词稿", "段落", "滚动排练", "read", "#a9e6b6", "M4 5h16v12H4zM8 21h8M12 17v4M8 9h8M8 13h5"],
+    campaign: [
+      "创意素材",
+      "组合",
+      "变体对照",
+      "board",
+      "#ffbc92",
+      "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"
+    ],
+    cast: [
+      "角色目录",
+      "角色",
+      "人物档案",
+      "read",
+      "#fbbca4",
+      "M7 8a5 5 0 1 0 10 0 5 5 0 1 0-10 0M3 21q1-7 9-7t9 7"
+    ],
+    comic: ["画格顺序", "画格", "分格排版", "board", "#ffe085", "M3 3h18v18H3zM3 10h18M14 10l-4 11"],
+    continuity: ["场次记录", "场记", "接戏检查", "board", "#ffbe86", "M3 4h7v16H3zM14 4h7v16h-7zM7 12h10"],
+    mv: ["段落编排", "乐段", "节拍监视器", "cut", "#acafff", "M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"],
+    subtitle: ["字幕列表", "字幕", "双语预览", "cut", "#9cd4ff", "M3 4h18v16H3zM6 12h3m3 0h6M6 16h7m3 0h2"],
+    lesson: [
+      "课程大纲",
+      "步骤",
+      "演示课件",
+      "read",
+      "#a1dec3",
+      "M2 8l10-5 10 5-10 5zM6 11v6l6 3 6-3v-6M22 8v8"
+    ],
+    trailer: [
+      "剪辑清单",
+      "片段",
+      "预告片段",
+      "cut",
+      "#ffac85",
+      "M3 4h18v16H3zM8 4v16M16 4v16M3 9h5m8 0h5M3 15h5m8 0h5"
+    ],
+    social: ["输出版本", "画幅", "安全取景", "board", "#a6dfff", "M6 2v16h16M2 6h16v16M10 10h4v4h-4z"],
+    assets: ["素材目录", "素材", "选片看板", "board", "#9ee3d4", "M3 5h6l2 3h10v12H3zM7 13h10M7 16h5"],
+    "title-motion": ["标题序列", "标题", "字效预演", "cut", "#e5cca3", "M3 8V4h18v4M12 4v16M8 20h8"],
+    blocking: [
+      "调度对象",
+      "标记",
+      "俯视场地",
+      "board",
+      "#98dec4",
+      "M3 3h18v18H3zM8 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16 14l-2 4h4z"
+    ],
+    retake: ["重拍清单", "区间", "区间核对", "board", "#f8ab9e", "M3 6v12m18-12v12M3 12h18M8 9h7v6H8z"]
+  };
+  function studio(id) {
+    const [list, unit, stage, mode, accent, path] = tools[id];
+    return { list, unit, stage, mode, accent, path };
+  }
+  function caption(id, row) {
+    const title = row[id === "comic" ? 1 : ["subtitle", "retake"].includes(id) ? 2 : 0];
+    return title?.trim() || "暂未填写";
+  }
+  function icon(path) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const line = document.createElementNS(svg.namespaceURI, "path");
+    line.setAttribute("d", path);
+    svg.append(line);
+    return svg;
+  }
+  function el(tag, text = "", css = "") {
+    const item = document.createElement(tag);
+    item.className = css;
+    item.textContent = text;
+    return item;
+  }
+  function button(label, click, path) {
+    const b = el("button", label);
+    if (path) b.prepend(icon(path));
+    b.onclick = click;
+    return b;
+  }
+  var pad = (n) => String(n).padStart(2, "0");
+  var svgButtons = {
+    sample: "M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z",
+    save: "M4 3h13l4 4v14H4zM8 3v6h8V3M8 21v-8h9v8",
+    send: "M4 4h8M4 4v16h16v-8M11 13L21 3M14 3h7v7",
+    add: "M12 4v16M4 12h16",
+    expand: "M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5",
+    up: "M5 15l7-7 7 7",
+    down: "M5 9l7 7 7-7",
+    copy: "M8 8h12v13H8zM4 16V3h11",
+    remove: "M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7",
+    settings: "M3 7h7m4 0h7M3 17h12m4 0h2M10 4h4v6h-4zM15 14h4v6h-4z",
+    play: "M7 4l12 8-12 8z",
+    pause: "M8 5v14M16 5v14"
+  };
+
+  // src/handoff.ts
+  function readDraft(text, desk) {
+    const d = JSON.parse(text);
+    const strings = (r, n) => Array.isArray(r) && r.length === n && r.every((s) => typeof s === "string");
+    if (!strings(d.values, desk.inputs.length) || !Array.isArray(d.rows) || d.rows.length > 120 || !d.rows.every((r) => strings(r, desk.columns.length)))
+      throw Error("无效的草稿结构");
+    return d;
+  }
+  var canDownload = () => !window.omni && (window.top === window || window.name === "omni-local-review");
+  function download(name, text) {
+    const a = el("a");
+    a.download = name;
+    const type = name.endsWith(".json") ? "application/json" : name.endsWith(".csv") ? "text/csv;charset=utf-8" : "text/plain;charset=utf-8";
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3e4);
+  }
+  function handoff(app, name, result, file, allowDownload) {
+    const modal = el("dialog", "", "handoff");
+    modal.setAttribute("aria-label", "交付预览");
+    const top = el("div", "", "bar"), nav = el("nav");
+    const close = button("", () => modal.close(), "M6 6l12 12M6 18L18 6");
+    close.setAttribute("aria-label", "关闭交付预览");
+    top.append(el("h2", name + " · 交付预览"), close);
+    const note = el(
+      "small",
+      result.invalid ? "请先修正以下问题，再交付。" : result.stats.map((x) => x.label + " " + x.value).join("　")
+    );
+    const area = el("textarea");
+    area.value = result.output;
+    area.readOnly = true;
+    area.setAttribute("aria-label", "输出全文");
+    const feedback = el("small", result.output.length + " 字符");
+    feedback.setAttribute("role", "status");
+    const copy = button(
+      "复制全文",
+      async () => {
+        area.select();
+        try {
+          await navigator.clipboard.writeText(area.value);
+          feedback.textContent = "已复制";
+        } catch {
+          feedback.textContent = document.execCommand("copy") ? "已复制" : "已全选，按 Ctrl+C 复制";
+        }
+      },
+      svgButtons.copy
+    );
+    nav.append(feedback);
+    if (allowDownload && !result.invalid && area.value.trim())
+      nav.append(button("导出 " + file, () => download(file, area.value), "M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"));
+    nav.append(copy);
+    modal.append(top, note, area, nav);
+    modal.onclose = () => modal.remove();
+    app.append(modal);
+    modal.showModal();
+  }
+
+  // src/tools.ts
+  function stat(label, value, progress) {
+    return { label, value: String(value), progress };
+  }
+  var num = (s, fallback = 0) => Number.isFinite(Number(s)) && +s > 0 ? Math.min(+s, 1e6) : fallback;
+  var round = (n) => Number(n.toFixed(2));
+  var time = (n) => round(n) + "s";
+  function clock(n, ms = false) {
+    const v = Math.round(1e3 * Math.max(n, 0));
+    const pair = (x) => String(Math.floor(x)).padStart(2, "0");
+    return pair(v / 36e5) + ":" + pair(v / 6e4 % 60) + ":" + pair(v / 1e3 % 60) + (ms ? "," + String(v % 1e3).padStart(3, "0") : "");
+  }
+
+  // src/edits.ts
+  function snapshot({ rows, values, selected }) {
+    return { rows: rows.slice(), cells: rows.map((r) => r.slice()), values: values.slice(), selected };
+  }
+  var equal = (a, b) => a.length === b.length && a.every((s, i) => s === b[i]);
+  function editHistory() {
+    let entries = [];
+    let index = -1;
+    let typing;
+    let last = 0;
+    function record(state, input) {
+      const current = entries[index];
+      if (current && current.rows.length === state.rows.length && equal(current.values, state.values) && state.rows.every((row, i) => row === current.rows[i] && equal(row, current.cells[i]))) {
+        current.selected = state.selected;
+        return;
+      }
+      const now = performance.now();
+      if (current && input && input === typing?.deref() && now - last < 800) {
+        entries[index] = snapshot(state);
+      } else {
+        entries.length = index + 1;
+        entries.push(snapshot(state));
+        if (entries.length > 50) entries.shift();
+        index = entries.length - 1;
+      }
+      last = now;
+      typing = input ? new WeakRef(input) : void 0;
+    }
+    function move(by) {
+      const next2 = entries[index + by];
+      if (!next2) return;
+      typing = void 0;
+      index += by;
+      next2.rows.forEach((row, i) => row.splice(0, row.length, ...next2.cells[i]));
+      return { rows: next2.rows.slice(), values: next2.values.slice(), selected: next2.selected };
+    }
+    return {
+      record,
+      move,
+      get canUndo() {
+        return index > 0;
+      },
+      get canRedo() {
+        return index + 1 < entries.length;
+      },
+      start(state) {
+        entries = [snapshot(state)];
+        index = 0;
+        typing = void 0;
+      }
+    };
+  }
+
+  // src/media.ts
+  var media = {
+    storyboard: ["film", [0, 1, 2]],
+    continuity: ["film", [3, 5, 4]],
+    series: ["film", [8, 7, 6]],
+    cast: ["film", [6, 7]],
+    subtitle: ["film", [5, 2, 0]],
+    social: ["film", [1]],
+    retake: ["film", [6, 8, 5]],
+    assets: ["film", [5, 8, 0]],
+    product: ["commerce", [0, 1, 2]],
+    campaign: ["commerce", [3, 2]],
+    ugc: ["commerce", [3, 2, 1]],
+    trailer: ["fantasy", [0, 1, 2]],
+    mv: ["fantasy", [3]],
+    comic: ["comic", [0, 1, 2, 3]]
+  };
+  var sheetFor = (id) => media[id]?.[0];
+  function sampleFrame(id, index) {
+    const item = media[id];
+    if (!item || index < 0) return;
+    const [sheet, frames] = item;
+    const n = sheet === "film" ? 3 : 2, pos = frames[index % frames.length];
+    const shot = document.createElement("span");
+    shot.className = "illustration still";
+    shot.setAttribute("role", "img");
+    shot.setAttribute("aria-label", "示例画面");
+    shot.style.setProperty("--cells", String(n));
+    shot.style.setProperty("--sx", pos % n * 100 / (n - 1) + "%");
+    shot.style.setProperty("--sy", Math.floor(pos / n) * 100 / (n - 1) + "%");
+    shot.dataset.frame = String(pos);
+    return shot;
+  }
+
+  // src/references.ts
+  function references(id, host, notify, repaint, files) {
+    const previews2 = /* @__PURE__ */ new Map();
+    const shared = [];
+    const key = (row) => id === "social" ? shared : row;
+    const input = el("input");
+    input.type = "file";
+    input.accept = "image/png,image/jpeg,image/webp";
+    input.hidden = true;
+    const choose = button("选参考图", () => input.click());
+    const clear = button("移除", () => {
+      if (current) {
+        files.delete(key(current));
+        discard(key(current));
+        repaint();
+      }
+    });
+    const label = el("small", "参考图仅用于本次预览，不上传，不存入草稿。");
+    host.append(input, choose, clear, label);
+    let current;
+    function discard(row) {
+      const url = previews2.get(row);
+      if (url) URL.revokeObjectURL(url);
+      previews2.delete(row);
+    }
+    let sequence2 = 0;
+    async function load(file) {
+      const row = current, ticket = ++sequence2;
+      if (!row || !file) return;
+      if (file.size > 12 * 1024 * 1024 || !["image/png", "image/jpeg", "image/webp"].includes(file.type))
+        return notify("请选择 12 MB 以内的 PNG、JPEG 或 WebP 图片。");
+      const url = URL.createObjectURL(file);
+      const test = new Image();
+      test.src = url;
+      try {
+        await test.decode();
+      } catch {
+        URL.revokeObjectURL(url);
+        notify("图片无法读取，请更换文件。");
+        return;
+      }
+      if (row !== current || ticket !== sequence2) {
+        URL.revokeObjectURL(url);
+        return;
+      }
+      discard(key(row));
+      files.set(key(row), file);
+      previews2.set(key(row), url);
+      repaint();
+    }
+    input.onchange = () => {
+      void load(input.files?.[0]);
+      input.value = "";
+    };
+    choose.title = "选择或拖入 PNG、JPEG、WebP，最大 12 MB";
+    host.ondragover = (e) => {
+      if (!e.dataTransfer?.types.includes("Files")) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "copy";
+      host.classList.add("receiving");
+    };
+    host.ondragleave = (e) => {
+      if (!(e.relatedTarget instanceof Node && host.contains(e.relatedTarget)))
+        host.classList.remove("receiving");
+    };
+    host.ondrop = (e) => {
+      e.preventDefault();
+      host.classList.remove("receiving");
+      if (e.dataTransfer?.files.length !== 1) return notify("请一次拖入一张参考图。");
+      void load(e.dataTransfer.files[0]);
+    };
+    return (rows, selected, frames) => {
+      current = rows[selected];
+      for (const row of previews2.keys()) if (row !== shared && !rows.includes(row)) discard(row);
+      for (const row of rows) {
+        const id2 = key(row), file = files.get(id2);
+        if (file && !previews2.has(id2)) previews2.set(id2, URL.createObjectURL(file));
+      }
+      host.hidden = !current || id !== "code-film" && !sheetFor(id);
+      clear.hidden = !current || !previews2.has(key(current));
+      label.hidden = clear.hidden;
+      choose.textContent = clear.hidden ? "选参考图" : "更换参考图";
+      return (i) => {
+        const src = previews2.get(key(rows[i]));
+        if (!src) return sampleFrame(id, frames.get(rows[id === "social" ? 0 : i]) ?? -1);
+        const img = el("img", "", "illustration reference");
+        img.src = src;
+        img.alt = "本机参考图";
+        img.draggable = false;
+        return img;
+      };
+    };
+  }
+
+  // src/scenery.ts
+  function picture(reference, i) {
+    const node = reference(i);
+    if (node) return node;
+    return el("span", "未选参考图", "empty-image illustration");
+  }
+  function artwork(content, label, view = "0 0 800 450") {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", view);
+    s.setAttribute("role", "img");
+    s.setAttribute("aria-label", label);
+    s.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    s.classList.add("illustration");
+    s.innerHTML = content;
+    return s;
+  }
+  function gradient(name, colors, vertical = true) {
+    return '<linearGradient id="' + name + '" x2="' + (vertical ? 0 : 1) + '" y2="' + (vertical ? 1 : 0) + '">' + colors.map((c, i) => '<stop offset="' + i / (colors.length - 1) + '" stop-color="' + c + '"/>').join("") + "</linearGradient>";
+  }
+  function motionArt(index, thumbnail = false) {
+    const scene = index % 3;
+    const layers = thumbnail ? 12 : 46;
+    const rays = Array.from({ length: layers }, (_, i) => {
+      const u = i / layers;
+      if (scene === 0)
+        return `<ellipse cx="400" cy="194" rx="${186 + 215 * u}" ry="${42 + 73 * u}" transform="rotate(${-19 + 41 * u} 400 194)" opacity="${0.82 - 0.74 * u}"/>`;
+      if (scene === 1)
+        return `<path d="M-20 ${305 + u * 66} C198 ${342 - u * 298} 307 ${28 + u * 490} 492 ${178 + u * 38} S740 ${43 + u * 260} 853 ${21 + u * 9}" opacity="${1 - 0.67 * u}"/>`;
+      return `<ellipse cx="400" cy="213" rx="${124 + 188 * u}" ry="${156 - 79 * u}" transform="rotate(${u * 117} 400 213)" opacity="${0.2 + 0.66 * u}"/>`;
+    }).join("");
+    const art = artwork(
+      `<defs>
+    ${gradient("sky", ["#050a18", "#101b41", "#202457", "#090e26"])}
+    ${gradient("silk", ["#3338ad", "#6791fe", "#b7fcff", "#e3e8ff", "#be96fc", "#4651ba"], false)}
+    <radialGradient id="halo"><stop stop-color="#deefff"/><stop offset=".25" stop-color="#6cbeff"/><stop offset=".45" stop-color="#4e67ff" stop-opacity=".52"/><stop offset="1" stop-color="#335fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="core" cx=".31" cy=".16" r=".84"><stop stop-color="#ffffff"/><stop offset=".12" stop-color="#aff1ff"/><stop offset=".36" stop-color="#4789fc"/><stop offset=".66" stop-color="#1b2eb2"/><stop offset=".82" stop-color="#282487"/><stop offset=".96" stop-color="#9a83ff"/><stop offset="1" stop-color="#fbeeff"/></radialGradient>
+    <radialGradient id="rim"><stop offset=".7" stop-color="#a6dfff" stop-opacity="0"/><stop offset=".93" stop-color="#a6dfff" stop-opacity=".23"/><stop offset="1" stop-color="#e2faff"/></radialGradient>
+    <pattern id="stars" width="137" height="101" patternUnits="userSpaceOnUse" fill="#bbdcff"><circle cx="21" cy="49" r=".9"/><circle cx="119" cy="23" r=".65"/><circle cx="59" cy="84" r=".6"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <rect width="800" height="450" fill="url(#stars)" opacity=".56"/>
+  <ellipse cx="400" cy="188" rx="328" ry="270" fill="url(#halo)" opacity="${scene === 0 ? 1 : 0.48}"/>
+  <g class="cf-strands" stroke="url(#silk)" stroke-width="${thumbnail ? 2.5 : 1.08}" fill="none">${rays}</g>
+  ${scene === 0 ? `<g class="cf-globe">
+  <circle cx="400" cy="194" r="93" fill="url(#core)"/>
+  <circle cx="400" cy="194" r="93" fill="url(#rim)"/>
+  <ellipse cx="400" cy="194" rx="105" ry="44" transform="rotate(-27 400 194)" stroke="url(#silk)" stroke-width="1.5" fill="none"/>
+  <path d="M325 138Q398 57 474 138Q408 76 325 138" fill="#fff" opacity=".65"/></g>` : ""}
+  <g class="cf-tracer" fill="none" stroke="#ecffff" stroke-dasharray="1 99" stroke-linecap="round" stroke-width="4" opacity=".94">
+  ${scene === 1 ? '<path d="M-20 305 C198 342 307 28 492 178 S740 43 853 21" pathLength="100"/>' : '<ellipse cx="400" cy="194" rx="238" ry="62" transform="rotate(-9 400 194)" pathLength="100"/>'}
+  </g>`.replace(/(id="|url\(#)/g, "$1" + (thumbnail ? "thumb" + index : "screen")),
+      "抽象动效示意"
+    );
+    art.classList.add(["cf-sphere", "cf-wave", "cf-ring"][scene]);
+    return art;
+  }
+
+  // src/monitorTools.ts
+  function monitorTools(id, controls, stage, values, change) {
+    const root = stage.parentElement;
+    function toggle(label, name, initial = false) {
+      const node = button(label, () => apply(!root.classList.contains(name)));
+      function apply(on) {
+        root.classList.toggle(name, on);
+        node.setAttribute("aria-pressed", String(on));
+      }
+      controls.append(node);
+      apply(initial);
+    }
+    switch (id) {
+      case "code-film": {
+        toggle("安全框", "guides", true);
+        const ease = el("select");
+        ease.setAttribute("aria-label", "预演缓动");
+        for (const label of ["平滑", "匀速", "急停"]) ease.add(new Option(label, label));
+        ease.value = root.dataset.ease || "平滑";
+        ease.onchange = () => {
+          root.dataset.ease = ease.value;
+        };
+        controls.append(ease);
+        break;
+      }
+      case "product": {
+        toggle("细节放大", "magnify");
+        const light = el("input");
+        light.type = "range";
+        light.min = "50";
+        light.max = "145";
+        light.value = "100";
+        light.setAttribute("aria-label", "预览亮度");
+        light.oninput = () => stage.style.setProperty("--exposure", light.value + "%");
+        controls.append(icon("M12 2v2m0 16v2M2 12h2m16 0h2M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"), light);
+        stage.onpointermove = (e) => {
+          const box = stage.getBoundingClientRect();
+          stage.style.setProperty("--mx", (e.clientX - box.left) / box.width * 100 + "%");
+          stage.style.setProperty("--my", (e.clientY - box.top) / box.height * 100 + "%");
+        };
+        break;
+      }
+      case "storyboard":
+        toggle("构图线", "guides");
+        toggle("隐藏标注", "clean");
+        break;
+      case "ugc": {
+        toggle("镜像", "mirror");
+        const scale = el("input");
+        scale.type = "range";
+        scale.min = "26";
+        scale.max = "76";
+        scale.value = "44";
+        scale.setAttribute("aria-label", "提词字号");
+        scale.oninput = () => stage.style.setProperty("--prompt-size", scale.value + "px");
+        controls.append(el("small", "字号"), scale);
+        break;
+      }
+      case "subtitle": {
+        const modes = ["双语", "原文", "译文"];
+        for (const mode of modes) {
+          const b = button(mode, () => {
+            root.dataset.language = mode;
+            for (const item of controls.children) item.setAttribute("aria-pressed", String(item === b));
+          });
+          b.setAttribute("aria-pressed", String((root.dataset.language || "双语") === mode));
+          controls.append(b);
+        }
+        break;
+      }
+      case "mv": {
+        const bpm = el("b", num(values[1], 120) + " BPM");
+        const tap = button("点按测速", () => {
+          const now = performance.now();
+          if (now - (taps.at(-1) ?? 0) > 2e3) taps.length = 0;
+          taps.push(now);
+          if (taps.length > 8) taps.shift();
+          if (taps.length > 1) {
+            const speed = Math.round(6e4 * (taps.length - 1) / (now - taps[0]));
+            if (speed >= 30 && speed <= 300) {
+              bpm.textContent = speed + " BPM";
+              apply.disabled = false;
+            }
+          } else {
+            bpm.textContent = "继续点按";
+            apply.disabled = true;
+          }
+        });
+        const taps = [];
+        const apply = button("采用", () => {
+          values[1] = bpm.textContent.split(" ")[0];
+          change();
+        });
+        apply.disabled = true;
+        controls.append(bpm, tap, apply);
+        break;
+      }
+      case "lesson":
+        toggle("演示画笔", "annotate");
+        const overlay = el("canvas");
+        overlay.width = 1280;
+        overlay.height = 720;
+        overlay.className = "annotation";
+        stage.append(overlay);
+        const ctx = overlay.getContext("2d");
+        ctx.strokeStyle = "#e79552";
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
+        const point = (e) => [e.offsetX * 1280 / overlay.clientWidth, e.offsetY * 720 / overlay.clientHeight];
+        overlay.onpointerdown = (e) => {
+          overlay.setPointerCapture(e.pointerId);
+          ctx.beginPath();
+          ctx.moveTo(...point(e));
+        };
+        overlay.onpointermove = (e) => {
+          if (overlay.hasPointerCapture(e.pointerId)) {
+            ctx.lineTo(...point(e));
+            ctx.stroke();
+          }
+        };
+        controls.append(button("擦除", () => ctx.clearRect(0, 0, 1280, 720)));
+    }
+  }
+
+  // views/continuity.ts
+  var checks = ["光线", "道具位置", "服化"];
+  function changes(a, b) {
+    return checks.map((_, j) => a[j + 1].trim() !== b[j + 1].trim());
+  }
+  function sequence(rows) {
+    const last = /* @__PURE__ */ new Map();
+    const records = rows.map((row, i) => {
+      const scene = row[0].trim();
+      const previous = last.get(scene);
+      if (scene) last.set(scene, i);
+      const diff = previous === void 0 ? [] : changes(rows[previous], row);
+      const missing = row.some((v) => !v.trim());
+      return { scene, previous, diff, missing };
+    });
+    return { records, scenes: last.size };
+  }
+
+  // src/continuity.ts
+  var paths = [
+    "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0",
+    "M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10",
+    "M8 3a4 4 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5Z"
+  ];
+  var photo = "M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0";
+  var next = "M4 12h16m-6-6 6 6-6 6";
+  var check = "M5 12l4 4L19 6";
+  var sessions = /* @__PURE__ */ new WeakMap();
+  function labelled(label, run, path) {
+    const b = button("", run, path);
+    b.title = label;
+    b.setAttribute("aria-label", label);
+    return b;
+  }
+  function continuity(board) {
+    const { root, controls, rows, selected, select, change } = board;
+    const app = root.closest("main");
+    const get = (query) => app.querySelector(query);
+    get("#hint").textContent = window.omni ? "草稿需手动保存 · 参考图仅在本次预览中可用。" : "Enter 确认 · Esc 取消修改 · 核对单按拍摄顺序导出，参考图仅供本次预览。";
+    const session = sessions.get(rows) ?? {};
+    sessions.set(rows, session);
+    const { records } = sequence(rows);
+    const name = records[selected].scene;
+    const group = records.flatMap((r, i) => name && name === r.scene ? [i] : []);
+    const pos = group.indexOf(selected);
+    const pinned = session.pair?.map((r) => rows.indexOf(r));
+    const pair = pinned?.includes(selected) && pinned.every((i) => group.includes(i)) ? pinned : pos > 0 ? [group[pos - 1], selected] : [selected, ...group.slice(1, 2)];
+    const [a, b] = pair;
+    const dual = pair.length === 2;
+    session.pair = dual ? pair.map((i) => rows[i]) : void 0;
+    const diff = dual ? changes(rows[a], rows[b]) : [];
+    const count = diff.filter(Boolean).length;
+    const table = el("div", "", "matches");
+    table.classList.toggle("solo", !dual);
+    function focus(query) {
+      root.querySelector(query)?.focus({ preventScroll: true });
+    }
+    function switchPair(first, second, index, query) {
+      session.pair = [rows[first], rows[second]];
+      select(index);
+      focus(query);
+    }
+    function editScene() {
+      if (app.classList.contains("focus")) get("#focus").click();
+      if (!app.classList.contains("editing")) get("#edit").click();
+      get("#rows input").focus();
+    }
+    function another() {
+      if (!name) return editScene();
+      if (rows.length >= 120) return get("#add").click();
+      const index = rows.push([name, "", "", ""]) - 1;
+      session.pair = [rows[group.at(-1)], rows[index]];
+      change(index);
+      focus('[data-cell="1-1"]');
+      get("#list [aria-current=true]").scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    app.querySelectorAll("#list > button").forEach((item, i) => {
+      const role = pair.indexOf(i);
+      const r = records[i];
+      const mark = r.diff.filter(Boolean).length;
+      const meta = item.querySelector("small");
+      meta.textContent = mark ? mark + " 处差异" : r.missing ? "待补录" : r.previous !== void 0 ? "记录一致" : rows[i][1];
+      if (mark) meta.className = "flagged";
+      if (role >= 0) item.append(el("span", role ? "B" : "A", "pair-id"));
+    });
+    const info = el("div", "", "scene-id");
+    info.append(el("strong", name || "未命名场景"), el("small", name ? group.length + " 次拍摄" : "待登记"));
+    controls.append(info);
+    const compare = drawMonitor(board, pair, diff, session, another);
+    const tools2 = el("div", "", "check-tools");
+    tools2.append(el("h3", "现场核对"));
+    const missing = checks.filter((_, j) => pair.some((i) => !rows[i][j + 1].trim())).length;
+    if (dual) {
+      const status = count ? count + " 处差异" : missing ? missing + " 项待补录" : "记录一致";
+      let cursor = 0;
+      const jump = button(
+        status,
+        () => {
+          const candidates = Array.from(table.querySelectorAll("input")).filter((cell) => {
+            if (!cell.value.trim()) return true;
+            const [side, field] = cell.dataset.cell.split("-").map(Number);
+            return side === 1 && diff[field - 1] && rows[a][field].trim();
+          });
+          candidates[cursor++ % candidates.length]?.focus();
+        },
+        count ? "M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6M12 9v6m-3-3h6" : check
+      );
+      jump.className = "difference";
+      jump.disabled = !count && !missing;
+      jump.title = jump.disabled ? "请另行确认参考图" : "逐项定位待核对记录";
+      tools2.append(jump);
+    }
+    const actions = el("div", "", "scene-actions");
+    const pending = records.flatMap(
+      (r, i) => r.diff.some(Boolean) && !(pair.includes(i) && pair.includes(r.previous)) ? [i] : []
+    );
+    if (pending.length) {
+      const index = pending.find((n) => n > (b ?? a)) ?? pending[0];
+      const target = records[index];
+      const jump = button(
+        "下一组差异",
+        () => switchPair(target.previous, index, index, '[data-cell="1-' + (target.diff.indexOf(true) + 1) + '"]'),
+        next
+      );
+      jump.title = target.scene + " · 场次 " + pad(index + 1);
+      actions.append(jump);
+    }
+    if (dual) actions.append(button("续拍同场", another, svgButtons.add));
+    tools2.append(actions);
+    const heads = el("div", "", "check-head");
+    heads.append(el("small", "核对项"));
+    for (const [side, i] of pair.entries()) {
+      const title = el("div", "", "shot-label");
+      title.append(el("b", side ? "B" : "A"));
+      const shotName = (index) => "场次 " + pad(index + 1);
+      if (group.length > 2) {
+        const pick = el("select");
+        pick.setAttribute("aria-label", side ? "选择 B 场次" : "选择 A 场次");
+        pick.dataset.pick = String(side);
+        for (const n of group)
+          if (n !== pair[1 - side]) pick.append(new Option(shotName(n), String(n), false, i === n));
+        pick.onchange = () => {
+          const n = +pick.value;
+          switchPair(side ? a : n, side ? n : b, n, '[data-pick="' + side + '"]');
+        };
+        title.append(pick);
+      } else title.append(el("span", shotName(i)));
+      if (dual) title.append(el("small", side ? "对照" : "基准"));
+      heads.append(title);
+      if (!side && dual)
+        heads.append(
+          labelled(
+            "交换 A、B 场次",
+            () => switchPair(b, a, b, ".check-head button"),
+            "M3 8h18l-4-4m4 12H3l4 4"
+          )
+        );
+    }
+    table.append(heads);
+    checks.forEach((label, j) => {
+      const field = j + 1;
+      const line = el("div", "", "match-line");
+      const caption2 = el("span", label);
+      caption2.prepend(icon(paths[j]));
+      line.append(caption2);
+      if (diff[j]) caption2.dataset.diff = pad(diff.slice(0, field).filter(Boolean).length);
+      for (const [side, i] of pair.entries()) {
+        const cell = el("input");
+        const original = rows[i][field];
+        cell.value = original;
+        cell.dataset.cell = side + "-" + field;
+        cell.placeholder = "填写记录";
+        cell.maxLength = 3500;
+        cell.setAttribute("aria-label", pad(i + 1) + " 场 " + label);
+        cell.title = original;
+        if (diff[j]) cell.className = "changed";
+        editCell(cell, rows[i], field, () => change(i), root, get("#state"));
+        line.append(cell);
+        if (!side && dual) {
+          if (diff[j]) {
+            const use = button("沿用 A", () => {
+              const row = rows[b];
+              row[field] = rows[a][field];
+              change(b);
+              focus(".match-line:nth-child(" + (field + 1) + ")");
+            });
+            use.append(icon(next));
+            use.className = "carry";
+            use.disabled = !rows[a][field].trim();
+            use.setAttribute("aria-label", "沿用 A 的" + label);
+            use.title = use.disabled ? "请先补录 A" : "将 A 的" + label + "填入 B";
+            line.append(use);
+          } else {
+            const mark = el("div", "", "synced");
+            mark.title = original.trim() ? "记录一致" : "均待补录";
+            mark.append(icon(original.trim() ? check : "M6 12h12"));
+            line.append(mark);
+          }
+        }
+      }
+      line.tabIndex = -1;
+      table.append(line);
+    });
+    root.append(compare, tools2, table);
+  }
+  function drawMonitor({ root, controls, rows, selected, reference, select }, pair, diff, session, another) {
+    const dual = pair.length === 2;
+    const name = rows[selected][0].trim();
+    const compare = el("div", "", "compare");
+    function choosePhoto(i) {
+      if (i !== selected) select(i);
+      root.closest("main").querySelector(".references input").click();
+    }
+    const split2 = button("并排", () => switchMode(false), "M2 4h8v16H2zM14 4h8v16h-8z");
+    const wipe = button("滑动对照", () => switchMode(true), "M3 4h18v16H3zM12 1v22M6 12h3m6 0h3");
+    const slider = el("input");
+    slider.type = "range";
+    slider.value = session.split ?? "50";
+    slider.setAttribute("aria-label", "对照分界线");
+    function slide() {
+      session.split = slider.value;
+      compare.style.setProperty("--split", slider.value + "%");
+      slider.setAttribute("aria-valuetext", "A " + slider.value + "%，B " + (100 - Number(slider.value)) + "%");
+    }
+    slider.oninput = slide;
+    function switchMode(on, interactive = true) {
+      session.wipe = on;
+      compare.classList.toggle("wipe", on);
+      split2.setAttribute("aria-pressed", String(!on));
+      wipe.setAttribute("aria-pressed", String(on));
+      slider.hidden = !on;
+      for (const frame of compare.querySelectorAll(".take,.replace-photo")) frame.inert = on;
+      if (on && interactive) slider.focus();
+    }
+    const shots = pair.map((i) => picture(reference, i));
+    const canWipe = dual && shots.every((s) => !s.classList.contains("empty-image"));
+    if (canWipe) {
+      const modes = el("div", "", "modes");
+      modes.append(split2, wipe);
+      controls.append(modes);
+    }
+    for (const [side, i] of pair.entries()) {
+      const shot = shots[side];
+      const empty = shot.classList.contains("empty-image");
+      const frame = button("", () => {
+        if (empty) choosePhoto(i);
+        else {
+          select(i);
+          root.querySelector('.take[data-side="' + side + '"]')?.focus({ preventScroll: true });
+        }
+      });
+      frame.className = "take";
+      frame.dataset.side = String(side);
+      frame.setAttribute("aria-label", (empty ? "选参考图 · " : "") + "选择场次 " + pad(i + 1));
+      const slate = el("span", "", "slate");
+      slate.append(el("b", side ? "B" : "A"), el("span", "场次 " + pad(i + 1)));
+      if (empty) shot.replaceChildren(icon(photo), el("b", "选参考图"), el("small", "仅用于本次对照"));
+      frame.append(shot, slate);
+      const sample = shot.dataset.frame;
+      if (diff[1] && (sample === "3" && rows[i][2] === "信封在桌面右边" || sample === "4" && rows[i][2] === "信封在桌面左边")) {
+        const ring = el("span", "", "ring");
+        ring.style.left = sample === "3" ? "80.5%" : "20%";
+        ring.style.top = sample === "3" ? "79%" : "71%";
+        ring.append(el("b", pad(1 + Number(diff[0]))));
+        ring.title = "定位道具记录";
+        ring.onclick = (e) => {
+          e.stopPropagation();
+          root.querySelector('[data-cell="' + side + '-2"]')?.focus();
+        };
+        frame.append(ring);
+      }
+      compare.append(frame);
+    }
+    if (!dual) {
+      const waiting = el("div", "", "waiting");
+      waiting.append(
+        el("strong", name ? "准备下一次拍摄" : "开始第一条场记"),
+        el("small", name ? "同名场景可逐项核对" : "同名场景会自动配对"),
+        button(name ? "续拍同场" : "填写场景名", another, svgButtons.add)
+      );
+      compare.append(waiting);
+    }
+    for (const [side, i] of pair.entries()) {
+      if (shots[side].classList.contains("empty-image")) continue;
+      const replace = labelled("更换场次 " + pad(i + 1) + " 参考图", () => choosePhoto(i), photo);
+      replace.className = "replace-photo";
+      replace.dataset.side = String(side);
+      compare.append(replace);
+    }
+    const handle = el("span", "", "wipe-handle");
+    handle.append(icon("M9 7l-5 5 5 5m6-10 5 5-5 5"));
+    compare.append(slider, handle);
+    slide();
+    switchMode(canWipe && !!session.wipe, false);
+    return compare;
+  }
+  function editCell(cell, row, field, commit, root, state) {
+    const initial = row[field];
+    let dirty = false;
+    let pointer = false;
+    const refresh = () => {
+      if (!cell.isConnected || !dirty || document.activeElement === cell) return;
+      const target = document.activeElement;
+      const nextCell = target instanceof HTMLElement && root.contains(target) && target.dataset.cell;
+      const carry = target?.closest(".carry")?.getAttribute("aria-label");
+      commit();
+      if (nextCell)
+        root.querySelector('[data-cell="' + nextCell + '"]')?.focus({ preventScroll: true });
+      if (carry) root.querySelector('[aria-label="' + carry + '"]')?.focus({ preventScroll: true });
+    };
+    cell.onfocus = () => {
+      const controller = new AbortController();
+      document.addEventListener(
+        "pointerdown",
+        (event) => {
+          if (!dirty || event.target === cell) return;
+          pointer = true;
+          const up = () => {
+            pointer = false;
+            setTimeout(refresh);
+          };
+          const stop = new AbortController();
+          for (const key of ["pointerup", "pointercancel"])
+            document.addEventListener(
+              key,
+              () => {
+                stop.abort();
+                up();
+              },
+              { once: true, signal: stop.signal, capture: true }
+            );
+        },
+        { signal: controller.signal, capture: true }
+      );
+      cell.onblur = (event) => {
+        controller.abort();
+        if (pointer || !dirty) return;
+        if (event.relatedTarget) setTimeout(refresh);
+        else refresh();
+      };
+    };
+    cell.oninput = () => {
+      dirty = true;
+      row[field] = cell.value;
+      state.textContent = "未保存";
+    };
+    cell.onkeydown = (e) => {
+      if (e.isComposing) return;
+      if (e.key === "Escape" || e.key === "Enter") {
+        if (e.key === "Escape") {
+          row[field] = initial;
+          cell.value = initial;
+        }
+        e.stopPropagation();
+        cell.blur();
+        root.querySelector(".match-line:nth-child(" + (field + 1) + ")")?.focus({ preventScroll: true });
+      }
+    };
+  }
+
+  // src/boards.ts
+  function drawBoard(board) {
+    const { id, root, rows, selected, select, reference, controls } = board;
+    const row = rows[selected];
+    const card = (i, css = "card") => {
+      const b = button("", () => select(i));
+      b.className = css;
+      b.setAttribute("aria-pressed", String(i === selected));
+      return b;
+    };
+    function section(title, body) {
+      const d = el("div", "", "part");
+      d.append(el("small", title), el("strong", body || "待填写"));
+      return d;
+    }
+    switch (id) {
+      case "series": {
+        let filter2 = function(open) {
+          all.setAttribute("aria-pressed", String(!open));
+          unresolved.setAttribute("aria-pressed", String(open));
+          items.forEach((x) => x.hidden = open && !x.hasAttribute("data-open"));
+          empty.hidden = items.some((x) => !x.hidden);
+        };
+        var filter = filter2;
+        const map = el("div", "", "story-map");
+        const all = button("全剧", () => filter2(false)), unresolved = button("未回收", () => filter2(true));
+        const items = [];
+        const empty = el("p", "没有待回收的悬念。");
+        controls.append(all, unresolved);
+        rows.forEach(([conflict, turn, hook, link], i) => {
+          const ep = el("article", "", "episode");
+          const b = card(i);
+          const banner = el("div", "", "episode-cover");
+          banner.append(picture(reference, i), el("b", "EP. " + pad(i + 1)));
+          b.append(banner, section("冲突", conflict), section("反转", turn), section("悬念", hook));
+          ep.append(b);
+          const target = rows.findIndex((r, n) => n > i && +r[3] === i + 1);
+          const prev = +link - 1;
+          if (hook && target < 0) {
+            ep.dataset.open = "";
+            ep.append(el("small", "悬念待回收", "pending"));
+          }
+          if (target >= 0) ep.append(button("第 " + (target + 1) + " 集回收 →", () => select(target)));
+          if (rows[prev] && prev < i)
+            ep.append(button("← 查看第 " + (prev + 1) + " 集的伏笔", () => select(prev)));
+          map.append(ep);
+          items.push(ep);
+        });
+        root.append(map, empty);
+        filter2(false);
+        break;
+      }
+      case "cast": {
+        let show2 = function(wide) {
+          solo.setAttribute("aria-pressed", String(!wide));
+          both.setAttribute("aria-pressed", String(wide));
+          sheet.hidden = people.hidden = wide;
+          contact.hidden = !wide;
+        };
+        var show = show2;
+        const sheet = el("div", "", "sheet"), notes = el("div", "", "bio");
+        notes.append(
+          el("small", "CHARACTER   /   " + pad(selected + 1)),
+          el("h3", row[0] || "未命名角色"),
+          section("外观", row[1]),
+          section("性格", row[2]),
+          section("随身道具", row[3])
+        );
+        sheet.append(picture(reference, selected), notes);
+        root.append(sheet);
+        const people = el("div", "", "people");
+        rows.forEach((r, i) => {
+          const b = card(i);
+          b.append(picture(reference, i), el("b", r[0] || "角色 " + pad(i + 1)));
+          people.append(b);
+        });
+        const contact = el("div", "", "lineup");
+        rows.forEach((r, i) => {
+          const face = card(i);
+          face.append(picture(reference, i), el("strong", r[0] || "未命名"), el("span", r[1]));
+          contact.append(face);
+        });
+        const solo = button("个人档案", () => show2(false)), both = button("角色对照", () => show2(true));
+        controls.append(solo, both);
+        root.append(people, contact);
+        show2(false);
+        break;
+      }
+      case "continuity": {
+        continuity(board);
+        break;
+      }
+    }
+  }
+
+  // src/preview.ts
+  function previews(id, root, rows, values, spans, selected, select, change, reference, controls) {
+    root.replaceChildren();
+    if (id === "blocking" || id === "title-motion") return;
+    if (!spans.length && id !== "subtitle") {
+      drawBoard({ id, root, rows, values, selected, select, change, reference, controls });
+      return;
+    }
+    const timed = id === "subtitle" ? rows.map((r) => ({
+      start: Math.max(0, (+r[0] || 0) + (+values[0] || 0)),
+      end: Math.max(0, (+r[1] || 0) + (+values[0] || 0))
+    })) : null;
+    let elapsed = 0;
+    const clips = rows.map((r, i) => {
+      const start = timed?.[i].start ?? elapsed, end = timed?.[i].end ?? start + spans[i].weight;
+      elapsed = Math.max(elapsed, end);
+      return { start, end };
+    });
+    const total = Number.isFinite(elapsed) ? elapsed : 0;
+    const stamp = (seconds) => {
+      const label = clock(seconds, true).replace(/^00:/, "").replace(",", ".");
+      return id === "subtitle" ? label : label.slice(0, -1);
+    };
+    const stage = el("div", "", "stage");
+    const timebar = el("div", "", "timebar"), transport = el("div", "", "transport");
+    const cursor = el("output"), scrub = el("input"), play = el("button"), readout = el("span", stamp(total), "readout");
+    scrub.type = "range";
+    scrub.setAttribute("aria-label", "预演进度");
+    scrub.min = "0";
+    scrub.max = String(total);
+    scrub.step = ".001";
+    scrub.value = String(clips[selected].start);
+    const comp = el("div", "", "composition");
+    const plate = el("div", "", "plate");
+    const counter = el("span", "", "counter");
+    stage.append(comp, plate, counter);
+    transport.append(play, cursor, scrub, readout);
+    const track = el("div", "", "track"), needle = el("div", "", "needle");
+    const tape = el("div", "", "tape");
+    tape.append(track, needle);
+    timebar.append(
+      el("small", id === "mv" ? "节拍序列" : id === "subtitle" ? "字幕轨道" : "时间轴"),
+      el("small", time(total))
+    );
+    const pieces = clips.map(({ start, end }, i) => {
+      const cell = button("", () => select(i));
+      cell.title = caption(id, rows[i]) + " · " + time(start) + " – " + time(end);
+      cell.setAttribute("aria-label", "定位 " + pad(i + 1) + " " + cell.title);
+      if (["storyboard", "trailer", "product"].includes(id)) {
+        const shot = picture(reference, i);
+        shot.classList.remove("reference");
+        cell.append(shot);
+      }
+      cell.append(el("b", pad(i + 1)), el("span", caption(id, rows[i])));
+      cell.hidden = end <= start;
+      cell.style.left = 100 * start / (total || 1) + "%";
+      cell.style.width = 100 * Math.max(0, end - start) / (total || 1) + "%";
+      track.append(cell);
+      return cell;
+    });
+    let active = -1, playing = false, startTime = 0, frame = 0;
+    const toggle = (on) => {
+      cancelAnimationFrame(frame);
+      playing = on;
+      play.replaceChildren(
+        icon(playing ? svgButtons.pause : svgButtons.play),
+        playing ? "暂停预演" : "播放预演"
+      );
+    };
+    function draw(preferred) {
+      const t = +scrub.value;
+      const found = clips.findIndex((c) => t >= c.start && t < c.end);
+      const i = preferred ?? (found < 0 ? t >= total ? clips.length - 1 : -1 : found);
+      const pos = t / (total || 1) * 100;
+      cursor.textContent = stamp(t);
+      scrub.style.setProperty("--progress", pos + "%");
+      needle.style.left = pos + "%";
+      const rhythm = root.querySelector(".rhythm");
+      if (rhythm) rhythm.setAttribute("style", "--pos:" + pos + "%");
+      if (i !== active || !comp.childNodes.length) {
+        active = i;
+        pieces.forEach((p, k) => p.setAttribute("aria-pressed", String(i === k)));
+        comp.replaceChildren();
+        plate.replaceChildren();
+        counter.textContent = i < 0 ? "字幕间隔" : pad(i + 1) + "  /  " + pad(rows.length);
+        if (i < 0) {
+          comp.append(picture(reference, 0));
+          return;
+        }
+        const r = rows[i];
+        const line = (title, sub) => plate.append(el("strong", title || "待填写"), el("span", sub));
+        switch (id) {
+          case "code-film": {
+            comp.append(reference(i) ?? motionArt(i));
+            line(r[0], r[1]);
+            const border = el("div", "", "safe");
+            const [w, h] = values[1].split(":").map(Number);
+            if (w && h) border.style.aspectRatio = String(w / h);
+            comp.append(border);
+            break;
+          }
+          case "product":
+            comp.append(picture(reference, i));
+            line(r[0], r[1]);
+            comp.append(el("div", r[2], "light"));
+            break;
+          case "storyboard":
+            comp.append(picture(reference, i));
+            comp.append(el("div", [r[1], r[2]].filter(Boolean).join("  /  "), "light"));
+            line(
+              r[0],
+              Math.round(clips[i].start * num(values[1], 24)) + " – " + (Math.round(clips[i].end * num(values[1], 24)) - 1) + " 帧"
+            );
+            break;
+          case "ugc":
+            break;
+          case "mv": {
+            comp.append(
+              picture(reference, i),
+              el("small", values[1] + " BPM"),
+              el("strong", r[0]),
+              el("p", r[1] + "  ·  " + r[2])
+            );
+            const dots = el("div", "", "beats");
+            for (let n = 0; n < Math.min(32, Math.ceil(num(values[2], 4))); n++) dots.append(el("i"));
+            comp.append(dots);
+            break;
+          }
+          case "subtitle":
+            comp.append(picture(reference, i));
+            line(r[2], r[3]);
+            break;
+          case "lesson":
+            comp.dataset.lessonStep = String(i);
+            comp.dispatchEvent(new Event("segmentchange"));
+            break;
+          case "trailer":
+            comp.append(picture(reference, i));
+            line(r[0], r[3]);
+            comp.append(el("div", r[1] + "s  →  " + r[2] + "s", "light"));
+            break;
+        }
+      }
+      if (id === "mv") {
+        const beats = comp.querySelectorAll("i");
+        const beat = Math.floor(t * num(values[1], 120) / 60) % beats.length;
+        beats.forEach((b, n) => b.classList.toggle("hit", n === beat));
+      }
+      if (i >= 0) {
+        const progress = Math.max(0, Math.min(1, (t - clips[i].start) / (clips[i].end - clips[i].start || 1)));
+        const easing = root.dataset.ease;
+        const u = easing === "匀速" ? progress : easing === "急停" ? 1 - (1 - progress) ** 4 : progress * progress * (3 - 2 * progress);
+        stage.style.setProperty("--phase", String(u));
+        if (id === "code-film") {
+          const dot = stage.querySelector(".orb");
+          if (dot)
+            dot.setAttribute(
+              "transform",
+              "translate(" + Math.sin(u * Math.PI * 2) * 68 + " " + -22 * Math.sin(u * Math.PI) + ")"
+            );
+        }
+      }
+    }
+    function tick() {
+      if (!playing || !stage.isConnected) return;
+      const t = (performance.now() - startTime) / 1e3;
+      scrub.value = String(Math.min(total, t));
+      draw();
+      if (t >= total) toggle(false);
+      else frame = requestAnimationFrame(tick);
+    }
+    play.onclick = () => {
+      toggle(!playing);
+      if (!playing) return;
+      if (+scrub.value >= total) scrub.value = "0";
+      startTime = performance.now() - +scrub.value * 1e3;
+      tick();
+    };
+    play.disabled = scrub.disabled = total <= 0;
+    scrub.oninput = () => {
+      toggle(false);
+      draw();
+    };
+    toggle(false);
+    root.append(stage, transport, timebar, tape);
+    monitorTools(id, controls, stage, values, change);
+    if (id === "mv") {
+      tape.before(el("div", "", "rhythm"));
+    }
+    draw(selected);
+  }
+
+  // src/desk.ts
+  function confirmation(text, done) {
+    const dialog = el("dialog"), nav = el("nav");
+    dialog.append(el("p", text), nav);
+    nav.append(
+      button("取消", () => dialog.close()),
+      button("继续", () => {
+        dialog.close();
+        done();
+      })
+    );
+    dialog.onclose = () => dialog.remove();
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  function mount(info, desk) {
+    const omni = window.omni;
+    const standalone = canDownload();
+    let rows = [], values = [], nodes = [], busy = false;
+    const app = document.querySelector("main");
+    let selected = 0;
+    const frames = /* @__PURE__ */ new WeakMap();
+    const ui = studio(info.id);
+    const overlay = ["continuity", "assets", "series"].includes(info.id);
+    app.dataset.mode = ui.mode;
+    if (overlay) app.classList.add("drawer");
+    if ([
+      "product",
+      "storyboard",
+      "campaign",
+      "cast",
+      "mv",
+      "ugc",
+      "title-motion",
+      "trailer",
+      "blocking",
+      "social",
+      "assets"
+    ].includes(info.id))
+      app.classList.add("ribbon");
+    app.dataset.view = info.id;
+    app.style.setProperty("--accent", ui.accent);
+    app.innerHTML = `<header><div class="logo"></div><div class="identity"><h1></h1><div class="kicker"></div></div>
+  <small id="project"></small><div class="revisions" role="group" aria-label="历史记录"></div><small id="state" role="status"></small>
+  <nav><button id="sample">载入示例</button><button id="blank">清空</button><button id="save">保存草稿</button><button class="primary" id="send">写入画布</button></nav></header>
+  <div class="layout">
+  <section class="library panel">
+    <div class="bar"><h2 id="directory"></h2><span class="number"></span><button id="add"></button></div>
+    <div id="list"></div>
+    <details id="materials"><summary>从画布选取素材</summary>
+    <div class="guide"><input type="search" aria-label="查找节点" placeholder="搜索文字或名称"><select id="filter" aria-label="节点类型"><option value="">全部类型</option></select><button id="reload">刷新节点</button></div>
+    <small id="count"></small><div id="nodes"></div></details>
+  </section>
+  <section class="monitor panel">
+    <div class="bar"><h2 id="stage-name"></h2><div id="controls"></div><button id="edit" aria-expanded="false"></button><button id="focus" aria-label="专注预览" aria-pressed="false" title="专注预览"></button></div>
+    <div class="preview"></div>
+    <div class="metrics"><div class="stats"></div><div class="tabs"></div></div>
+    <details class="result"><summary>输出内容</summary><pre tabindex="0"></pre></details>
+  </section>
+  <aside class="panel inspector">
+    <div class="bar"><h2 id="editor-name"></h2><span class="position"></span><button id="close-edit" aria-label="关闭编辑">×</button></div>
+    <div id="rows"></div><div class="references"></div><div class="setting">项目设置</div><div class="fields"></div>
+  </aside></div>
+  <footer><span id="hint"></span><span role="status" id="status"></span></footer>`;
+    const get = (q) => app.querySelector(q);
+    let messageTimer;
+    const status = (s) => {
+      clearTimeout(messageTimer);
+      if (s)
+        messageTimer = window.setTimeout(() => {
+          get("#status").textContent = "";
+        }, 5100);
+      get("#status").textContent = s;
+    };
+    get("h1").textContent = info.name;
+    get(".kicker").textContent = info.category + "  /  OmniBoard";
+    get(".logo").append(icon(ui.path));
+    get("#directory").textContent = ui.list;
+    get("#stage-name").textContent = ui.stage;
+    get("#editor-name").textContent = ui.unit + "编辑";
+    const changes2 = editHistory();
+    const documentState = () => ({ rows, values, selected });
+    let baseline = "";
+    let baselineLabel = "示例数据";
+    const undo = button("", () => step(-1), "M9 14l-5-5 5-5M4 9h10a6 6 0 0 1 0 12h-2");
+    const redo = button("", () => step(1), "M15 14l5-5-5-5m5 5H10a6 6 0 0 0 0 12h2");
+    for (const [control, label, key] of [
+      [undo, "撤销", "Ctrl+Z"],
+      [redo, "重做", "Ctrl+Shift+Z"]
+    ]) {
+      control.title = label + " · " + key;
+      control.setAttribute("aria-label", label);
+      control.setAttribute("aria-keyshortcuts", key.replace("Ctrl", "Control"));
+      get(".revisions").append(control);
+    }
+    function updateLabel() {
+      const dirty = serialize() !== baseline;
+      get("#state").textContent = dirty ? "未保存" : baselineLabel;
+      get("#state").toggleAttribute("data-changed", dirty);
+    }
+    function syncActions() {
+      undo.disabled = !changes2.canUndo;
+      redo.disabled = !changes2.canRedo;
+    }
+    function checkpoint(label, data) {
+      baseline = data;
+      baselineLabel = label;
+      updateLabel();
+    }
+    function step(by) {
+      const snapshot2 = changes2.move(by);
+      if (!snapshot2) return;
+      ({ rows, values, selected } = snapshot2);
+      render(false);
+      updateLabel();
+      get("#list [aria-current=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      status(by < 0 ? "已撤销" : "已重做");
+    }
+    const edit = get("#edit");
+    edit.hidden = get("#close-edit").hidden = !overlay;
+    edit.append(icon(svgButtons.settings), "编辑" + ui.unit);
+    function showEdit(open) {
+      if (open && app.classList.contains("focus")) focusMode(false);
+      if (!overlay) return;
+      app.classList.toggle("editing", open);
+      edit.setAttribute("aria-expanded", String(open));
+      if (!open) edit.focus();
+    }
+    edit.onclick = () => showEdit(!app.classList.contains("editing"));
+    get("#close-edit").onclick = () => showEdit(false);
+    get(".setting").prepend(icon(svgButtons.settings));
+    get("#add").textContent = "添加" + ui.unit;
+    get("#add").prepend(icon(svgButtons.add));
+    get("#focus").append(icon(svgButtons.expand));
+    function focusMode(active) {
+      if (active && overlay) showEdit(false);
+      app.classList.toggle("focus", active);
+      get("#focus").setAttribute("aria-pressed", String(active));
+      get("#focus").title = active ? "退出专注预览" : "专注预览";
+    }
+    get("#focus").onclick = () => focusMode(!app.classList.contains("focus"));
+    document.addEventListener("keydown", (event) => {
+      if (event.defaultPrevented || event.isComposing || document.querySelector("dialog[open]")) return;
+      const editing = event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.matches("input,textarea,select"));
+      const key = event.key.toLowerCase();
+      if (!editing && (event.ctrlKey || event.metaKey) && (key === "z" || key === "y")) {
+        event.preventDefault();
+        step(key === "y" || event.shiftKey ? 1 : -1);
+        return;
+      }
+      if (event.key === "Escape") {
+        if (app.classList.contains("editing")) showEdit(false);
+        else focusMode(false);
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s" && (omni || standalone)) {
+        event.preventDefault();
+        if (omni) save.click();
+        else get("#export-draft").click();
+      }
+    });
+    const localImages = /* @__PURE__ */ new WeakMap();
+    const syncReferences = references(info.id, get(".references"), status, () => update(false), localImages);
+    get("#sample").prepend(icon(svgButtons.sample));
+    get("#save").prepend(icon(svgButtons.save));
+    get("#blank").onclick = () => confirmation("清空当前内容，从空白开始？已保存的本机草稿不会改变。", () => {
+      reset(false);
+      update();
+    });
+    get("#hint").textContent = omni ? "草稿需手动保存，仅保存在本机当前项目。" : "独立预览 · 请在桌面画布中导入此视图以保存草稿和使用节点。";
+    const send = get("#send"), save = get("#save");
+    const canFilm = desk.film && !!omni?.canvas.addCodeFilm;
+    if (desk.film) {
+      send.textContent = canFilm ? "创建代码视频 ↗" : "写入成片脚本 ↗";
+      get("#hint").textContent = canFilm ? "仅创建代码视频草稿。到画布节点确认生成和渲染。" : "此宿主支持脚本文本交接。可将脚本连接到画布的代码视频节点，再生成成片。";
+    }
+    send.prepend(icon(svgButtons.send));
+    if (!omni) {
+      save.hidden = send.hidden = true;
+      get("#hint").textContent = standalone ? "Ctrl+S 导出草稿　·　Ctrl+Z 撤销　·　参考图仅在本次打开时可用" : "独立预览　·　切换前请复制输出，或在桌面画布中保存草稿。";
+    }
+    function lock(state) {
+      busy = state;
+      send.disabled = save.disabled = state || !omni;
+    }
+    function output() {
+      return desk.calculate(rows, values);
+    }
+    function select(index) {
+      if (index < 0 || index >= rows.length) return;
+      selected = index;
+      render(false);
+      get("#list").querySelector("[aria-current=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    let studioCycle;
+    function update(dirty = true, typing) {
+      studioCycle?.abort();
+      changes2.record(documentState(), typing);
+      syncActions();
+      if (dirty) {
+        updateLabel();
+        status("");
+      }
+      const { stats, segments = [], output: text, invalid } = output();
+      get(".stats").replaceChildren(
+        ...stats.map((x) => {
+          const box = el("div");
+          box.append(el("small", x.label), el("b", x.value));
+          return box;
+        })
+      );
+      get(".result").classList.toggle("invalid", Boolean(invalid));
+      get(".result summary").textContent = invalid ? "检查输出问题" : "输出内容";
+      if (info.id === "code-film") get("pre").setAttribute("aria-label", "成片脚本");
+      get("pre").textContent = text;
+      get(".number").textContent = String(rows.length);
+      get(".position").textContent = rows.length ? ui.unit + "  " + pad(selected + 1) : "暂无内容";
+      const reference = syncReferences(rows, selected, frames);
+      const list = get("#list");
+      list.replaceChildren(
+        ...rows.map((row, i) => {
+          const title = caption(info.id, row);
+          const item = button("", () => select(i));
+          item.setAttribute("aria-current", String(i === selected));
+          item.title = title;
+          const label = el("span", "", "item-label");
+          const details = info.id === "subtitle" || info.id === "retake" ? row[0] + " – " + row[1] + " s" : info.id === "comic" ? "第 " + row[0] + " 页" : row[1];
+          label.append(el("b", title), el("small", details || ui.unit + " " + pad(i + 1)));
+          const thumb = reference(i);
+          if (thumb && !["mv", "social", "ugc", "campaign", "assets"].includes(info.id)) {
+            thumb.classList.remove("reference");
+            thumb.classList.add("thumb");
+            item.append(thumb);
+          }
+          item.append(el("span", pad(i + 1), "index"), label);
+          if (segments[i]) item.append(el("small", Number(segments[i].weight.toFixed(2)) + "s", "length"));
+          return item;
+        })
+      );
+      const controls = get("#controls");
+      controls.replaceChildren();
+      const stageName = get("#stage-name");
+      stageName.textContent = ui.stage;
+      const root = get(".preview");
+      if (!rows.length) {
+        const empty = el("div", "", "empty-desk");
+        empty.append(
+          icon(ui.path),
+          el("strong", "还没有" + ui.unit),
+          button("添加第一个" + ui.unit, () => get("#add").click(), svgButtons.add),
+          button("使用示例", () => get("#sample").click())
+        );
+        root.replaceChildren(empty);
+      }
+      const change = (i = selected) => {
+        selected = i;
+        render();
+      };
+      if (rows.length) {
+        previews(info.id, root, rows, values, segments, selected, select, change, reference, controls);
+        desk.illustrate?.(root, rows, values, change, selected);
+      }
+      const mountStudio = rows.length ? desk.enhance : desk.empty;
+      if (mountStudio) {
+        studioCycle = new AbortController();
+        mountStudio({
+          app,
+          root,
+          controls,
+          rows,
+          values,
+          selected,
+          select,
+          change,
+          reference,
+          status,
+          signal: studioCycle.signal
+        });
+      }
+    }
+    function field(text, data, index, area) {
+      const label = el("label", text);
+      const choices = desk.choices?.[text];
+      if (choices) {
+        const select2 = el("select");
+        for (const name of choices) select2.append(new Option(name, name));
+        select2.value = choices.includes(data[index]) ? data[index] : choices[0];
+        data[index] = select2.value;
+        select2.onchange = () => {
+          data[index] = select2.value;
+          update();
+        };
+        label.append(select2);
+        return label;
+      }
+      const el2 = area ? el("textarea") : el("input");
+      el2.value = data[index] || "";
+      if (el2 instanceof HTMLInputElement && ["标题颜色", "背景色"].includes(text)) el2.type = "color";
+      el2.placeholder = "填写" + text.split("（")[0];
+      if (/秒|小节|宽度|高度|纵深|帧率|BPM|%|页码|语速/.test(text)) el2.inputMode = "decimal";
+      el2.maxLength = area ? 3500 : 350;
+      el2.oninput = () => {
+        data[index] = el2.value;
+        update(true, el2);
+      };
+      label.append(el2);
+      return label;
+    }
+    function restructure(next2, index) {
+      desk.reorder?.(rows, next2);
+      rows = next2;
+      selected = index;
+      render();
+    }
+    function render(dirty = true) {
+      selected = Math.max(0, Math.min(rows.length - 1, selected));
+      get(".fields").replaceChildren(...desk.inputs.map((label, i2) => field(label, values, i2, false)));
+      const i = selected, row = rows[i], area = get("#rows");
+      area.replaceChildren();
+      if (row) {
+        const card = el("div", "", "record"), nav = el("div", "", "row-tools"), cells = el("div", "", "cells");
+        const move = (to) => {
+          const next2 = rows.slice();
+          next2.splice(to, 0, ...next2.splice(i, 1));
+          restructure(next2, to);
+        };
+        const up = button("上移", () => move(i - 1), svgButtons.up), down = button("下移", () => move(i + 1), svgButtons.down);
+        up.disabled = i === 0;
+        down.disabled = i === rows.length - 1;
+        nav.append(
+          up,
+          down,
+          button(
+            "复制",
+            () => {
+              const copy = [...row], frame = frames.get(row);
+              if (frame !== void 0) frames.set(copy, frame);
+              const image = localImages.get(row);
+              if (image) localImages.set(copy, image);
+              insert(copy, i + 1);
+            },
+            svgButtons.copy
+          ),
+          button(
+            "删除",
+            () => {
+              const remove = () => {
+                restructure(
+                  rows.filter((_, index) => index !== i),
+                  i
+                );
+              };
+              if (row.some(Boolean)) confirmation("删除" + ui.unit + " " + pad(i + 1) + "？", remove);
+              else remove();
+            },
+            svgButtons.remove
+          )
+        );
+        desk.columns.forEach((label, j) => {
+          const compact = /秒|宽度|高度|小节|页码|%|集悬念|景别|运镜|场景名|类型|名称|角色名|移动|版式|段落/.test(label);
+          const input = field(label, row, j, !compact);
+          if (compact) input.classList.add("compact");
+          cells.append(input);
+        });
+        card.append(cells, nav);
+        area.append(card);
+      }
+      update(dirty);
+    }
+    function insert(row, i = rows.length) {
+      if (rows.length >= 120) {
+        status("单次最多编辑 120 行，请分批处理。");
+        return;
+      }
+      restructure([...rows.slice(0, i), row, ...rows.slice(i)], i);
+    }
+    function reset(sample) {
+      selected = 0;
+      rows = sample ? structuredClone(desk.samples) : [desk.columns.map(() => "")];
+      if (sample) rows.forEach((r, i) => frames.set(r, i));
+      values = desk.inputs.map((_, i) => desk.defaults?.[i] ?? "");
+      render(sample);
+    }
+    get("#sample").onclick = () => confirmation("用示例替换当前编辑内容？保存前不会改动本机草稿。", () => reset(true));
+    get("#add").onclick = () => {
+      showEdit(true);
+      insert(desk.columns.map(() => ""));
+      get("#rows").querySelector("textarea,input")?.focus();
+      get("#list").lastElementChild?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    };
+    const films = el("section", "", "films");
+    if (desk.film && omni) {
+      get("#materials").before(films);
+      get("#materials summary").textContent = "从画布读取文稿与参考素材";
+    }
+    function showFilms() {
+      if (!desk.film || !omni) return;
+      const clips = nodes.filter((n) => n.kind === "codeVideo");
+      if (!clips.length) {
+        films.replaceChildren();
+        return;
+      }
+      const bar = el("div", "", "bar");
+      bar.append(
+        el("small", "画布中的代码视频 · " + clips.length),
+        button("刷新作品", () => void sync())
+      );
+      const strip = el("div", "", "tabs");
+      for (const clip of clips) {
+        const focus = button((clip.label || "未命名影片") + " ↗", () => {
+          void omni.canvas.focus(clip.id).catch(() => status("节点已变更，请刷新"));
+        });
+        focus.title = "在画布中打开，继续生成、预览或渲染";
+        strip.append(focus);
+      }
+      films.replaceChildren(bar, strip);
+    }
+    const search = get("input[type=search]"), filter = get("#filter");
+    function showNodes() {
+      const found = nodes.filter(
+        (node) => (!filter.value || node.kind === filter.value) && (node.label + " " + node.text).toLowerCase().includes(search.value.trim().toLowerCase())
+      );
+      get("#count").textContent = "匹配 " + found.length + " 项 · 点击名称加入，↗ 定位原节点";
+      const list = get("#nodes");
+      list.replaceChildren();
+      function page(from) {
+        const batch = found.slice(from, from + 50);
+        for (const node of batch) {
+          const nav = el("div", "", "guide");
+          const add = button("[" + node.kind + "] " + (node.label || node.text || node.id).slice(0, 70), () => {
+            const content = (node.text || node.label || node.kind).trim();
+            const source = content.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+            const incoming = info.id === "assets" ? [[node.label || node.kind, node.kind, "待选", ""]] : desk.start ? desk.start(source) : [[content, ...desk.columns.slice(1).map(() => "")]];
+            const keep = rows.filter(
+              (row) => row.some((value, i) => value.trim() && !(info.id === "assets" && i === 2 && value === "待选"))
+            );
+            if (keep.length + incoming.length > 120 || incoming.some((r) => r.some((s) => s.length > 3500))) {
+              status("节点内容过长，请先在画布分段。");
+              return;
+            }
+            restructure([...keep, ...incoming], keep.length);
+            status("已加入 " + incoming.length + " 行");
+          });
+          add.style.flex = "1";
+          const locate = button(
+            "↗",
+            () => void omni?.canvas.focus(node.id).catch(() => status("节点已变更，请刷新"))
+          );
+          locate.style.width = "40px";
+          locate.setAttribute("aria-label", "定位 " + node.label);
+          nav.append(add, locate);
+          list.append(nav);
+        }
+        if (from + 50 < found.length) {
+          const next2 = button("加载更多", () => {
+            next2.remove();
+            page(from + 50);
+          });
+          list.append(next2);
+        }
+      }
+      page(0);
+    }
+    async function sync() {
+      if (!omni) return;
+      get("#count").textContent = "读取中…";
+      try {
+        const next2 = [];
+        while (true) {
+          const data = await omni.canvas.list({ offset: next2.length, limit: 100 });
+          next2.push(...data.nodes);
+          if (!data.nodes.length || next2.length >= data.total) break;
+        }
+        nodes = next2;
+        showFilms();
+        filter.replaceChildren(
+          new Option("全部类型", ""),
+          ...Array.from(new Set(nodes.map((n) => n.kind)), (kind) => new Option(kind, kind))
+        );
+        showNodes();
+      } catch {
+        get("#count").textContent = "读取失败，请刷新节点。";
+      }
+    }
+    search.oninput = filter.onchange = showNodes;
+    get("#reload").onclick = sync;
+    get("#materials").ontoggle = () => {
+      if (get("#materials").open && !nodes.length) void sync();
+    };
+    async function write(asFilm) {
+      if (!omni || busy) return;
+      const resultText = output();
+      if (resultText.invalid) {
+        status("请先修正预览中的问题。");
+        return;
+      }
+      const text = resultText.output.trim();
+      if (!rows.some((row) => row.some((v) => v.trim())) || !text) {
+        status("请先填写内容");
+        return;
+      }
+      if (text.length > (asFilm ? 8e3 : 2e4)) {
+        status("输出太长，请分段写入");
+        return;
+      }
+      lock(true);
+      try {
+        const title = (["subtitle", "social"].includes(info.id) ? info.name : values[0] || info.name).slice(
+          0,
+          80
+        );
+        const result = asFilm ? await omni.canvas.addCodeFilm({
+          title,
+          brief: text,
+          aspect: values[1],
+          seconds: Math.ceil(round(resultText.segments.reduce((n, x) => n + x.weight, 0)))
+        }) : await omni.canvas.addText({ title, text });
+        status(asFilm ? "已创建代码视频草稿" : "已添加文本节点");
+        const jump = button(
+          "定位新节点 ↗",
+          () => void omni.canvas.focus(result.id).catch(() => status("请刷新后定位节点"))
+        );
+        get(".tabs").querySelector(".jump")?.remove();
+        jump.className = "jump";
+        get(".tabs").append(jump);
+      } catch {
+        status("写入取消或未完成，编辑内容已保留。");
+      } finally {
+        lock(false);
+      }
+    }
+    send.onclick = () => {
+      if (canFilm) {
+        const duration = round(output().segments.reduce((n, x) => n + x.weight, 0));
+        if (!["16:9", "9:16", "1:1", "4:5"].includes(values[1]) || duration < 5 || duration > 600) {
+          status("请选择 16:9、9:16、1:1 或 4:5，片长须为 5–600 秒。");
+          return;
+        }
+      }
+      void write(Boolean(canFilm));
+    };
+    if (canFilm) get(".tabs").append(button("另存为文本节点", () => void write(false)));
+    const serialize = () => JSON.stringify({ rows, values, samples: rows.map((r) => frames.get(r) ?? null) });
+    function restore(d) {
+      rows = d.rows;
+      values = d.values;
+      selected = 0;
+      rows.forEach((r, i) => {
+        const frame = d.samples?.[i] ?? desk.samples.findIndex((sample) => sample.every((v, j) => v === r[j]));
+        if (Number.isInteger(frame) && frame >= 0 && frame < desk.samples.length) frames.set(r, frame);
+      });
+      render(false);
+    }
+    const report = button(
+      "交付预览",
+      () => handoff(app, info.name, output(), desk.file || info.name + ".txt", standalone),
+      "M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h6"
+    );
+    report.id = "report";
+    save.before(report);
+    if (!omni) report.className = "primary";
+    if (standalone) {
+      const picker = el("input");
+      picker.type = "file";
+      picker.accept = ".json";
+      picker.hidden = true;
+      picker.onchange = async () => {
+        const file = picker.files?.[0];
+        picker.value = "";
+        if (!file) return;
+        try {
+          if (file.size > 4 * 1024 * 1024) throw Error();
+          const payload = JSON.parse(await file.text());
+          if (payload.view !== info.id || payload.format !== 1) throw Error();
+          const draft = readDraft(JSON.stringify(payload.draft), desk);
+          confirmation("打开「" + file.name + "」？当前编辑会被替换，可撤销。", () => {
+            restore(draft);
+            checkpoint("已打开", serialize());
+          });
+        } catch {
+          status("无法打开。请选择本视图导出的 JSON 草稿（4 MB 以内）。");
+        }
+      };
+      const open = button("打开草稿", () => picker.click(), "M3 19V5h7l2 3h9v11zM3 19l3-8h15");
+      open.id = "open-draft";
+      const exportDraft = button(
+        "导出草稿",
+        () => {
+          download(
+            info.id + ".json",
+            JSON.stringify({ format: 1, view: info.id, draft: JSON.parse(serialize()) })
+          );
+          status("已请求下载草稿 · 仅含文字和设置，不含本机图片");
+        },
+        svgButtons.save
+      );
+      exportDraft.id = "export-draft";
+      exportDraft.title = "导出草稿文件 · Ctrl+S";
+      report.before(open, exportDraft, picker);
+      if (desk.file)
+        get(".tabs").append(
+          button("下载 " + desk.file, () => {
+            const result = output();
+            if (result.invalid) {
+              status("请先修正预览中的问题。");
+              return;
+            }
+            download(desk.file, result.output);
+          })
+        );
+    }
+    save.onclick = async () => {
+      if (!omni || busy) return;
+      const draft = serialize();
+      if (draft.length > 1e5) {
+        status("草稿超过本机容量，请拆分。");
+        return;
+      }
+      lock(true);
+      try {
+        await omni.state.set(draft);
+        checkpoint("已保存", draft);
+      } catch {
+        status("保存未完成，请重试。");
+      } finally {
+        lock(false);
+      }
+    };
+    async function init() {
+      reset(true);
+      checkpoint("示例数据", serialize());
+      if (!omni) {
+        lock(false);
+        get("#materials").hidden = true;
+        get("#state").textContent = "示例数据";
+        return;
+      }
+      app.inert = true;
+      lock(true);
+      try {
+        get("#project").textContent = (await omni.project.get()).name;
+        const data = await omni.state.get();
+        if (data) {
+          restore(readDraft(data, desk));
+          changes2.start(documentState());
+          syncActions();
+          checkpoint("已恢复", serialize());
+        }
+      } catch {
+        status("无法恢复草稿，请检查连接。保存会覆盖原稿。");
+      } finally {
+        app.inert = false;
+        lock(false);
+      }
+      if (desk.film) void sync();
+    }
+    void init();
+  }
+
+  // views/lesson.studio.ts
+  var split = (s) => s.split(/\r?\n/).map((s2) => s2.trim()).filter(Boolean);
+  var timestamp = (n) => clock(n, true).replace(",", ".").replace(/\.000$/, "");
+  function chapterPlan(rows) {
+    let t = 0;
+    return rows.map(([subject, visual, check2, duration]) => {
+      const topic = subject.trim();
+      const [question, ...answers] = split(check2);
+      const at = timestamp(t);
+      const raw = duration.trim() || "10";
+      const valid = /^\d+(?:\.\d{1,2})?$/.test(raw) && +raw > 0 && +raw <= 1e6;
+      const seconds = valid ? +raw : 10;
+      t = round(t + seconds);
+      const error = !topic ? "请填写步骤讲解" : !valid ? "请输入 0.01 至 1000000 秒，最多两位小数" : "";
+      return {
+        topic,
+        cues: split(visual),
+        question,
+        answer: answers.join("\n"),
+        seconds,
+        at,
+        range: at + " – " + timestamp(t),
+        error
+      };
+    });
+  }
+  function lever(initial) {
+    const model = el("div", "", "lesson-model");
+    const node = (tag, attrs, text2 = "") => {
+      const shape = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [name, value] of Object.entries(attrs)) shape.setAttribute(name, String(value));
+      shape.textContent = text2;
+      return shape;
+    };
+    const svg = node("svg", {
+      viewBox: "0 0 620 220",
+      role: "img",
+      "aria-label": "水平杠杆，右端 6 N 重物距支点 2 m。拖动左侧箭头改变动力臂。"
+    });
+    const path = (d, stroke, fill = "none", width = 2) => node("path", {
+      d,
+      stroke,
+      fill,
+      "stroke-width": width,
+      "stroke-linejoin": "round",
+      "stroke-linecap": "round"
+    });
+    const ink = "#163f3b", teal = "#008473", orange = "#ffad52";
+    const text = (x, y, word, fill = ink, size = 17) => node("text", { x, y, fill, "text-anchor": "middle", "font-size": size, "font-weight": 650 }, word);
+    const beam = node("rect", { x: 42, y: 100, width: 538, height: 19, rx: 6, fill: ink });
+    svg.append(
+      path("M50 181H570", "#adc9bc", "none", 1),
+      path("M317 181L355 110L393 181Z", ink, "#74ccb0", 3),
+      path("M321 174H389", ink),
+      beam,
+      path("M515 99V86 M492 87H538 L546 98 H484 Z", ink, "#cc7934"),
+      node("rect", {
+        x: 471,
+        y: 37,
+        width: 88,
+        height: 51,
+        rx: 9,
+        stroke: ink,
+        "stroke-width": 2.5,
+        fill: orange
+      }),
+      path("M501 37V28Q501 15 515 15Q529 15 529 28V37", ink, "none", 5),
+      path("M481 49L487 46H533", "#ffe0a3", "none", 3),
+      text(515, 74, "6 N", ink, 21),
+      text(355, 207, "支点"),
+      text(435, 153, "2 m"),
+      path("M355 81V97 M355 122V154 M515 122V154", "#7f9e94", "none", 1),
+      path("M359 147H411 M459 147H513 M507 143L515 147L507 151 M362 143L355 147L362 151", ink, "none", 1.5)
+    );
+    for (let x = 55; x <= 565; x += 10)
+      svg.append(path("M" + x + " 102v" + ((x - 355) % 80 === 0 ? 10 : 4), "#a3c9b8", "none", 1));
+    svg.append(
+      node("circle", { cx: 355, cy: 109, r: 11, fill: "#fbfff9", stroke: ink, "stroke-width": 3 }),
+      node("circle", { cx: 355, cy: 109, r: 4, fill: ink })
+    );
+    const handle = node("g", {});
+    const force = text(0, 25, "", teal, 21), length = text(0, 70, "", teal);
+    const dimension = path("", teal, "none", 1.5);
+    handle.append(
+      force,
+      node("circle", { cx: 0, cy: 55, r: 27, fill: teal, opacity: 0.11 }),
+      path("M0 40V91M-10 80L0 92L10 80", teal, "none", 6),
+      path("M-11 48L-18 55L-11 62M11 48L18 55L11 62", teal, "none", 2),
+      node("circle", { cx: 0, cy: 109, r: 6, fill: "#8df2ca" })
+    );
+    svg.append(dimension, length, handle);
+    const input = el("input");
+    input.type = "range";
+    input.min = "1";
+    input.max = "3.5";
+    input.step = ".5";
+    input.value = String(initial);
+    input.setAttribute("aria-label", "动力臂（米）");
+    const readout = el("output");
+    function draw() {
+      const distance = +input.value;
+      const x = 355 - 80 * distance;
+      handle.setAttribute("transform", "translate(" + x + " 0)");
+      dimension.setAttribute("d", "M" + (x + 8) + " 86H351 M" + (x + 8) + " 82V90 M351 82V90");
+      length.setAttribute("x", String((x + 355) / 2));
+      length.textContent = distance + " m";
+      force.textContent = "≈ " + round(12 / distance) + " N";
+      if (12 / distance === round(12 / distance)) force.textContent = round(12 / distance) + " N";
+      readout.textContent = "动力臂 " + distance + " m　·　平衡力 " + force.textContent;
+      input.setAttribute("aria-valuetext", readout.textContent);
+    }
+    function drag(event) {
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const { x } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+      input.value = String((355 - x) / 80);
+      draw();
+    }
+    handle.style.cursor = "ew-resize";
+    handle.onpointerdown = (event) => {
+      handle.setPointerCapture(event.pointerId);
+      drag(event);
+    };
+    handle.onpointermove = (event) => {
+      if (handle.hasPointerCapture(event.pointerId)) drag(event);
+    };
+    input.oninput = draw;
+    draw();
+    const bar = el("div", "", "lesson-sim");
+    bar.append(el("span", "移动施力点"), input, readout);
+    model.append(svg, bar);
+    return model;
+  }
+  function teach({
+    app,
+    controls,
+    root,
+    rows,
+    values,
+    reference,
+    signal,
+    selected,
+    select
+  }) {
+    const plan = chapterPlan(rows);
+    const get = (q) => app.querySelector(q);
+    const slide = get(".composition"), scrub = get(".transport input");
+    const fields = Array.from(
+      app.querySelectorAll(".cells textarea,.cells input")
+    );
+    fields[1].placeholder = "每行一个演示动作，按顺序揭示";
+    fields[2].placeholder = "首行提问，下一行可写参考答案";
+    fields[3].placeholder = "默认 10 秒";
+    get(".references").hidden = false;
+    for (const [i, hint] of [
+      [1, "每行揭示一个动作"],
+      [2, "首行提问，后续行写答案"]
+    ]) {
+      if (!fields[i].previousElementSibling) {
+        fields[i].setAttribute("aria-label", fields[i].parentElement.textContent || "");
+        const help = el("small", hint, "lesson-help");
+        help.setAttribute("aria-hidden", "true");
+        fields[i].before(help);
+      }
+    }
+    fields[3].setAttribute("aria-invalid", String(!!plan[selected].error && !!plan[selected].topic));
+    fields[3].title = plan[selected].topic ? plan[selected].error : "";
+    const issue = plan.findIndex((p) => p.error);
+    if (issue >= 0) {
+      const problem = button(
+        "第 " + pad(issue + 1) + " 步 · " + plan[issue].error,
+        () => edit(issue, plan[issue].topic ? 3 : 0)
+      );
+      problem.className = "lesson-error";
+      root.prepend(problem);
+    }
+    const heading = get("#stage-name");
+    const [, clear] = Array.from(controls.querySelectorAll("button"));
+    const nav = el("div", "", "lesson-nav");
+    get(".stage").after(nav);
+    const review = el("div", "", "lesson-review");
+    nav.after(review);
+    let index = selected, layer = 0, live = false, reviewing = false;
+    let cue = el("div");
+    const editCurrent = button("编辑此步", () => edit(index, 0));
+    const question = button("查看验收问题", () => {
+      pause();
+      layer = layer >= limit() ? 0 : limit();
+      reveal();
+    });
+    const back = button("上一层", () => advance(-1));
+    const next2 = button("", () => advance(1));
+    next2.className = "primary";
+    const recap = button("验收回顾", () => toggleReview(!reviewing));
+    const present = button("开始授课", () => mode(!live), svgButtons.play);
+    const count = el("span", "", "lesson-count");
+    nav.append(back, count, editCurrent, question, next2);
+    controls.append(recap, present);
+    function pause() {
+      if (!live) scrub.dispatchEvent(new Event("input"));
+    }
+    function mode(on) {
+      pause();
+      live = on;
+      app.classList.toggle("lesson-live", on);
+      if (!on) {
+        select(index);
+        get("#controls button:last-child").focus();
+        return;
+      }
+      heading.textContent = "讲师演示";
+      present.textContent = "返回备课";
+      toggleReview(false);
+      jump(index);
+      next2.focus();
+    }
+    function edit(i, column) {
+      app.classList.remove("lesson-live");
+      if (app.classList.contains("focus")) get("#focus").click();
+      select(i);
+      const input = app.querySelectorAll(".cells textarea,.cells input")[column];
+      input.focus();
+      input.scrollIntoView({ block: "nearest" });
+    }
+    function jump(to) {
+      if (reviewing) toggleReview(false);
+      index = to;
+      paint();
+    }
+    function toggleReview(visible) {
+      pause();
+      reviewing = visible;
+      root.classList.toggle("lesson-reviewing", visible);
+      recap.textContent = visible ? "返回课件" : "验收回顾";
+      recap.setAttribute("aria-pressed", String(visible));
+      review.hidden = !visible;
+      if (!visible) {
+        review.replaceChildren();
+        return;
+      }
+      const title = el("div", "", "lesson-review-title");
+      title.append(
+        el("h3", "逐章验收"),
+        el("span", plan.filter((p) => p.question).length + " / " + plan.length + " 章已设题")
+      );
+      review.replaceChildren(title);
+      for (const [i, p] of plan.entries()) {
+        const row = el("div", "", "lesson-review-row");
+        const seek = button(p.at + "  ·  " + (p.topic || "未命名步骤"), () => {
+          if (live) {
+            jump(i);
+            next2.focus();
+          } else select(i);
+        });
+        seek.title = live ? "重讲本章" : "编辑本章";
+        const body = el("div");
+        body.append(seek, el("p", p.question || "本章未设题"));
+        if (p.answer) {
+          const details = el("details");
+          details.append(el("summary", "核对答案"), el("p", p.answer));
+          body.append(details);
+        }
+        row.append(
+          body,
+          button(live ? "重讲" : p.question ? "修改" : "补题", () => live ? seek.click() : edit(i, 2))
+        );
+        review.append(row);
+      }
+    }
+    function limit() {
+      return Math.max(1, plan[index].cues.length);
+    }
+    function advance(by) {
+      pause();
+      const p = plan[index];
+      const last = limit() - 1 + Number(!!p.question) + Number(!!p.answer);
+      if (layer + by > last) {
+        if (index === plan.length - 1) {
+          toggleReview(true);
+          recap.focus();
+          return;
+        }
+        if (!live) {
+          select(index + 1);
+          return;
+        }
+        jump(index + 1);
+      } else if (layer + by < 0) {
+        if (index === 0) return;
+        if (!live) {
+          select(index - 1);
+          return;
+        }
+        jump(index - 1);
+      } else {
+        layer += by;
+        reveal();
+      }
+    }
+    function reveal() {
+      const p = plan[index];
+      const asking = layer >= limit(), answer = layer > limit();
+      back.disabled = layer === 0 && index === 0;
+      back.textContent = layer ? "上一层" : "上一步";
+      count.textContent = asking ? answer ? "解析" : "验收" : pad(layer + 1) + " / " + pad(limit());
+      question.hidden = !p.question || layer + 1 === limit() && !asking;
+      question.textContent = question.hidden ? "" : asking ? "收起问题" : "查看验收问题";
+      question.setAttribute("aria-expanded", String(asking));
+      const end = index === plan.length - 1 ? "课后回顾" : "下一步";
+      next2.textContent = asking ? p.answer && !answer ? "揭示答案" : end : layer + 1 < limit() ? "下一层 →" : p.question ? "查看验收问题" : end;
+      const body = el("div", "", "lesson-copy");
+      if (asking) {
+        body.append(el("p", p.question));
+        if (answer) body.append(el("p", p.answer, "lesson-key"));
+      } else if (p.cues[layer]) body.append(el("p", p.cues[layer]));
+      else if (!live) body.append(button("添加分步演示", () => edit(index, 1), svgButtons.add));
+      else body.append(el("p", values[1] || ""));
+      cue.replaceChildren(el("b", asking ? "验收" : "演示 " + pad(layer + 1)), body);
+      cue.classList.toggle("lesson-asking", asking);
+      if (layer > 0)
+        slide.scrollTop = Math.max(
+          0,
+          cue.offsetTop + Math.min(cue.clientHeight, slide.clientHeight) - slide.clientHeight + 10
+        );
+    }
+    function paint() {
+      if (!live) index = Number(slide.dataset.lessonStep);
+      editCurrent.hidden = live || index === selected;
+      slide.scrollTop = 0;
+      layer = 0;
+      clear.click();
+      const p = plan[index];
+      const top = el("div", "", "lesson-top");
+      top.append(
+        el("span", values[0]?.trim() || (/杠杆|动力臂/.test(p.topic) ? "物理实验 · 杠杆" : "课程演示")),
+        el("span", p.range)
+      );
+      const title = el("h3", p.topic || "这一步要讲什么？");
+      const image = reference(index);
+      const body = image || (/杠杆|力臂/.test(p.topic) ? lever(p.topic.includes("改变") ? 1 : 3) : el("div", "", "lesson-plain"));
+      if (!image && body.classList.contains("lesson-plain")) {
+        body.append(el("span", pad(index + 1)), title);
+        if (values[1]) body.append(el("div", values[1]));
+      }
+      cue = el("div", "", "lesson-cue");
+      cue.setAttribute("aria-live", "polite");
+      slide.replaceChildren(top);
+      if (!body.contains(title)) slide.append(title);
+      slide.append(body, cue);
+      reveal();
+    }
+    heading.textContent = "备课预览";
+    next2.title = "授课时按 → 继续，按 ← 回退";
+    present.className = "lesson-start";
+    present.title = "从当前章节开始 · 左右键逐层切换 · Esc 返回备课";
+    signal.addEventListener("abort", () => {
+      app.classList.remove("lesson-live");
+      root.classList.remove("lesson-reviewing");
+      get(".references").hidden = true;
+    });
+    slide.addEventListener("segmentchange", paint, { signal });
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (!live || event.isComposing) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          if (reviewing) toggleReview(false);
+          else mode(false);
+        } else if (!reviewing && (event.key === "ArrowLeft" || event.key === "ArrowRight") && !(event.target instanceof HTMLInputElement)) {
+          event.preventDefault();
+          advance(event.key === "ArrowRight" ? 1 : -1);
+        }
+      },
+      { capture: true, signal }
+    );
+    review.hidden = true;
+    paint();
+  }
+
+  // views/lesson.ts
+  var lesson_default = {
+    inputs: ["课程标题", "学习目标"],
+    columns: ["步骤讲解", "画面演示", "验收问题", "秒数"],
+    samples: [
+      [
+        "认识杠杆",
+        "观察横杆转动时，哪一点始终不动？\n找到支点，指出施力点和重物的位置。",
+        "支点在哪里？\n横杆与三角支架相接的圆轴就是支点。",
+        "18"
+      ],
+      [
+        "改变动力臂",
+        "保持重物不动，把施力点移到距支点 1 m 处。\n再移到 3 m 处，比较两次的平衡力。",
+        "动力臂变为原来的 3 倍，平衡力如何变化？\n由 12 N 降至 4 N，变为原来的三分之一。",
+        "25"
+      ],
+      [
+        "验证杠杆平衡",
+        "忽略杆重与摩擦，重物一端的力矩为 6 N × 2 m。\n移动施力点，验证动力 × 动力臂始终为 12 N·m。",
+        "动力臂为 2 m 时，平衡需要多大力？\n12 N·m ÷ 2 m = 6 N，方向竖直向下。",
+        "22"
+      ],
+      [
+        "从杠杆到撬棒",
+        "想一想，撬开箱盖时手应该握在哪里？\n保持支点和箱盖位置不变，比较握住长柄两端的效果。",
+        "怎样握撬棒更省力？\n在施力方向与棒垂直时，手离支点越远，所需的力越小。",
+        "15"
+      ]
+    ],
+    start: (lines) => lines.map((l) => [l, "", "", "10"]),
+    enhance: teach,
+    file: "课程讲义.txt",
+    calculate(rows, [title, goal]) {
+      const plan = chapterPlan(rows);
+      const total = plan.reduce((sum, p) => sum + p.seconds, 0);
+      const errors = plan.flatMap((p, i) => p.error ? ["第 " + pad(i + 1) + " 步 · " + p.error] : []);
+      if (!rows.length) errors.push("请先添加步骤");
+      const lessons = plan.map(
+        (p, i) => [
+          "第 " + pad(i + 1) + " 章　" + p.topic + "　" + p.range,
+          ...p.cues.map((cue, k) => "  " + (k + 1) + ". " + cue),
+          p.question && "验收问题　" + p.question
+        ].filter(Boolean).join("\n")
+      );
+      const answers = plan.flatMap((p, i) => p.answer ? [pad(i + 1) + "　" + p.answer] : []);
+      return {
+        total,
+        segments: plan.map((p, i) => ({ label: pad(i + 1), weight: p.seconds })),
+        stats: [
+          stat("课程", time(total)),
+          stat("步骤", rows.length),
+          stat("缺提问", plan.filter((p) => !p.question).length)
+        ],
+        invalid: !!errors.length,
+        output: [
+          errors.join("\n"),
+          (title?.trim() || plan[0]?.topic || "未命名课程") + " · 课程讲义",
+          goal?.trim() && "学习目标　" + goal.trim(),
+          "章节索引　" + time(total) + "\n" + plan.map((p) => p.at + "　" + p.topic).join("\n"),
+          ...lessons,
+          answers.length && "参考答案\n" + answers.join("\n")
+        ].filter(Boolean).join("\n\n")
+      };
+    }
+  };
+
+  // <stdin>
+  mount({ "id": "lesson", "name": "教学演示台", "category": "知识内容", "description": "逐层讲解演示步骤，拖动示例中的杠杆，显示验收问题并整理带时间码的讲义。", "tags": ["教学", "科普", "讲解"] }, lesson_default);
+})();
+</script></body></html>

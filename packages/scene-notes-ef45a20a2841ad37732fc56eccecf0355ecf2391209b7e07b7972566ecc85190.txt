@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>场景速记</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #101413;
+        --panel: #191e1c;
+        --line: #333c38;
+        --ink: #f2f5ef;
+        --soft: #abb9b1;
+        --green: #b8e7bd;
+        --gap: clamp(14px, 2vw, 28px);
+        --rule: 40px;
+        --mono: Consolas, monospace;
+        font:
+          14px/1.55 'Segoe UI',
+          'Microsoft YaHei',
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body,
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      main {
+        width: min(1350px, 95%);
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        min-height: 510px;
+        padding-block: var(--gap);
+        gap: var(--gap);
+      }
+      header,
+      .row,
+      footer,
+      .tools,
+      .heading,
+      .fields,
+      button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      footer,
+      .tools {
+        flex-wrap: wrap;
+      }
+      .push {
+        margin-left: auto;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 650;
+        letter-spacing: 0.03em;
+      }
+      h2,
+      .heading label {
+        font-size: 16px;
+        font-weight: 650;
+      }
+      small,
+      time,
+      output,
+      #status,
+      .sub {
+        font-size: 13px;
+        color: var(--soft);
+      }
+      time {
+        margin-left: 10px;
+        border-left: 1px solid var(--line);
+        padding-left: 20px;
+      }
+      .logo {
+        width: 36px;
+        height: 36px;
+        color: var(--green);
+      }
+      svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+      input,
+      select,
+      button,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        background: #222a26;
+        border: 1px solid #3a453f;
+        border-radius: 7px;
+        justify-content: center;
+        font-size: 13px;
+        gap: 7px;
+        min-height: 36px;
+        padding: 6px 12px;
+        transition:
+          background-color 0.14s,
+          border-color 0.14s;
+      }
+      button:hover:enabled {
+        border-color: #708478;
+        background: #2e3933;
+      }
+      button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      button:active:enabled {
+        background: #415246;
+      }
+      .plain {
+        background: none;
+        border-color: transparent;
+        padding-inline: 7px;
+        color: #d4ddd5;
+      }
+      :focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+      .primary {
+        background: var(--green);
+        border-color: var(--green);
+        color: #102617;
+        font-weight: 650;
+        padding: 10px 19px;
+        font-size: 14px;
+      }
+      .primary:hover:enabled,
+      .primary:active:enabled {
+        background: #d2f5d5;
+        border-color: #d2f5d5;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(302px, 27vw, 372px);
+        gap: 16px;
+        min-height: 0;
+        flex: 1;
+      }
+      article,
+      aside,
+      dialog {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .fields {
+        gap: var(--gap);
+        padding: 18px var(--gap) 17px;
+        background: #24332c;
+        border-bottom: 1px solid #39473f;
+        position: relative;
+      }
+      .fields:before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 5px;
+        background: repeating-linear-gradient(-50deg, #97bd9e 0 32px, #223129 32px 64px);
+        opacity: 0.65;
+      }
+      .fields label {
+        color: #b3c7bb;
+        font-size: 12px;
+        display: grid;
+        gap: 4px;
+        flex: 1;
+      }
+      .fields label + label {
+        border-left: 1px solid #415147;
+        padding-left: var(--gap);
+      }
+      .fields label:nth-child(2) {
+        flex: 2.1;
+      }
+      input,
+      select {
+        background: transparent;
+        border: 0;
+        width: 100%;
+        color: var(--ink);
+        font-size: 17px;
+        font-weight: 550;
+        border-radius: 3px;
+        padding: 2px 0;
+      }
+      select {
+        font-size: 15px;
+      }
+      option {
+        background: var(--panel);
+      }
+      #scene {
+        color: var(--green);
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #96a79c;
+        font-weight: 400;
+      }
+      .heading {
+        padding: 16px var(--gap);
+        gap: 8px;
+      }
+      .heading > svg {
+        color: var(--green);
+        width: 19px;
+        height: 19px;
+      }
+      .heading button {
+        min-height: 32px;
+      }
+      #sampled {
+        font-weight: 500;
+        font-size: 12px;
+        color: #eed4a1;
+        background: #403925;
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+      output {
+        font-variant-numeric: tabular-nums;
+      }
+      .tools {
+        gap: 8px;
+        padding: 0 var(--gap) 16px;
+      }
+      .tools button {
+        color: var(--tag, #dee9e1);
+        background: transparent;
+        border-radius: 6px;
+        min-height: 33px;
+      }
+      [data-mark='镜头'],
+      [data-tag='镜头'] {
+        --tag: #9ddade;
+      }
+      [data-mark='对白'],
+      [data-tag='对白'] {
+        --tag: #c9bcf4;
+      }
+      [data-mark='接戏'],
+      [data-tag='接戏'] {
+        --tag: #edc891;
+      }
+      [data-mark='补拍'],
+      [data-tag='补拍'] {
+        --tag: #f3ada1;
+      }
+      .page {
+        margin: 0 var(--gap);
+        flex: 1;
+        min-height: 0;
+        position: relative;
+      }
+      .page:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: radial-gradient(circle at center, #616f64 1.5px, transparent 2px) 0 0/4px var(--rule);
+      }
+      textarea {
+        display: block;
+        resize: none;
+        width: 100%;
+        border: 0;
+        outline: none;
+      }
+      #memo {
+        height: 100%;
+        margin-left: 19px;
+        width: calc(100% - 19px);
+        background: repeating-linear-gradient(
+            transparent 0 calc(var(--rule) - 1px),
+            #303935 calc(var(--rule) - 1px) var(--rule)
+          )
+          local;
+        padding: 0 8px 0 0;
+        font-size: 17px;
+        line-height: var(--rule);
+        letter-spacing: 0.025em;
+        caret-color: var(--green);
+        color: #e3eae4;
+        scrollbar-width: thin;
+      }
+      #memo:focus-visible {
+        outline: none;
+      }
+      .page:focus-within:before {
+        background: var(--green);
+        width: 2px;
+      }
+      .footline {
+        justify-content: space-between;
+        padding: 14px var(--gap);
+        font-size: 12px;
+        color: var(--soft);
+      }
+      aside {
+        background: #171c1a;
+      }
+      aside .heading {
+        padding: 21px 20px 14px;
+      }
+      #filter {
+        display: flex;
+        gap: 3px;
+        padding: 0 16px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      #filter button {
+        flex: 1;
+        padding: 4px 2px;
+        min-height: 30px;
+        color: #b3c0b8;
+      }
+      #filter [aria-pressed='true'] {
+        color: var(--green);
+        background: #2c3e32;
+      }
+      #index {
+        padding: 0 12px;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #46524b transparent;
+        flex: 1;
+      }
+      #index button {
+        background: none;
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 15px 9px;
+        border: 0;
+        border-bottom: 1px solid #2b3430;
+        border-radius: 0;
+      }
+      #index button:hover,
+      #index button:focus-visible {
+        background: #222b26;
+      }
+      #index .row {
+        font-size: 12px;
+        color: var(--tag, var(--soft));
+        font-weight: 600;
+      }
+      #index .row:before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      #index small {
+        font: 12px var(--mono);
+        margin-left: auto;
+      }
+      #index .excerpt {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        margin-top: 6px;
+        line-height: 1.65;
+        color: #d8e0da;
+      }
+      #index p {
+        font-size: 14px;
+        color: var(--soft);
+        padding: 26px 10px;
+      }
+      aside .footline {
+        border-top: 1px solid var(--line);
+        padding-inline: 20px;
+      }
+      footer {
+        gap: 8px;
+      }
+      #status {
+        flex: 1;
+        min-width: 100px;
+        overflow-wrap: anywhere;
+      }
+      #send {
+        min-width: 145px;
+      }
+      dialog {
+        display: none;
+        width: min(620px, 94%);
+        padding: 22px;
+        color: var(--ink);
+        gap: 16px;
+        box-shadow: 0 20px 90px #0009;
+      }
+      dialog[open] {
+        display: flex;
+      }
+      dialog::backdrop {
+        background: #080b09ba;
+      }
+      #proof {
+        font-family: inherit;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        overflow: auto;
+        margin: 0;
+        background: #101613;
+        border: 1px solid #39473f;
+        border-radius: 8px;
+        font-size: 16px;
+        line-height: 1.85;
+        height: 50dvh;
+        padding: 16px;
+      }
+      #proof:focus-visible {
+        outline: 2px solid var(--green);
+      }
+      dialog .row {
+        flex-wrap: wrap;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        dialog[open] {
+          animation: reveal 0.16s ease-out;
+        }
+        @keyframes reveal {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+      }
+      @media (max-height: 680px) {
+        main {
+          --gap: 14px;
+          --rule: 34px;
+        }
+        .fields {
+          padding-block: 13px 9px;
+        }
+        .heading {
+          padding-block: 9px;
+        }
+        .tools {
+          padding-bottom: 6px;
+        }
+        .footline {
+          padding-block: 9px;
+        }
+        #index button {
+          padding-block: 10px;
+        }
+      }
+      @media (max-width: 930px) {
+        #tip {
+          display: none;
+        }
+        .tools {
+          gap: 5px;
+        }
+        .tools button {
+          padding-inline: 8px;
+        }
+        .fields {
+          gap: 12px;
+        }
+        .fields label + label {
+          padding-left: 12px;
+        }
+        input,
+        select {
+          font-size: 14px;
+        }
+        time {
+          display: none;
+        }
+      }
+      @media (max-width: 810px) {
+        main {
+          height: auto;
+          --rule: 32px;
+          gap: 12px;
+          padding-block: 12px;
+        }
+        .board {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .page {
+          height: clamp(224px, 36dvh, 352px);
+          flex: none;
+        }
+        #memo {
+          font-size: 15px;
+        }
+        .tools button {
+          flex: 1;
+        }
+        #index {
+          flex: auto;
+          max-height: 300px;
+        }
+        aside .footline {
+          display: none;
+        }
+        footer {
+          position: sticky;
+          bottom: 0;
+          background: var(--bg);
+          padding: 10px 0;
+          box-shadow: 0 -8px 10px #10141399;
+        }
+        .logo {
+          width: 27px;
+          height: 27px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+        header,
+        .row {
+          gap: 7px;
+        }
+        header button {
+          padding-inline: 7px;
+        }
+        #status {
+          font-size: 12px;
+        }
+        .heading {
+          padding-block: 12px;
+        }
+        .heading button {
+          padding-inline: 5px;
+        }
+        .fields {
+          flex-wrap: wrap;
+          padding-block: 12px;
+          row-gap: 8px;
+        }
+        .fields label:nth-child(2) {
+          flex: 1.8;
+        }
+        .fields label:last-child {
+          flex-basis: 100%;
+          border: 0;
+          padding: 0;
+          display: flex;
+          align-items: center;
+        }
+        .fields select {
+          width: auto;
+          flex: 1;
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 540px) {
+        .tools button {
+          padding-inline: 3px;
+          gap: 4px;
+          font-size: 12px;
+          min-height: 36px;
+        }
+        .tools svg {
+          width: 14px;
+        }
+        header button svg,
+        #tip,
+        .heading > svg {
+          display: none;
+        }
+        #send {
+          padding-inline: 12px;
+          min-width: 120px;
+        }
+        .heading {
+          gap: 4px;
+        }
+        .heading label {
+          font-size: 15px;
+        }
+        .footline {
+          padding-block: 10px;
+        }
+        .tools {
+          padding-bottom: 8px;
+        }
+        .footline span {
+          font-size: 11px;
+        }
+        dialog {
+          padding: 14px;
+        }
+      }
+      @media (max-width: 370px) {
+        .tools button svg,
+        output {
+          display: none;
+        }
+        .fields label:nth-child(2) {
+          flex: 1.45;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M3 12h26v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 12 2 7l25-5 1 5zM8 6l5 4m4-6 5 4M3 18h26M13 12l-5 6m14-6-5 6M8 23h8"
+          />
+        </svg>
+        <h1>场景速记</h1>
+        <time id="day"></time>
+        <div id="files" class="row push" hidden>
+          <button id="open">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8z" /></svg
+            >打开草稿
+          </button>
+          <button id="export-draft">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+            >导出草稿
+          </button>
+          <input id="file" type="file" accept=".json,application/json" hidden />
+        </div>
+      </header>
+      <div class="board">
+        <article class="paper">
+          <div class="fields">
+            <label>场次<input id="scene" placeholder="第 03 场" maxlength="36" /></label>
+            <label>地点与时段<input id="place" placeholder="车站 · 清晨" maxlength="60" /></label>
+            <label
+              >笔记类型<select id="kind">
+                <option>场景速记</option>
+                <option>镜头灵感</option>
+                <option>接戏提醒</option>
+                <option>待补拍</option>
+              </select></label
+            >
+          </div>
+          <div class="heading">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12v9H5V3h9M3 7h4m-4 5h4m-4 5h4M11 14l1-4 7-7 3 3-7 7-4 1Z" />
+            </svg>
+            <label for="memo">现场笔记</label>
+            <span id="sampled" hidden>示例</span>
+            <button id="undo" class="plain push" aria-label="撤销" title="撤销 (Ctrl+Z)">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 4-6 5 6 5M4 9h11a5 5 0 0 1 0 10H9" />
+              </svg>
+            </button>
+            <button id="redo" class="plain" aria-label="重做" title="重做 (Ctrl+Shift+Z)">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 4 6 5-6 5M20 9H9a5 5 0 0 0 0 10h6" />
+              </svg>
+            </button>
+            <button id="blank" class="plain">新建空白</button>
+            <button id="sample" class="plain">载入示例</button>
+          </div>
+          <div class="tools" role="group" aria-label="在光标处插入">
+            <button data-time>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 6v6l4 2" /></svg
+              >时间
+            </button>
+            <button data-mark="镜头">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3z" /></svg
+              >镜头
+            </button>
+            <button data-mark="对白">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4h18v13H9l-5 4v-4H3zM8 9h8m-8 4h4" /></svg
+              >对白
+            </button>
+            <button data-mark="接戏">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 14l4-4m-2-3 2-2a4 4 0 0 1 6 6l-3 3M7 10l-3 3a4 4 0 0 0 6 6l2-2" /></svg
+              >接戏
+            </button>
+            <button data-mark="补拍">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 10a8 8 0 1 1 2 8M4 5v5h5m3-1v6m-3-3h6" /></svg
+              >补拍
+            </button>
+            <small class="push" id="tip">在光标处插入标记</small>
+          </div>
+          <div class="page">
+            <textarea
+              id="memo"
+              maxlength="19000"
+              placeholder="写下这一场的动作、光线，或一句对白…"
+            ></textarea>
+          </div>
+          <div class="footline row">
+            <span id="hint">每行一条 · 通过索引定位原文</span><output for="memo"></output>
+          </div>
+        </article>
+        <aside>
+          <div class="heading">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5h13M8 12h13M8 19h13M3 5h1m-1 7h1m-1 7h1" />
+            </svg>
+            <h2>场记索引</h2>
+            <small class="push" id="tally"></small>
+          </div>
+          <nav id="filter" aria-label="筛选场记"></nav>
+          <div id="index"></div>
+          <div class="footline">点击条目选中原文，筛选不影响导出</div>
+        </aside>
+      </div>
+      <footer>
+        <p role="status" id="status"></p>
+        <button class="primary" id="send">
+          <span>审阅全文</span
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+        </button>
+      </footer>
+    </main>
+    <dialog aria-labelledby="proof-title">
+      <div class="row">
+        <h2 id="proof-title"></h2>
+        <small class="push" id="length"></small>
+      </div>
+      <pre id="proof" aria-label="输出全文" tabindex="0"></pre>
+      <div class="row">
+        <button id="back">返回修改</button>
+        <button id="select-all" class="push">全选文本</button>
+        <button class="primary" id="deliver" hidden></button>
+      </div>
+    </dialog>
+    <script>
+      const $ = (s) => document.querySelector(s)
+      const memo = $('#memo'),
+        scene = $('#scene'),
+        place = $('#place'),
+        kind = $('#kind')
+      const proof = $('#proof'),
+        dialog = $('dialog'),
+        deliver = $('#deliver'),
+        file = $('#file')
+      const desktop = typeof window.omni?.canvas?.addText === 'function'
+      const standalone = !window.omni && (window.top === window || window.name === 'omni-local-review')
+      const empty = { scene: '', place: '', kind: kind.value, memo: '' }
+      const sample = {
+        ...empty,
+        scene: '第 03 场',
+        place: '车站 · 清晨',
+        memo: [
+          '【06:42:18】雨刚停，站台的顶灯还没关。',
+          '【镜头】从她手里的旧车票拉远，露出空荡的站台。',
+          '【对白】林夏：“下一班车，还要等多久？”',
+          '【接戏】左腕戴银表，车票折角朝外，右手握伞。',
+          '【镜头】列车掠过，借车窗反光带出身后的父亲。',
+          '【补拍】广播响起时，补一条她回头的近景。',
+        ].join('\n'),
+      }
+      const fields = { scene, place, kind, memo }
+      const read = () =>
+        Object.fromEntries(Object.entries(fields).map(([name, field]) => [name, field.value]))
+      const write = (data) => {
+        for (const [name, field] of Object.entries(fields)) field.value = data[name]
+      }
+      const status = (text) => ($('#status').textContent = text)
+      const hint = desktop
+        ? 'Ctrl + Enter 直接请求添加到画布，取消后保留原稿。'
+        : standalone
+          ? '草稿仅在本页，关闭前请导出。'
+          : '可在审阅时全选并复制文本。'
+      $('#day').textContent = new Date().toLocaleDateString('zh-CN', { dateStyle: 'full' })
+      $('#files').hidden = !standalone
+      deliver.hidden = !standalone
+      deliver.textContent = '导出 TXT'
+
+      const marks = Array.from(document.querySelectorAll('.tools [data-mark]'), (b) => b.dataset.mark)
+      const index = $('#index')
+      let filter = '全部'
+      for (const label of ['全部', ...marks]) {
+        const b = document.createElement('button')
+        b.className = 'plain'
+        b.textContent = label
+        b.onclick = () => {
+          filter = label
+          index.scrollTop = 0
+          organize()
+        }
+        $('#filter').append(b)
+      }
+      function organize() {
+        for (const b of $('#filter').children)
+          b.setAttribute('aria-pressed', String(b.textContent === filter))
+        const fragment = document.createDocumentFragment()
+        let count = 0,
+          total = 0
+        for (const match of memo.value.matchAll(/[^\n]+/g)) {
+          const line = match[0].trim()
+          if (!line) continue
+          const tag = line.match(/^【([^】]+)】/)
+          const label = tag?.[1] || '随记'
+          total++
+          if (filter !== '全部' && filter !== label) continue
+          const start = match.index + match[0].indexOf(line)
+          const b = document.createElement('button'),
+            head = document.createElement('span'),
+            order = document.createElement('small'),
+            excerpt = document.createElement('span')
+          head.className = 'row'
+          b.dataset.tag = label
+          head.textContent = label.slice(0, 16)
+          order.textContent = String(total).padStart(2, '0')
+          head.append(order)
+          excerpt.className = 'excerpt'
+          excerpt.textContent = line.slice(tag?.[0].length || 0).trim() || '待补充'
+          b.append(head, excerpt)
+          b.onclick = () => {
+            memo.focus()
+            memo.setSelectionRange(start, start + line.length)
+          }
+          fragment.append(b)
+          count++
+        }
+        $('#tally').textContent = (filter === '全部' ? '' : count + ' / ') + total + ' 条'
+        if (!count) {
+          const p = document.createElement('p')
+          p.textContent = total
+            ? '还没有标记为「' + filter + '」的记录。'
+            : '写下第一行笔记，或用「镜头」「接戏」等标记开始记录。'
+          fragment.append(p)
+        }
+        index.replaceChildren(fragment)
+      }
+      let historyIndex = -1,
+        lastEdit = 0,
+        typing
+      const entries = []
+      function render() {
+        const current = entries[historyIndex].data
+        const same = (data) => Object.keys(fields).every((key) => data[key] === current[key])
+        $('#blank').hidden = same(empty)
+        $('#sampled').hidden = !same(sample)
+        $('#sample').hidden = same(sample)
+        $('#undo').disabled = !historyIndex
+        $('#redo').disabled = historyIndex === entries.length - 1
+        $('output').textContent = Array.from(memo.value.trim()).length + ' 字'
+        organize()
+      }
+      function record(target) {
+        const now = performance.now()
+        const entry = { data: read(), caret: memo.selectionStart }
+        if (target && typing === target && now - lastEdit < 800) entries[historyIndex] = entry
+        else {
+          entries.length = historyIndex + 1
+          entries.push(entry)
+          if (entries.length > 60) entries.shift()
+          historyIndex = entries.length - 1
+        }
+        typing = target
+        lastEdit = now
+        render()
+        status(hint)
+      }
+      function move(step) {
+        const next = entries[historyIndex + step]
+        if (!next) return
+        historyIndex += step
+        typing = null
+        filter = '全部'
+        write(next.data)
+        memo.setSelectionRange(next.caret, next.caret)
+        render()
+        status(step < 0 ? '已撤销。' : '已重做。')
+      }
+      function replace(data, message) {
+        filter = '全部'
+        write(data)
+        memo.scrollTop = index.scrollTop = 0
+        record()
+        status(message)
+      }
+      $('#undo').onclick = () => move(-1)
+      $('#redo').onclick = () => move(1)
+      $('#blank').onclick = () => {
+        replace(empty, '已新建空白笔记，可撤销恢复。')
+        scene.focus()
+      }
+      $('#sample').onclick = () => replace(sample, '已载入示例，可撤销恢复。')
+      for (const field of Object.values(fields)) {
+        field.oninput = (e) =>
+          record(
+            ['insertText', 'insertCompositionText', 'deleteContentBackward', 'deleteContentForward'].includes(
+              e.inputType,
+            )
+              ? field
+              : null,
+          )
+        field.onblur = () => {
+          typing = null
+        }
+      }
+      document.addEventListener('keydown', (e) => {
+        if (dialog.open || !(e.ctrlKey || e.metaKey) || e.isComposing) return
+        const key = e.key.toLowerCase()
+        if (key === 'z' || key === 'y') {
+          e.preventDefault()
+          move(key === 'y' || e.shiftKey ? 1 : -1)
+        } else if (e.target === memo && key === 'enter') {
+          e.preventDefault()
+          if (!e.repeat) desktop ? send() : review()
+        }
+      })
+      for (const mark of document.querySelectorAll('.tools button')) {
+        mark.onclick = () => {
+          const label = mark.dataset.mark || new Date().toLocaleTimeString('zh-CN', { hour12: false })
+          const offset = memo.selectionStart
+          const addition = (offset && memo.value[offset - 1] !== '\n' ? '\n' : '') + '【' + label + '】'
+          if (memo.value.length + addition.length > memo.maxLength) {
+            status('内容已接近字数上限。')
+            return
+          }
+          entries[historyIndex].caret = offset
+          memo.setRangeText(addition, offset, offset, 'end')
+          memo.focus()
+          filter = '全部'
+          record()
+        }
+      }
+      function download(name, text, type) {
+        const link = document.createElement('a')
+        link.download = name
+        link.href = URL.createObjectURL(new Blob([text], { type }))
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+      }
+      if (standalone) {
+        $('#export-draft').onclick = () => {
+          download('scene-notes.json', JSON.stringify({ version: 1, ...read() }), 'application/json')
+          status('已请求下载草稿，可用「打开草稿」继续编辑。')
+        }
+        $('#open').onclick = () => file.click()
+        file.onchange = async () => {
+          const chosen = file.files[0]
+          if (!chosen) return
+          file.value = ''
+          try {
+            if (chosen.size > 150000) throw Error()
+            const data = JSON.parse(await chosen.text())
+            if (
+              data.version !== 1 ||
+              ![...kind.options].some((o) => o.value === data.kind) ||
+              !['scene', 'place', 'memo'].every(
+                (key) => typeof data[key] === 'string' && data[key].length <= fields[key].maxLength,
+              ) ||
+              /[\n\r]/.test(data.place + data.scene)
+            )
+              throw Error()
+            replace(data, '已打开草稿，可撤销恢复上一份笔记。')
+          } catch {
+            status('无法打开此草稿，请选择场景速记导出的 JSON 文件。原稿已保留。')
+          }
+        }
+      }
+      function payload() {
+        if (!memo.value.trim()) {
+          status('请先写下内容。')
+          memo.focus()
+          return
+        }
+        const heading = [scene.value.trim(), place.value.trim()].filter(Boolean).join('　')
+        return { title: kind.value, text: [heading, memo.value.trim()].filter(Boolean).join('\n\n') }
+      }
+      function review() {
+        const note = payload()
+        if (!note) return
+        proof.textContent = note.text
+        $('#proof-title').textContent = note.title + ' · 全文审阅'
+        $('#length').textContent = Array.from(note.text).length + ' 字'
+        dialog.showModal()
+        proof.scrollTop = 0
+      }
+      const button = $('#send')
+      async function send() {
+        if (button.disabled) return
+        const note = payload()
+        if (!note) return
+        button.disabled = true
+        status('等待画布确认…')
+        try {
+          await window.omni.canvas.addText(note)
+          status('已添加到画布，原稿仍在本页。')
+        } catch {
+          status('未添加，内容已保留。')
+        } finally {
+          button.disabled = false
+        }
+      }
+      if (desktop) $('#send span').textContent = '添加到画布'
+      button.onclick = desktop ? send : review
+      $('#back').onclick = () => {
+        dialog.close()
+        memo.focus()
+      }
+      $('#select-all').onclick = () => {
+        proof.focus()
+        window.getSelection().selectAllChildren(proof)
+        $('#length').textContent = '已全选，按 Ctrl+C 复制'
+      }
+      deliver.onclick = () => {
+        dialog.close()
+        if (standalone) download('scene-notes.txt', proof.textContent, 'text/plain;charset=utf-8')
+      }
+      replace(window.omni ? empty : sample, hint)
+    </script>
+  </body>
+</html>
