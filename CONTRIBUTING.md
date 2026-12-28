@@ -1,5 +1,7 @@
 # 分享一个视图
 
+想先讨论创作场景或展示成果，可以在 [Discussions](https://github.com/OmniBoard-TV/OmniBoard-Views/discussions) 发帖。遇到视图问题，请用[反馈表单](https://github.com/OmniBoard-TV/OmniBoard-Views/issues/new/choose)，附上视图版本和复现步骤，先移除私人素材和密钥。
+
 1. 从桌面端导出单文件 HTML，或者复制 [场景速记](community/scene-notes/index.html) 开始开发。清理真实项目文字、密钥、账号、私有地址和个人笔记。
 2. 在社区点「投稿视图」，选择文件，填写作者、唯一标识、分类、简介、标签与许可。页面只在本机解析标题，生成 `view.json`。原文件不会上传。
 3. 创建 `community/<id>/`，放入 `index.html` 与 `view.json`，并附上适用的许可文本。格式可参考 [view.json 示例](community/scene-notes/view.json)。标识使用小写字母开头的 2 至 48 位小写字母、数字或连字符。

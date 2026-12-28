@@ -1,0 +1,18 @@
+name: 视图问题反馈
+description: 反馈预览、下载、导入、编辑、更新或回退问题
+title: "[视图] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: 视图和运行环境
+      placeholder: 代码成片 1.3.0，Windows 桌面版 0.6.15
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 你做了哪些操作？遇到了什么问题？
+      description: 请说明预期和实际结果。可附脱敏截图，请勿上传密钥、账号或未公开素材。
+    validations:
+      required: true

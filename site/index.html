@@ -87,19 +87,19 @@
           <p>打开「视图」即同步最新预览。18 个官方视图可离线导入，社区投稿从 GitHub 下载。</p>
           <p>
             <strong>安装包未签名，Windows 可能提示风险。</strong
-            >登录和项目同步需要联网。本版本不支持自动更新。
+            >登录和项目同步需要联网。有新版时会提示，需手动下载安装。
           </p>
           <details>
             <summary>核对文件与 SHA-256</summary>
-            <p>OmniBoardDesktop-0.6.14-x64-setup.exe · 371888213 字节</p>
-            <code>B5A2414037EDD4F8445D15031BBCBC26B728B8CD2D6A016881427573BE0BA06E</code>
+            <p>{{filename}} · {{bytes}} 字节</p>
+            <code>{{sha256}}</code>
           </details>
         </div>
         <a
           class="action"
-          href="https://cdn.omniboard.tv/webcanvas/web/desktop/b5a2414037edd4f8/OmniBoardDesktop-0.6.14-x64-setup.exe"
+          href="{{url}}"
           referrerpolicy="no-referrer"
-          >下载 0.6.14　·　355 MiB ↓</a
+          >下载 {{version}}　·　{{size}} MiB ↓</a
         >
       </section>
       <section id="guide">
@@ -113,7 +113,8 @@
       </section>
     </main>
     <footer>
-      OmniBoard Views <a href="https://github.com/OmniBoard-TV/OmniBoard-Views/issues">问题反馈 ↗</a>
+      OmniBoard Views <a href="https://github.com/OmniBoard-TV/OmniBoard-Views/discussions">创作交流 ↗</a>
+      <a href="https://github.com/OmniBoard-TV/OmniBoard-Views/issues">问题反馈 ↗</a>
     </footer>
     <dialog id="detail" aria-labelledby="title">
       <div class="dialog-head">

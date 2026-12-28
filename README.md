@@ -6,7 +6,7 @@
 
 **画布视图社区**　·　为 OmniBoard 桌面画布挑选、试用和分享创作工具
 
-[浏览全部视图](https://omniboard-tv.github.io/OmniBoard-Views/#library)　 / 　[下载桌面版](https://omniboard-tv.github.io/OmniBoard-Views/#desktop)　 / 　[离线合集](https://github.com/OmniBoard-TV/OmniBoard-Views/releases/latest)　 / 　[投稿](CONTRIBUTING.md)　 / 　[反馈](https://github.com/OmniBoard-TV/OmniBoard-Views/issues)
+[浏览全部视图](https://omniboard-tv.github.io/OmniBoard-Views/#library)　 / 　[下载桌面版](https://omniboard-tv.github.io/OmniBoard-Views/#desktop)　 / 　[离线合集](https://github.com/OmniBoard-TV/OmniBoard-Views/releases/latest)　 / 　[投稿](CONTRIBUTING.md)　 / 　[创作交流](https://github.com/OmniBoard-TV/OmniBoard-Views/discussions)　 / 　[反馈](https://github.com/OmniBoard-TV/OmniBoard-Views/issues)
 
 </div>
 
@@ -47,7 +47,7 @@
 ## 使用视图
 
 1. 在社区按场景筛选，打开详情。官方视图可以在隔离的示例环境中试用，不会连接真实项目。
-2. 桌面版 0.6.14 可从项目顶部「视图」下载文件或直接导入。每次打开或刷新社区，封面和大图随视图文件版本自动匹配。离线可导入 18 个随附的官方视图，社区投稿首次导入需要联网。首页「视图」也可以管理本机视图。已有 HTML 时，在项目中点「＋」→「导入视图」。
+2. 桌面版 0.6.15 可从项目顶部「视图」下载文件或直接导入。每次打开或刷新社区，封面和大图随视图文件版本自动匹配。离线可导入 18 个随附的官方视图，社区投稿首次导入需要联网。首页或项目「视图」中可筛选「可更新」，查看新版并确认更新。已修改的副本会保留。需要回退时可在视图管理中恢复上一版。已有 HTML 时，在项目中点「＋」→「导入视图」。
 3. 核对源码和权限后，信任并保存。视图里的草稿按项目和视图留在本机。写入节点会改变当前画布，请核对弹窗里的内容。
 
 0.6.8 可手动导入 HTML 和写入成片脚本。带有新版社区接口的客户端还可以创建代码视频草稿，随后在原画布中执行生成和渲染。社区不提供模型、渲染算力、登录凭证或私人项目数据。
